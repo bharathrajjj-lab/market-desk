@@ -1,0 +1,502 @@
+symbol,name,industry,groups
+360ONE,360 ONE WAM,Financial Services,Midcap 150
+AADHARHFC,Aadhar Housing Finance,Financial Services,Smallcap 250
+AARTIIND,Aarti Industries,Chemicals,Smallcap 250
+AAVAS,Aavas Financiers,Financial Services,Smallcap 250
+ABB,ABB India,Capital Goods,Nifty Next 50; Nifty Energy
+ABBOTINDIA,Abbott India,Healthcare,Midcap 150; Nifty Pharma; Nifty Healthcare
+ABCAPITAL,Aditya Birla Capital,Financial Services,Midcap 150
+ABDL,Allied Blenders and Distillers,Fast Moving Consumer Goods,Smallcap 250
+ABREL,Aditya Birla Real Estate,Realty,Smallcap 250; Nifty Realty
+ABSLAMC,Aditya Birla Sun Life AMC,Financial Services,Smallcap 250
+ACC,ACC,Construction Materials,Smallcap 250
+ACE,Action Construction Equipment,Capital Goods,Smallcap 250
+ACMESOLAR,ACME Solar Holdings,Power,Smallcap 250
+ACUTAAS,Acutaas Chemicals,Healthcare,Smallcap 250
+ADANIENSOL,Adani Energy Solutions,Power,Nifty Next 50; Nifty Energy
+ADANIENT,Adani Enterprises,Metals & Mining,Nifty 50; Nifty Metal
+ADANIGREEN,Adani Green Energy,Power,Nifty Next 50; Nifty Energy
+ADANIPORTS,Adani Ports and Special Economic Zone,Services,Nifty 50
+ADANIPOWER,Adani Power,Power,Nifty Next 50; Nifty Energy
+AEGISLOG,Aegis Logistics,Oil Gas & Consumable Fuels,Smallcap 250; Nifty Energy; Nifty Oil & Gas
+AEGISVOPAK,Aegis Vopak Terminals,Oil Gas & Consumable Fuels,Smallcap 250; Nifty Oil & Gas
+AETHER,Aether Industries,Chemicals,Smallcap 250
+AFCONS,Afcons Infrastructure,Construction,Smallcap 250
+AFFLE,Affle 3i,Information Technology,Smallcap 250
+AIAENG,AIA Engineering,Capital Goods,Midcap 150
+AIIL,Authum Investment & Infrastructure,Financial Services,Midcap 150
+AJANTPHARM,Ajanta Pharmaceuticals,Healthcare,Midcap 150; Nifty Pharma
+ALKEM,Alkem Laboratories,Healthcare,Midcap 150; Nifty Pharma; Nifty Healthcare
+AMBER,Amber Enterprises India,Consumer Durables,Smallcap 250; Nifty Consumer Durables
+AMBUJACEM,Ambuja Cements,Construction Materials,Nifty Next 50
+ANANDRATHI,Anand Rathi Wealth,Financial Services,Smallcap 250
+ANANTRAJ,Anant Raj,Realty,Smallcap 250; Nifty Realty
+ANGELONE,Angel One,Financial Services,Smallcap 250
+ANTHEM,Anthem Biosciences,Healthcare,Midcap 150
+ANURAS,Anupam Rasayan India,Chemicals,Smallcap 250
+APARINDS,Apar Industries,Capital Goods,Midcap 150
+APLAPOLLO,APL Apollo Tubes,Capital Goods,Midcap 150; Nifty Metal
+APOLLOHOSP,Apollo Hospitals Enterprise,Healthcare,Nifty 50; Nifty Healthcare
+APOLLOTYRE,Apollo Tyres,Automobile and Auto Components,Smallcap 250
+APTUS,Aptus Value Housing Finance India,Financial Services,Smallcap 250
+ARE&M,Amara Raja Energy & Mobility,Automobile and Auto Components,Smallcap 250
+ASAHIINDIA,Asahi India Glass,Automobile and Auto Components,Smallcap 250
+ASHOKLEY,Ashok Leyland,Capital Goods,Midcap 150; Nifty Auto
+ASIANPAINT,Asian Paints,Consumer Durables,Nifty 50
+ASTERDM,Aster DM Quality Care,Healthcare,Midcap 150
+ASTRAL,Astral,Capital Goods,Midcap 150
+ATGL,Adani Total Gas,Oil Gas & Consumable Fuels,Midcap 150; Nifty Energy; Nifty Oil & Gas
+ATHERENERG,Ather Energy,Automobile and Auto Components,Smallcap 250
+ATUL,Atul,Chemicals,Smallcap 250
+AUBANK,AU Small Finance Bank,Financial Services,Midcap 150; Nifty Bank
+AUROPHARMA,Aurobindo Pharma,Healthcare,Midcap 150; Nifty Pharma; Nifty Healthcare
+AVANTIFEED,Avanti Feeds,Fast Moving Consumer Goods,Smallcap 250
+AWL,AWL Agri Business,Fast Moving Consumer Goods,Smallcap 250
+AXISBANK,Axis Bank,Financial Services,Nifty 50; Nifty Bank; Nifty Financial Services
+AZAD,Azad Engineering,Capital Goods,Smallcap 250
+BAGMANE,Bagmane Prime Office REIT,Realty,Smallcap 250
+BAJAJ-AUTO,Bajaj Auto,Automobile and Auto Components,Nifty 50; Nifty Auto
+BAJAJFINSV,Bajaj Finserv,Financial Services,Nifty 50; Nifty Financial Services
+BAJAJHFL,Bajaj Housing Finance,Financial Services,Midcap 150
+BAJAJHLDNG,Bajaj Holdings & Investment,Financial Services,Nifty Next 50
+BAJFINANCE,Bajaj Finance,Financial Services,Nifty 50; Nifty Financial Services
+BALKRISIND,Balkrishna Industries,Automobile and Auto Components,Midcap 150
+BALRAMCHIN,Balrampur Chini Mills,Fast Moving Consumer Goods,Smallcap 250
+BANDHANBNK,Bandhan Bank,Financial Services,Smallcap 250
+BANKBARODA,Bank of Baroda,Financial Services,Nifty Next 50; Nifty Bank; Nifty PSU Bank
+BANKINDIA,Bank of India,Financial Services,Midcap 150; Nifty PSU Bank
+BATAINDIA,Bata India,Consumer Durables,Smallcap 250; Nifty Consumer Durables
+BBOX,Black Box,Information Technology,Smallcap 250
+BDL,Bharat Dynamics,Capital Goods,Midcap 150
+BEL,Bharat Electronics,Capital Goods,Nifty 50
+BELRISE,Belrise Industries,Automobile and Auto Components,Smallcap 250
+BEML,BEML,Capital Goods,Smallcap 250
+BERGEPAINT,Berger Paints India,Consumer Durables,Midcap 150
+BHARATCOAL,Bharat Coking Coal,Oil Gas & Consumable Fuels,Smallcap 250
+BHARATFORG,Bharat Forge,Automobile and Auto Components,Midcap 150; Nifty Auto
+BHARTIARTL,Bharti Airtel,Telecommunication,Nifty 50
+BHARTIHEXA,Bharti Hexacom,Telecommunication,Midcap 150
+BHEL,Bharat Heavy Electricals,Capital Goods,Midcap 150; Nifty Energy
+BIOCON,Biocon,Healthcare,Midcap 150; Nifty Pharma; Nifty Healthcare
+BIRET,Brookfield India Real Estate Trust,Realty,Smallcap 250
+BLS,BLS International Services,Consumer Services,Smallcap 250
+BLUESTARCO,Blue Star,Consumer Durables,Midcap 150; Nifty Consumer Durables
+BOSCHLTD,Bosch,Automobile and Auto Components,Nifty Next 50; Nifty Auto
+BPCL,Bharat Petroleum Corporation,Oil Gas & Consumable Fuels,Nifty Next 50; Nifty Energy; Nifty Oil & Gas
+BRIGADE,Brigade Enterprises,Realty,Smallcap 250; Nifty Realty
+BRITANNIA,Britannia Industries,Fast Moving Consumer Goods,Nifty Next 50; Nifty FMCG
+BSE,BSE,Financial Services,Nifty 50; Nifty Financial Services
+BSOFT,Birlasoft,Information Technology,Smallcap 250
+CAMS,Computer Age Management Services,Financial Services,Smallcap 250
+CANBK,Canara Bank,Financial Services,Nifty Next 50; Nifty Bank; Nifty PSU Bank
+CANFINHOME,Can Fin Homes,Financial Services,Smallcap 250
+CANHLIFE,Canara HSBC Life Insurance Company,Financial Services,Smallcap 250
+CAPLIPOINT,Caplin Point Laboratories,Healthcare,Smallcap 250
+CARBORUNIV,Carborundum Universal,Capital Goods,Smallcap 250
+CARTRADE,Cartrade Tech,Consumer Services,Smallcap 250
+CASTROLIND,Castrol India,Oil Gas & Consumable Fuels,Smallcap 250; Nifty Energy; Nifty Oil & Gas
+CCL,CCL Products (I),Fast Moving Consumer Goods,Smallcap 250
+CDSL,Central Depository Services (India),Financial Services,Smallcap 250
+CEATLTD,Ceat,Automobile and Auto Components,Smallcap 250
+CEMPRO,Cemindia Projects,Construction,Smallcap 250
+CENTRALBK,Central Bank of India,Financial Services,Smallcap 250; Nifty PSU Bank
+CESC,CESC,Power,Smallcap 250; Nifty Energy
+CGCL,Capri Global Capital,Financial Services,Smallcap 250
+CGPOWER,CG Power and Industrial Solutions,Capital Goods,Nifty Next 50; Nifty Energy
+CHAMBLFERT,Chambal Fertilizers & Chemicals,Chemicals,Smallcap 250
+CHENNPETRO,Chennai Petroleum Corporation,Oil Gas & Consumable Fuels,Smallcap 250; Nifty Oil & Gas
+CHOICEIN,Choice International,Financial Services,Smallcap 250
+CHOLAFIN,Cholamandalam Investment and Finance Company,Financial Services,Nifty Next 50; Nifty Financial Services
+CHOLAHLDNG,Cholamandalam Financial Holdings,Financial Services,Smallcap 250
+CIEINDIA,CIE Automotive India,Automobile and Auto Components,Smallcap 250
+CIPLA,Cipla,Healthcare,Nifty 50; Nifty Pharma; Nifty Healthcare
+CLEAN,Clean Science and Technology,Chemicals,Smallcap 250
+CLEANMAX,Clean Max Enviro Energy Solutions,Power,Smallcap 250
+CMPDI,Central Mine Planning & Design Institute,Services,Smallcap 250
+COALINDIA,Coal India,Oil Gas & Consumable Fuels,Nifty 50; Nifty Energy
+COCHINSHIP,Cochin Shipyard,Capital Goods,Midcap 150
+COFORGE,Coforge,Information Technology,Midcap 150; Nifty IT
+COHANCE,Cohance Lifesciences,Healthcare,Smallcap 250
+COLPAL,Colgate Palmolive (India),Fast Moving Consumer Goods,Midcap 150; Nifty FMCG
+CONCOR,Container Corporation of India,Services,Midcap 150
+CONCORDBIO,Concord Biotech,Healthcare,Smallcap 250
+COROMANDEL,Coromandel International,Chemicals,Midcap 150
+CPPLUS,Aditya Infotech,Capital Goods,Smallcap 250
+CRAFTSMAN,Craftsman Automation,Automobile and Auto Components,Smallcap 250
+CREDITACC,CreditAccess Grameen,Financial Services,Smallcap 250
+CRISIL,CRISIL,Financial Services,Midcap 150
+CROMPTON,Crompton Greaves Consumer Electricals,Consumer Durables,Smallcap 250; Nifty Consumer Durables
+CUB,City Union Bank,Financial Services,Smallcap 250
+CUMMINSIND,Cummins India,Capital Goods,Nifty Next 50
+CUPID,Cupid,Fast Moving Consumer Goods,Smallcap 250
+CYIENT,Cyient,Information Technology,Smallcap 250
+DABUR,Dabur India,Fast Moving Consumer Goods,Midcap 150; Nifty FMCG
+DALBHARAT,Dalmia Bharat,Construction Materials,Midcap 150
+DATAPATTNS,Data Patterns (India),Capital Goods,Smallcap 250
+DEEPAKFERT,Deepak Fertilisers & Petrochemicals Corp.,Chemicals,Smallcap 250
+DEEPAKNTR,Deepak Nitrite,Chemicals,Smallcap 250
+DELHIVERY,Delhivery,Services,Smallcap 250
+DEVYANI,Devyani International,Consumer Services,Smallcap 250
+DIVISLAB,Divi's Laboratories,Healthcare,Nifty Next 50; Nifty Pharma; Nifty Healthcare
+DIXON,Dixon Technologies (India),Consumer Durables,Midcap 150; Nifty Consumer Durables
+DLF,DLF,Realty,Nifty Next 50; Nifty Realty
+DMART,Avenue Supermarts,Consumer Services,Nifty Next 50
+DOMS,DOMS Industries,Fast Moving Consumer Goods,Smallcap 250
+DRREDDY,Dr. Reddy's Laboratories,Healthcare,Nifty 50; Nifty Pharma; Nifty Healthcare
+ECLERX,eClerx Services,Services,Smallcap 250
+EICHERMOT,Eicher Motors,Automobile and Auto Components,Nifty 50; Nifty Auto
+EIDPARRY,E.I.D. Parry (India),Fast Moving Consumer Goods,Smallcap 250
+EIHOTEL,EIH,Consumer Services,Smallcap 250
+ELECON,Elecon Engineering Co.,Capital Goods,Smallcap 250
+ELGIEQUIP,Elgi Equipments,Capital Goods,Smallcap 250
+EMAMILTD,Emami,Fast Moving Consumer Goods,Smallcap 250
+EMBASSY,EMBASSY OFFICE PARKS REIT,Realty,Midcap 150
+EMCURE,Emcure Pharmaceuticals,Healthcare,Smallcap 250
+EMMVEE,Emmvee Photovoltaic Power,Capital Goods,Smallcap 250
+ENDURANCE,Endurance Technologies,Automobile and Auto Components,Midcap 150
+ENGINERSIN,Engineers India,Construction,Smallcap 250
+ENRIN,Siemens Energy India,Capital Goods,Nifty Next 50; Nifty Energy
+ESCORTS,Escorts Kubota,Capital Goods,Midcap 150
+ETERNAL,Eternal,Consumer Services,Nifty 50
+EXIDEIND,Exide Industries,Automobile and Auto Components,Midcap 150
+FACT,Fertilisers and Chemicals Travancore,Chemicals,Midcap 150
+FEDERALBNK,Federal Bank,Financial Services,Midcap 150; Nifty Bank
+FINCABLES,Finolex Cables,Capital Goods,Smallcap 250
+FIRSTCRY,Brainbees Solutions,Consumer Services,Smallcap 250
+FIVESTAR,Five-Star Business Finance,Financial Services,Smallcap 250
+FLUOROCHEM,Gujarat Fluorochemicals,Chemicals,Midcap 150
+FORCEMOT,Force Motors,Automobile and Auto Components,Smallcap 250
+FORTIS,Fortis Healthcare,Healthcare,Midcap 150; Nifty Healthcare
+FRACTAL,Fractal Analytics,Information Technology,Smallcap 250
+FSL,Firstsource Solutions,Services,Smallcap 250
+GABRIEL,Gabriel India,Automobile and Auto Components,Smallcap 250
+GAIL,GAIL (India),Oil Gas & Consumable Fuels,Nifty Next 50; Nifty Energy; Nifty Oil & Gas
+GALLANTT,Gallantt Ispat,Capital Goods,Smallcap 250
+GESHIP,Great Eastern Shipping Co.,Services,Smallcap 250
+GICRE,General Insurance Corporation of India,Financial Services,Midcap 150
+GILLETTE,Gillette India,Fast Moving Consumer Goods,Smallcap 250
+GLAND,Gland Pharma,Healthcare,Smallcap 250; Nifty Pharma; Nifty Healthcare
+GLAXO,Glaxosmithkline Pharmaceuticals,Healthcare,Midcap 150
+GLENMARK,Glenmark Pharmaceuticals,Healthcare,Midcap 150; Nifty Pharma; Nifty Healthcare
+GMDCLTD,Gujarat Mineral Development Corporation,Metals & Mining,Smallcap 250
+GMRAIRPORT,GMR Airports,Services,Midcap 150
+GODFRYPHLP,Godfrey Phillips India,Fast Moving Consumer Goods,Midcap 150; Nifty FMCG
+GODREJCP,Godrej Consumer Products,Fast Moving Consumer Goods,Nifty Next 50; Nifty FMCG
+GODREJIND,Godrej Industries,Diversified,Midcap 150
+GODREJPROP,Godrej Properties,Realty,Midcap 150; Nifty Realty
+GPIL,Godawari Power & Ispat,Capital Goods,Smallcap 250
+GRANULES,Granules India,Healthcare,Smallcap 250
+GRAPHITE,Graphite India,Capital Goods,Smallcap 250
+GRASIM,Grasim Industries,Construction Materials,Nifty 50
+GRAVITA,Gravita India,Metals & Mining,Smallcap 250
+GROWW,Billionbrains Garage Ventures,Financial Services,Midcap 150
+GRSE,Garden Reach Shipbuilders & Engineers,Capital Goods,Smallcap 250
+GVT&D,GE Vernova T&D India,Capital Goods,Midcap 150; Nifty Energy
+HAL,Hindustan Aeronautics,Capital Goods,Nifty Next 50
+HAVELLS,Havells India,Consumer Durables,Midcap 150; Nifty Consumer Durables
+HBLENGINE,HBL Engineering,Capital Goods,Smallcap 250
+HCLTECH,HCL Technologies,Information Technology,Nifty 50; Nifty IT
+HDBFS,HDB Financial Services,Financial Services,Midcap 150
+HDFCAMC,HDFC Asset Management Company,Financial Services,Nifty Next 50
+HDFCBANK,HDFC Bank,Financial Services,Nifty 50; Nifty Bank; Nifty Financial Services
+HDFCLIFE,HDFC Life Insurance Company,Financial Services,Nifty 50; Nifty Financial Services
+HEGAM,HEG Advanced Materials,Capital Goods,Smallcap 250
+HEGRAPHITE,HEG,Capital Goods,Smallcap 250
+HEROMOTOCO,Hero MotoCorp,Automobile and Auto Components,Midcap 150; Nifty Auto
+HEXT,Hexaware Technologies,Information Technology,Midcap 150
+HFCL,HFCL,Telecommunication,Smallcap 250
+HINDALCO,Hindalco Industries,Metals & Mining,Nifty 50; Nifty Metal
+HINDCOPPER,Hindustan Copper,Metals & Mining,Midcap 150; Nifty Metal
+HINDPETRO,Hindustan Petroleum Corporation,Oil Gas & Consumable Fuels,Midcap 150; Nifty Energy; Nifty Oil & Gas
+HINDUNILVR,Hindustan Unilever,Fast Moving Consumer Goods,Nifty 50; Nifty FMCG
+HINDZINC,Hindustan Zinc,Metals & Mining,Nifty Next 50; Nifty Metal
+HOMEFIRST,Home First Finance Company India,Financial Services,Smallcap 250
+HONASA,Honasa Consumer,Fast Moving Consumer Goods,Smallcap 250
+HONAUT,Honeywell Automation India,Capital Goods,Smallcap 250
+HSCL,Himadri Speciality Chemical,Chemicals,Smallcap 250
+HUDCO,Housing & Urban Development Corporation,Financial Services,Midcap 150
+HYUNDAI,Hyundai Motor India,Automobile and Auto Components,Nifty Next 50; Nifty Auto
+ICICIAMC,ICICI Prudential Asset Management Company,Financial Services,Midcap 150
+ICICIBANK,ICICI Bank,Financial Services,Nifty 50; Nifty Bank; Nifty Financial Services
+ICICIGI,ICICI Lombard General Insurance Company,Financial Services,Midcap 150; Nifty Financial Services
+ICICILIFE,ICICI Life Insurance,Financial Services,Midcap 150
+IDBI,IDBI Bank,Financial Services,Smallcap 250
+IDEA,Vodafone Idea,Telecommunication,Nifty Next 50
+IDFCFIRSTB,IDFC First Bank,Financial Services,Midcap 150; Nifty Bank
+IEX,Indian Energy Exchange,Financial Services,Smallcap 250
+IFCI,IFCI,Financial Services,Smallcap 250
+IGIL,International Gemological Institute,Services,Smallcap 250
+IGL,Indraprastha Gas,Oil Gas & Consumable Fuels,Smallcap 250; Nifty Energy; Nifty Oil & Gas
+IIFL,IIFL Finance,Financial Services,Smallcap 250
+IKS,Inventurus Knowledge Solutions,Information Technology,Smallcap 250
+INDHOTEL,Indian Hotels Co.,Consumer Services,Midcap 150
+INDIACEM,India Cements,Construction Materials,Smallcap 250
+INDIAMART,Indiamart Intermesh,Consumer Services,Smallcap 250
+INDIANB,Indian Bank,Financial Services,Midcap 150; Nifty PSU Bank
+INDIGO,InterGlobe Aviation,Services,Nifty 50
+INDUSINDBK,IndusInd Bank,Financial Services,Midcap 150; Nifty Bank
+INDUSTOWER,Indus Towers,Telecommunication,Midcap 150
+INFY,Infosys,Information Technology,Nifty 50; Nifty IT
+INOXINDIA,INOX India,Capital Goods,Smallcap 250
+INOXWIND,Inox Wind,Capital Goods,Smallcap 250; Nifty Energy
+INTELLECT,Intellect Design Arena,Information Technology,Smallcap 250
+IOB,Indian Overseas Bank,Financial Services,Midcap 150; Nifty PSU Bank
+IOC,Indian Oil Corporation,Oil Gas & Consumable Fuels,Nifty Next 50; Nifty Energy; Nifty Oil & Gas
+IPCALAB,Ipca Laboratories,Healthcare,Midcap 150; Nifty Pharma; Nifty Healthcare
+IRB,IRB Infrastructure Developers,Construction,Smallcap 250
+IRCON,IRCON International,Construction,Smallcap 250
+IRCTC,Indian Railway Catering And Tourism Corporation,Consumer Services,Midcap 150
+IREDA,Indian Renewable Energy Development Agency,Financial Services,Midcap 150
+IRFC,Indian Railway Finance Corporation,Financial Services,Nifty Next 50
+ITC,ITC,Fast Moving Consumer Goods,Nifty 50; Nifty FMCG
+ITCHOTELS,ITC Hotels,Consumer Services,Midcap 150
+ITI,ITI,Telecommunication,Smallcap 250
+J&KBANK,Jammu & Kashmir Bank,Financial Services,Smallcap 250
+JAINREC,Jain Resource Recycling,Metals & Mining,Smallcap 250
+JBMA,JBM Auto,Automobile and Auto Components,Smallcap 250
+JINDALSAW,Jindal Saw,Capital Goods,Smallcap 250
+JINDALSTEL,Jindal Steel,Metals & Mining,Nifty Next 50; Nifty Metal
+JIOFIN,Jio Financial Services,Financial Services,Nifty 50; Nifty Financial Services
+JKCEMENT,J.K. Cement,Construction Materials,Midcap 150
+JKTYRE,JK Tyre & Industries,Automobile and Auto Components,Smallcap 250
+JMFINANCIL,JM Financial,Financial Services,Smallcap 250
+JPPOWER,Jaiprakash Power Ventures,Power,Smallcap 250; Nifty Energy
+JSL,Jindal Stainless,Metals & Mining,Midcap 150; Nifty Metal
+JSWCEMENT,JSW Cement,Construction Materials,Smallcap 250
+JSWENERGY,JSW Energy,Power,Midcap 150; Nifty Energy
+JSWINFRA,JSW Infrastructure,Services,Midcap 150
+JSWSTEEL,JSW Steel,Metals & Mining,Nifty 50; Nifty Metal
+JUBLFOOD,Jubilant Foodworks,Consumer Services,Midcap 150
+JUBLINGREA,Jubilant Ingrevia,Chemicals,Smallcap 250
+JWL,Jupiter Wagons,Capital Goods,Smallcap 250
+JYOTICNC,Jyoti CNC Automation,Capital Goods,Smallcap 250
+KAJARIACER,Kajaria Ceramics,Consumer Durables,Smallcap 250; Nifty Consumer Durables
+KALYANKJIL,Kalyan Jewellers India,Consumer Durables,Midcap 150; Nifty Consumer Durables
+KARURVYSYA,Karur Vysya Bank,Financial Services,Smallcap 250
+KAYNES,Kaynes Technology India,Capital Goods,Smallcap 250
+KEC,Kec International,Construction,Smallcap 250
+KEI,KEI Industries,Capital Goods,Midcap 150
+KFINTECH,Kfin Technologies,Financial Services,Smallcap 250
+KIMS,Krishna Institute of Medical Sciences,Healthcare,Smallcap 250; Nifty Healthcare
+KIRLOSBROS,Kirloskar Brothers,Capital Goods,Smallcap 250
+KIRLOSENG,Kirloskar Oil Eng,Capital Goods,Smallcap 250
+KOTAKBANK,Kotak Mahindra Bank,Financial Services,Nifty 50; Nifty Bank; Nifty Financial Services
+KPIL,Kalpataru Projects International,Construction,Smallcap 250
+KPITTECH,KPIT Technologies,Information Technology,Smallcap 250
+KPRMILL,K.P.R. Mill,Textiles,Midcap 150
+KSB,KSB,Capital Goods,Smallcap 250
+LALPATHLAB,Dr. Lal Path Labs,Healthcare,Smallcap 250
+LAURUSLABS,Laurus Labs,Healthcare,Midcap 150; Nifty Pharma; Nifty Healthcare
+LEMONTREE,Lemon Tree Hotels,Consumer Services,Smallcap 250
+LENSKART,Lenskart Solutions,Consumer Services,Midcap 150
+LGEINDIA,LG Electronics India,Consumer Durables,Midcap 150; Nifty Consumer Durables
+LICHSGFIN,LIC Housing Finance,Financial Services,Midcap 150; Nifty Financial Services
+LICI,Life Insurance Corporation of India,Financial Services,Midcap 150
+LINDEINDIA,Linde India,Chemicals,Midcap 150
+LLOYDSME,Lloyds Metals And Energy,Metals & Mining,Midcap 150; Nifty Metal
+LODHA,Lodha Developers,Realty,Midcap 150; Nifty Realty
+LT,Larsen & Toubro,Construction,Nifty 50
+LTF,L&T Finance,Financial Services,Midcap 150
+LTFOODS,LT Foods,Fast Moving Consumer Goods,Smallcap 250
+LTM,LTM,Information Technology,Nifty Next 50; Nifty IT
+LTTS,L&T Technology Services,Information Technology,Midcap 150
+LUPIN,Lupin,Healthcare,Midcap 150; Nifty Pharma; Nifty Healthcare
+M&M,Mahindra & Mahindra,Automobile and Auto Components,Nifty 50; Nifty Auto
+M&MFIN,Mahindra & Mahindra Financial Services,Financial Services,Midcap 150
+MAHABANK,Bank of Maharashtra,Financial Services,Midcap 150; Nifty PSU Bank
+MANAPPURAM,Manappuram Finance,Financial Services,Smallcap 250
+MANKIND,Mankind Pharma,Healthcare,Midcap 150; Nifty Pharma; Nifty Healthcare
+MARICO,Marico,Fast Moving Consumer Goods,Midcap 150; Nifty FMCG
+MARUTI,Maruti Suzuki India,Automobile and Auto Components,Nifty 50; Nifty Auto
+MAXHEALTH,Max Healthcare Institute,Healthcare,Nifty 50; Nifty Healthcare
+MAZDOCK,Mazagoan Dock Shipbuilders,Capital Goods,Nifty Next 50
+MCX,Multi Commodity Exchange of India,Financial Services,Midcap 150
+MEDANTA,Global Health,Healthcare,Midcap 150
+MEESHO,Meesho,Consumer Services,Midcap 150
+MFSL,Max Financial Services,Financial Services,Midcap 150; Nifty Financial Services
+MGL,Mahanagar Gas,Oil Gas & Consumable Fuels,Smallcap 250; Nifty Energy; Nifty Oil & Gas
+MINDACORP,Minda Corporation,Automobile and Auto Components,Smallcap 250
+MMTC,MMTC,Services,Smallcap 250
+MOTHERSON,Samvardhana Motherson International,Automobile and Auto Components,Nifty Next 50; Nifty Auto
+MOTILALOFS,Motilal Oswal Financial Services,Financial Services,Midcap 150
+MPHASIS,MphasiS,Information Technology,Midcap 150; Nifty IT
+MRF,MRF,Automobile and Auto Components,Midcap 150
+MRPL,Mangalore Refinery & Petrochemicals,Oil Gas & Consumable Fuels,Smallcap 250
+MSUMI,Motherson Sumi Wiring India,Automobile and Auto Components,Smallcap 250
+MTARTECH,MTAR Technologies,Capital Goods,Smallcap 250
+MUTHOOTFIN,Muthoot Finance,Financial Services,Nifty Next 50; Nifty Financial Services
+NAM-INDIA,Nippon Life India Asset Management,Financial Services,Midcap 150
+NATCOPHARM,NATCO Pharma,Healthcare,Smallcap 250
+NATIONALUM,National Aluminium Co.,Metals & Mining,Midcap 150; Nifty Metal
+NAUKRI,Info Edge (India),Consumer Services,Midcap 150
+NAVA,Nava,Power,Smallcap 250; Nifty Energy
+NAVINFLUOR,Navin Fluorine International,Chemicals,Smallcap 250
+NBCC,NBCC (India),Construction,Smallcap 250
+NCC,NCC,Construction,Smallcap 250
+NESTLEIND,Nestle India,Fast Moving Consumer Goods,Nifty 50; Nifty FMCG
+NETWEB,Netweb Technologies India,Information Technology,Smallcap 250
+NEULANDLAB,Neuland Laboratories,Healthcare,Smallcap 250
+NH,Narayana Hrudayalaya,Healthcare,Midcap 150
+NHPC,NHPC,Power,Midcap 150; Nifty Energy
+NIACL,The New India Assurance Company,Financial Services,Smallcap 250
+NLCINDIA,NLC India,Power,Midcap 150; Nifty Energy
+NMDC,NMDC,Metals & Mining,Midcap 150; Nifty Metal
+NSLNISP,NMDC Steel,Metals & Mining,Smallcap 250
+NTPC,NTPC,Power,Nifty 50; Nifty Energy
+NTPCGREEN,NTPC Green Energy,Power,Midcap 150; Nifty Energy
+NUVAMA,Nuvama Wealth Management,Financial Services,Smallcap 250
+NUVOCO,Nuvoco Vistas Corporation,Construction Materials,Smallcap 250
+NYKAA,FSN E-Commerce Ventures,Consumer Services,Midcap 150
+OBEROIRLTY,Oberoi Realty,Realty,Midcap 150; Nifty Realty
+OFSS,Oracle Financial Services Software,Information Technology,Midcap 150; Nifty IT
+OIL,Oil India,Oil Gas & Consumable Fuels,Midcap 150; Nifty Energy; Nifty Oil & Gas
+OLAELEC,Ola Electric Mobility,Automobile and Auto Components,Smallcap 250
+OLECTRA,Olectra Greentech,Automobile and Auto Components,Smallcap 250
+ONESOURCE,Onesource Specialty Pharma,Healthcare,Smallcap 250
+ONGC,Oil & Natural Gas Corporation,Oil Gas & Consumable Fuels,Nifty 50; Nifty Energy; Nifty Oil & Gas
+PAGEIND,Page Industries,Textiles,Midcap 150
+PARADEEP,Paradeep Phosphates,Chemicals,Smallcap 250
+PATANJALI,Patanjali Foods,Fast Moving Consumer Goods,Midcap 150; Nifty FMCG
+PAYTM,One 97 Communications,Financial Services,Midcap 150
+PCBL,PCBL Chemical,Chemicals,Smallcap 250
+PERSISTENT,Persistent Systems,Information Technology,Midcap 150; Nifty IT
+PETRONET,Petronet LNG,Oil Gas & Consumable Fuels,Midcap 150; Nifty Energy; Nifty Oil & Gas
+PFC,Power Finance Corporation,Financial Services,Nifty Next 50; Nifty Financial Services
+PFOCUS,Prime Focus,Media Entertainment & Publication,Smallcap 250; Nifty Media
+PGEL,PG Electroplast,Consumer Durables,Smallcap 250; Nifty Consumer Durables
+PHOENIXLTD,Phoenix Mills,Realty,Midcap 150; Nifty Realty
+PIDILITIND,Pidilite Industries,Chemicals,Nifty Next 50
+PIIND,PI Industries,Chemicals,Midcap 150
+PINELABS,Pine Labs,Financial Services,Smallcap 250
+PIRAMALFIN,Piramal Finance,Financial Services,Midcap 150
+PNB,Punjab National Bank,Financial Services,Nifty Next 50; Nifty Bank; Nifty PSU Bank
+PNBHOUSING,PNB Housing Finance,Financial Services,Smallcap 250
+POLICYBZR,PB Fintech,Financial Services,Midcap 150
+POLYCAB,Polycab India,Capital Goods,Nifty Next 50
+POLYMED,Poly Medicure,Healthcare,Smallcap 250
+POONAWALLA,Poonawalla Fincorp,Financial Services,Smallcap 250
+POWERGRID,Power Grid Corporation of India,Power,Nifty 50; Nifty Energy
+POWERINDIA,Hitachi Energy India,Capital Goods,Nifty Next 50; Nifty Energy
+PPLPHARMA,Piramal Pharma,Healthcare,Smallcap 250; Nifty Pharma
+PREMIERENE,Premier Energies,Capital Goods,Midcap 150
+PRESTIGE,Prestige Estates Projects,Realty,Midcap 150; Nifty Realty
+PRIVISCL,Privi Speciality Chemicals,Chemicals,Smallcap 250
+PTCIL,PTC Industries,Capital Goods,Smallcap 250
+PVRINOX,PVR INOX,Media Entertainment & Publication,Smallcap 250; Nifty Media
+PWL,Physicswallah,Consumer Services,Smallcap 250
+RADICO,Radico Khaitan,Fast Moving Consumer Goods,Midcap 150; Nifty FMCG
+RAILTEL,Railtel Corporation Of India,Telecommunication,Smallcap 250
+RAINBOW,Rainbow Childrens Medicare,Healthcare,Smallcap 250
+RAMCOCEM,The Ramco Cements,Construction Materials,Smallcap 250
+RBLBANK,RBL Bank,Financial Services,Smallcap 250
+RECLTD,REC,Financial Services,Midcap 150; Nifty Financial Services
+REDINGTON,Redington,Services,Smallcap 250
+RELIANCE,Reliance Industries,Oil Gas & Consumable Fuels,Nifty 50; Nifty Energy; Nifty Oil & Gas
+RHIM,RHI MAGNESITA INDIA,Capital Goods,Smallcap 250
+RITES,RITES,Construction,Smallcap 250
+RKFORGE,Ramkrishna Forgings,Automobile and Auto Components,Smallcap 250
+RPOWER,Reliance Power,Power,Smallcap 250; Nifty Energy
+RRKABEL,R R Kabel,Capital Goods,Smallcap 250
+RUBICON,Rubicon Research,Healthcare,Smallcap 250
+RVNL,Rail Vikas Nigam,Construction,Midcap 150
+SAGILITY,Sagility,Information Technology,Smallcap 250
+SAIL,Steel Authority of India,Metals & Mining,Midcap 150; Nifty Metal
+SAILIFE,Sai Life Sciences,Healthcare,Smallcap 250; Nifty Pharma
+SAMMAANCAP,Sammaan Capital,Financial Services,Smallcap 250
+SANSERA,Sansera Engineering,Automobile and Auto Components,Smallcap 250
+SARDAEN,Sarda Energy and Minerals,Metals & Mining,Smallcap 250
+SBICARD,SBI Cards and Payment Services,Financial Services,Midcap 150; Nifty Financial Services
+SBILIFE,SBI Life Insurance Company,Financial Services,Nifty 50; Nifty Financial Services
+SBIN,State Bank of India,Financial Services,Nifty 50; Nifty Bank; Nifty Financial Services; Nifty PSU Bank
+SCHAEFFLER,Schaeffler India,Automobile and Auto Components,Midcap 150
+SCHNEIDER,Schneider Electric Infrastructure,Capital Goods,Smallcap 250
+SCI,Shipping Corporation of India,Services,Smallcap 250
+SHREECEM,Shree Cement,Construction Materials,Midcap 150
+SHRIPISTON,SPR Auto Technologies,Automobile and Auto Components,Smallcap 250
+SHRIRAMFIN,Shriram Finance,Financial Services,Nifty 50; Nifty Financial Services
+SHYAMMETL,Shyam Metalics and Energy,Capital Goods,Smallcap 250
+SIEMENS,Siemens,Capital Goods,Nifty Next 50; Nifty Energy
+SIGNATURE,Signatureglobal (India),Realty,Smallcap 250
+SJVN,SJVN,Power,Smallcap 250
+SOBHA,Sobha,Realty,Smallcap 250; Nifty Realty
+SOLARINDS,Solar Industries India,Chemicals,Nifty Next 50
+SONACOMS,Sona BLW Precision Forgings,Automobile and Auto Components,Smallcap 250; Nifty Auto
+SRF,SRF,Chemicals,Midcap 150
+STARHEALTH,Star Health and Allied Insurance Company,Financial Services,Smallcap 250
+STLTECH,Sterlite Technologies,Telecommunication,Smallcap 250
+SUMICHEM,Sumitomo Chemical India,Chemicals,Smallcap 250
+SUNDARMFIN,Sundaram Finance,Financial Services,Midcap 150
+SUNPHARMA,Sun Pharmaceutical Industries,Healthcare,Nifty 50; Nifty Pharma; Nifty Healthcare
+SUNTV,Sun TV Network,Media Entertainment & Publication,Smallcap 250; Nifty Media
+SUPREMEIND,Supreme Industries,Capital Goods,Midcap 150
+SUZLON,Suzlon Energy,Capital Goods,Midcap 150; Nifty Energy
+SWANCORP,Swan Corp,Chemicals,Smallcap 250
+SWIGGY,Swiggy,Consumer Services,Midcap 150
+SYNGENE,Syngene International,Healthcare,Smallcap 250
+SYRMA,Syrma SGS Technology,Capital Goods,Smallcap 250
+TARIL,Transformers And Rectifiers (India),Capital Goods,Smallcap 250
+TATACAP,Tata Capital,Financial Services,Nifty Next 50
+TATACHEM,Tata Chemicals,Chemicals,Smallcap 250
+TATACOMM,Tata Communications,Telecommunication,Midcap 150
+TATACONSUM,Tata Consumer Products,Fast Moving Consumer Goods,Nifty 50; Nifty FMCG
+TATAELXSI,Tata Elxsi,Information Technology,Smallcap 250
+TATAINVEST,Tata Investment Corporation,Financial Services,Midcap 150
+TATAPOWER,Tata Power Co.,Power,Nifty Next 50; Nifty Energy
+TATASTEEL,Tata Steel,Metals & Mining,Nifty 50; Nifty Metal
+TATATECH,Tata Technologies,Information Technology,Smallcap 250
+TBOTEK,TBO Tek,Consumer Services,Smallcap 250
+TCS,Tata Consultancy Services,Information Technology,Nifty 50; Nifty IT
+TDPOWERSYS,TD Power Systems,Capital Goods,Smallcap 250; Nifty Energy
+TECHM,Tech Mahindra,Information Technology,Nifty 50; Nifty IT
+TECHNOE,Techno Electric & Engineering Company,Construction,Smallcap 250
+TEGA,Tega Industries,Capital Goods,Smallcap 250
+TEJASNET,Tejas Networks,Telecommunication,Smallcap 250
+TENNIND,Tenneco Clean Air India,Automobile and Auto Components,Smallcap 250
+THANGAMAYL,Thangamayil Jewellery,Consumer Durables,Smallcap 250; Nifty Consumer Durables
+THERMAX,Thermax,Capital Goods,Midcap 150; Nifty Energy
+TIINDIA,Tube Investments of India,Automobile and Auto Components,Midcap 150; Nifty Auto
+TIMKEN,Timken India,Capital Goods,Smallcap 250
+TITAGARH,Titagarh Rail Systems,Capital Goods,Smallcap 250
+TITAN,Titan Company,Consumer Durables,Nifty 50; Nifty Consumer Durables
+TMCV,Tata Motors,Capital Goods,Nifty Next 50
+TMPV,Tata Motors Passenger Vehicles,Automobile and Auto Components,Nifty 50; Nifty Auto
+TORNTPHARM,Torrent Pharmaceuticals,Healthcare,Nifty Next 50; Nifty Pharma; Nifty Healthcare
+TORNTPOWER,Torrent Power,Power,Midcap 150; Nifty Energy
+TRENT,Trent,Consumer Services,Nifty 50
+TRIDENT,Trident,Textiles,Smallcap 250
+TRITURBINE,Triveni Turbine,Capital Goods,Smallcap 250
+TTML,Tata Teleservices (Maharashtra),Telecommunication,Smallcap 250
+TVSMOTOR,TVS Motor Company,Automobile and Auto Components,Nifty Next 50; Nifty Auto
+UBL,United Breweries,Fast Moving Consumer Goods,Midcap 150; Nifty FMCG
+UCOBANK,UCO Bank,Financial Services,Smallcap 250; Nifty PSU Bank
+ULTRACEMCO,UltraTech Cement,Construction Materials,Nifty 50
+UNIONBANK,Union Bank of India,Financial Services,Nifty Next 50; Nifty Bank; Nifty PSU Bank
+UNITDSPR,United Spirits,Fast Moving Consumer Goods,Midcap 150; Nifty FMCG
+UNOMINDA,UNO Minda,Automobile and Auto Components,Midcap 150; Nifty Auto
+UPL,UPL,Chemicals,Midcap 150
+URBANCO,Urban Company,Consumer Services,Smallcap 250
+USHAMART,Usha Martin,Capital Goods,Smallcap 250
+UTIAMC,UTI Asset Management Company,Financial Services,Smallcap 250
+VAML,Vedanta Aluminium Metal,Metals & Mining,Nifty Next 50; Nifty Metal
+VBL,Varun Beverages,Fast Moving Consumer Goods,Nifty Next 50; Nifty FMCG
+VEDL,Vedanta,Metals & Mining,Nifty Next 50; Nifty Metal
+VEDPOWER,Vedanta Power,Power,Smallcap 250
+VIJAYA,Vijaya Diagnostic Centre,Healthcare,Smallcap 250
+VISL,Vedanta Iron and Steel,Metals & Mining,Smallcap 250
+VMM,Vishal Mega Mart,Consumer Services,Midcap 150
+VOGL,Vedanta Oil and Gas,Oil Gas & Consumable Fuels,Smallcap 250
+VOLTAS,Voltas,Consumer Durables,Midcap 150; Nifty Consumer Durables
+VTL,Vardhman Textiles,Textiles,Smallcap 250
+WAAREEENER,Waaree Energies,Capital Goods,Midcap 150
+WELCORP,Welspun Corp,Capital Goods,Smallcap 250
+WELSPUNLIV,Welspun Living,Textiles,Smallcap 250
+WHIRLPOOL,Whirlpool of India,Consumer Durables,Smallcap 250; Nifty Consumer Durables
+WIPRO,Wipro,Information Technology,Nifty Next 50; Nifty IT
+WOCKPHARMA,Wockhardt,Healthcare,Smallcap 250; Nifty Pharma
+YESBANK,Yes Bank,Financial Services,Midcap 150; Nifty Bank
+ZEEL,Zee Entertainment Enterprises,Media Entertainment & Publication,Smallcap 250; Nifty Media
+ZENSARTECH,Zensar Technolgies,Information Technology,Smallcap 250
+ZENTEC,Zen Technologies,Capital Goods,Smallcap 250
+ZFCVINDIA,ZF Commercial Vehicle Control Systems India,Automobile and Auto Components,Smallcap 250
+ZYDUSLIFE,Zydus Lifesciences,Healthcare,Nifty Next 50; Nifty Pharma; Nifty Healthcare
+ZYDUSWELL,Zydus Wellness,Fast Moving Consumer Goods,Smallcap 250

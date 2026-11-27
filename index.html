@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d4ed8">
+<title>Market Desk</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
+<style>
+  :root {
+    --bg: #f4f6fa; --card: #ffffff; --text: #0f172a; --muted: #64748b; --line: #e5e9f0;
+    --blue: #1d4ed8; --blue-soft: #e8efff; --green: #15803d; --green-soft: #e3f6e9;
+    --red: #c62828; --red-soft: #fdeaea; --amber: #b45309; --amber-soft: #fff4e0;
+    --purple: #6d28d9; --purple-soft: #f1ebff;
+    --radius: 14px; --shadow: 0 1px 2px rgba(15,23,42,.05), 0 2px 10px rgba(15,23,42,.04);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: var(--blue); }
+  .num { font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); }
+  .up { color: var(--green); } .down { color: var(--red); }
+  .hidden { display: none !important; }
+
+  /* Gate */
+  #gate { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .gate-box { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 28px 24px; width: 100%; max-width: 360px; text-align: center; }
+  .gate-box h1 { margin: 6px 0 4px; font-size: 22px; }
+  .gate-box p { margin: 0 0 18px; }
+  .gate-box input { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 16px; text-align: center; letter-spacing: .08em; }
+  .gate-box .btn-primary { width: 100%; margin-top: 10px; }
+  .gate-error { color: var(--red); font-size: 13px; min-height: 18px; margin-top: 8px; }
+  .btn-primary { background: var(--blue); color: #fff; border: 0; border-radius: 10px; padding: 11px 16px; font-weight: 600; }
+  .btn-ghost { background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-weight: 600; color: var(--text); }
+
+  /* Header */
+  header.top { background: var(--blue); color: #fff; padding: 14px 16px 12px; padding-top: calc(14px + env(safe-area-inset-top)); }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 1100px; margin: 0 auto; }
+  .brand { font-weight: 800; font-size: 19px; letter-spacing: -.01em; }
+  .asof { font-size: 12.5px; opacity: .9; margin-top: 2px; }
+  .stale { max-width: 1100px; margin: 10px auto 0; background: #fff4e0; color: #7c3d03; border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+
+  /* Market strip */
+  .strip-wrap { background: var(--card); border-bottom: 1px solid var(--line); }
+  .strip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; max-width: 1100px; margin: 0 auto; scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; background: #fbfcfe; }
+  .chip .n { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .chip .v { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .chip .c { font-size: 12px; font-weight: 600; margin-left: 4px; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 14px 12px 24px; }
+  .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 20px 4px 8px; }
+  .section-title h2 { font-size: 17px; margin: 0; }
+  .section-title .sub { font-size: 12.5px; color: var(--muted); }
+  .intro { font-size: 13.5px; color: #334155; margin: 2px 4px 10px; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 6px; }
+  .toolbar select, .toolbar input[type=search] { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: var(--card); min-height: 40px; }
+  .toolbar input[type=search] { flex: 1 1 220px; }
+  .seg { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg button { flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .seg button.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  /* Regime card */
+  .regime { border-radius: var(--radius); padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; border: 1px solid; }
+  .regime.bull { background: var(--green-soft); border-color: #bfe5cb; }
+  .regime.bear { background: var(--red-soft); border-color: #f3c6c6; }
+  .regime .icon { font-size: 26px; line-height: 1; }
+  .regime b { font-size: 15.5px; }
+  .regime .small { font-size: 13px; color: #334155; margin-top: 2px; }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1040px) { .cards { grid-template-columns: 1fr 1fr 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 14px; text-align: left; width: 100%; display: block; }
+  .card:hover { border-color: #c9d6f2; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .sym { font-weight: 800; font-size: 16px; letter-spacing: .01em; }
+  .cname { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+  .price-col { text-align: right; }
+  .price { font-weight: 700; }
+  .chg { font-size: 12.5px; font-weight: 600; }
+  .card-mid { display: flex; align-items: center; gap: 6px; margin: 10px 0 8px; flex-wrap: wrap; }
+  .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .lv { background: #f7f9fc; border-radius: 8px; padding: 5px 8px; }
+  .lv .k { font-size: 11px; color: var(--muted); }
+  .lv .v { font-weight: 700; font-size: 13.5px; }
+  .lv.stop .v { color: var(--red); }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+  .pill { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .03em; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .p-setup { background: var(--green); color: #fff; }
+  .p-leader { background: var(--green-soft); color: var(--green); }
+  .p-neutral { background: #eef1f5; color: var(--muted); }
+  .p-weak { background: var(--red-soft); color: var(--red); }
+  .p-avoid { background: var(--red); color: #fff; }
+  .tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--blue-soft); color: var(--blue); white-space: nowrap; }
+  .tag.mb { background: var(--purple-soft); color: var(--purple); }
+  .tag.grey { background: #eef1f5; color: var(--muted); }
+  .tag.red { background: var(--red-soft); color: var(--red); }
+  .rank { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .rank-bar { width: 60px; height: 6px; background: #eef1f5; border-radius: 3px; overflow: hidden; }
+  .rank-bar i { display: block; height: 100%; border-radius: 3px; }
+  .more { display: block; margin: 10px auto 0; }
+
+  /* Rows */
+  .rows { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .row { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--line); width: 100%; background: none; text-align: left; }
+  .row:last-child { border-bottom: 0; }
+  .row:hover { background: #f8fafd; }
+  .row .n { font-weight: 800; color: var(--muted); min-width: 22px; text-align: right; font-size: 13px; }
+  .row .left { min-width: 0; }
+  .row .spark { width: 70px; height: 26px; }
+  .row .right { text-align: right; min-width: 92px; }
+  .row.nonum { grid-template-columns: 1fr auto auto; }
+  @media (max-width: 400px) { .row .spark { display: none; } .row { grid-template-columns: auto 1fr auto; } .row.nonum { grid-template-columns: 1fr auto; } }
+  .count { font-size: 12.5px; color: var(--muted); margin: 6px 4px; }
+  .empty { text-align: center; color: var(--muted); padding: 24px 16px; background: var(--card); border-radius: var(--radius); border: 1px dashed var(--line); }
+
+  /* Prose */
+  .prose { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .prose h3 { margin: 20px 0 6px; font-size: 15.5px; }
+  .prose h3:first-child { margin-top: 0; }
+  .prose p, .prose li { color: #273449; }
+  .prose table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 6px 0; }
+  .prose td, .prose th { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; vertical-align: top; }
+  .prose th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+  .warn { background: var(--amber-soft); border-radius: 10px; padding: 10px 12px; color: #6b3a05; font-size: 13.5px; margin: 8px 0; }
+  .note { background: var(--blue-soft); border-radius: 10px; padding: 10px 12px; color: #1e3a8a; font-size: 13.5px; margin: 8px 0; }
+
+  /* Bottom nav */
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--card); border-top: 1px solid var(--line); display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); }
+  nav.tabs .inner { display: flex; width: 100%; max-width: 600px; }
+  nav.tabs button { flex: 1; background: none; border: 0; padding: 8px 2px 9px; font-size: 11px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  nav.tabs button svg { width: 22px; height: 22px; }
+  nav.tabs button.on { color: var(--blue); }
+
+  /* Detail sheet */
+  #sheet { position: fixed; inset: 0; z-index: 50; display: none; }
+  #sheet.open { display: block; }
+  .sheet-bg { position: absolute; inset: 0; background: rgba(15,23,42,.45); }
+  .sheet-panel { position: absolute; inset: 0; background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  @media (min-width: 900px) { .sheet-panel { inset: 24px auto 24px 50%; transform: translateX(-50%); width: 860px; border-radius: 18px; } }
+  .sheet-head { position: sticky; top: 0; z-index: 2; background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 12px; padding-top: calc(10px + env(safe-area-inset-top)); display: flex; align-items: center; gap: 10px; }
+  .icon-btn { background: none; border: 0; padding: 6px; border-radius: 8px; display: flex; }
+  .icon-btn svg { width: 24px; height: 24px; }
+  .sheet-title { flex: 1; min-width: 0; }
+  .sheet-title .sym { font-size: 18px; }
+  .star-btn.on svg { fill: #f5b301; stroke: #d99a00; }
+  .sheet-body { padding: 12px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; }
+  .box h3 { margin: 0 0 8px; font-size: 14.5px; }
+  .big-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .big-price .price { font-size: 24px; }
+  .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .badge { background: #f7f9fc; border-radius: 10px; padding: 8px 10px; }
+  .badge .k { font-size: 11.5px; color: var(--muted); }
+  .badge .v { font-weight: 800; font-size: 15px; }
+  .legend { font-size: 12px; color: var(--muted); min-height: 18px; }
+  #chart { height: 360px; width: 100%; position: relative; }
+  @media (max-width: 600px) { #chart { height: 300px; } }
+  .key { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .key i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+  .lv-table { width: 100%; border-collapse: collapse; }
+  .lv-table td { padding: 7px 4px; border-bottom: 1px solid var(--line); }
+  .lv-table tr:last-child td { border-bottom: 0; }
+  .lv-table td:last-child { text-align: right; font-weight: 700; }
+  .reasons { margin: 0; padding: 0; list-style: none; }
+  .reasons li { padding: 7px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: flex-start; }
+  .reasons li:last-child { border-bottom: 0; }
+  .reasons .ic { width: 20px; flex: 0 0 20px; text-align: center; font-weight: 800; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 600px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat { background: #f7f9fc; border-radius: 10px; padding: 8px 10px; }
+  .stat .k { font-size: 11.5px; color: var(--muted); }
+  .stat .v { font-weight: 700; }
+  .calc { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .calc input { width: 120px; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+  .calc-out { background: var(--blue-soft); color: #1e3a8a; border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .links a { text-decoration: none; }
+  footer.note-foot { max-width: 1100px; margin: 8px auto 0; padding: 0 16px 16px; font-size: 12px; color: var(--muted); text-align: center; }
+  .loading { text-align: center; padding: 40px 0; color: var(--muted); }
+
+  .flag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--amber-soft); color: var(--amber); white-space: nowrap; }
+  .flags-box li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .flags-box li:last-child { border-bottom: 0; }
+  .help-btn { color: #fff; border-color: rgba(255,255,255,.4); margin-right: 6px; }
+  .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 600px) { .stat-row { grid-template-columns: repeat(4, 1fr); } }
+  .tr-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 9px 12px; border-bottom: 1px solid var(--line); align-items: center; width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; }
+  .tr-row:last-child { border-bottom: 0; }
+  .tr-row .meta { font-size: 12px; color: var(--muted); }
+  .chips2 { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips2 .tag { cursor: pointer; border: 0; font-size: 12px; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (min-width: 720px) { .form { grid-template-columns: 2fr 1fr 1fr 1fr 1.4fr auto; align-items: end; } }
+  .form label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 3px; }
+  .form input, .form select { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; }
+  .form .full { grid-column: 1 / -1; }
+  @media (min-width: 720px) { .form .full { grid-column: auto; } }
+  .hold { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+  .hold + .hold { margin-top: 10px; }
+  .hold-status { margin-top: 8px; border-radius: 10px; padding: 8px 10px; font-size: 13.5px; }
+  .st-ok { background: var(--green-soft); color: #14532d; }
+  .st-warn { background: var(--amber-soft); color: #6b3a05; }
+  .st-bad { background: var(--red-soft); color: #7f1d1d; }
+  .x-btn { background: none; border: 0; color: var(--muted); font-size: 13px; text-decoration: underline; padding: 0; }
+  .sector-row { display: grid; grid-template-columns: 28px 1fr auto auto; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; }
+  .sector-row:last-child { border-bottom: 0; }
+  details.box summary { cursor: pointer; font-weight: 700; font-size: 14.5px; }
+  .qbars { display: flex; gap: 6px; align-items: flex-end; height: 70px; margin-top: 8px; }
+  .qbars div { flex: 1; text-align: center; font-size: 10.5px; color: var(--muted); display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+  .qbars i { display: block; border-radius: 4px 4px 0 0; margin: 0 auto 3px; width: 70%; }
+  textarea.backup { width: 100%; min-height: 80px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; font-family: ui-monospace, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <form class="gate-box" id="gate-form" autocomplete="off">
+    <div style="font-size:34px">📈</div>
+    <h1>Market Desk</h1>
+    <p class="muted">Private. Enter the passcode to continue.</p>
+    <input id="gate-input" type="password" placeholder="Passcode" aria-label="Passcode" autofocus>
+    <button class="btn-primary" type="submit">Open</button>
+    <div class="gate-error" id="gate-error"></div>
+  </form>
+</div>
+
+<header class="top">
+  <div class="top-row">
+    <div>
+      <div class="brand">📈 Market Desk</div>
+      <div class="asof" id="asof">Loading…</div>
+    </div>
+    <div style="display:flex">
+      <button class="btn-ghost help-btn" id="btn-guide" title="How it works">? Guide</button>
+      <button class="btn-ghost help-btn" id="btn-reload" title="Reload data" aria-label="Reload data" style="margin-right:0">↻</button>
+    </div>
+  </div>
+  <div class="stale hidden" id="stale"></div>
+</header>
+
+<div class="strip-wrap"><div class="strip" id="strip"></div></div>
+
+<main>
+  <div class="toolbar" id="group-bar">
+    <select id="group" aria-label="Filter by index or sector"></select>
+  </div>
+
+  <!-- TODAY -->
+  <section id="view-today">
+    <div id="regime"></div>
+    <div id="mom-teaser" style="margin-top:10px"></div>
+
+    <div class="section-title"><h2>🟢 Buy-the-dip setups</h2><span class="sub" id="setup-sub"></span></div>
+    <p class="intro">These are momentum leaders in an uptrend that dipped this week but held their 20-day average. The tested plan: keep a fixed stop and review after about 2 months. <span id="reality"></span></p>
+    <div class="cards" id="setup-cards"></div>
+    <button class="btn-ghost more hidden" id="setup-more">Show more</button>
+
+    <div class="section-title"><h2>🔴 Exit or avoid</h2><span class="sub" id="avoid-sub"></span></div>
+    <p class="intro">These stocks are below their 200-day average and in the weakest 20% for momentum. If you own one, review it. If you don't, there's no reason to buy it yet.</p>
+    <div class="rows" id="avoid-rows"></div>
+    <button class="btn-ghost more hidden" id="avoid-more">Show more</button>
+
+    <div class="section-title"><h2>📒 Live track record</h2><span class="sub" id="tr-sub"></span></div>
+    <p class="intro">Every buy-the-dip setup is logged on the day it appears, then followed with the tested rule: exit at the stop, or after 40 sessions. These are real results going forward, with no hindsight.</p>
+    <div id="tr-stats"></div>
+    <div class="seg" id="tr-filter" style="margin:8px 0">
+      <button data-f="open" class="on">Open</button><button data-f="closed">Closed</button><button data-f="all">All</button>
+    </div>
+    <div class="rows" id="tr-rows"></div>
+    <button class="btn-ghost more hidden" id="tr-more">Show more</button>
+  </section>
+
+  <!-- MOMENTUM -->
+  <section id="view-momentum" class="hidden">
+    <div class="section-title"><h2>🔁 This month's momentum portfolio</h2><span class="sub" id="reb-sub"></span></div>
+    <p class="intro">This is the strongest-tested plan. On the first trading day of each month, hold these 25 stocks in equal amounts and swap out any that dropped off the list. <b>Safer version:</b> move to cash while the market banner is red.</p>
+    <div id="reb-box"></div>
+    <div id="mom-perf" style="margin-top:12px"></div>
+    <div class="note">💡 <b>Don't want to pick stocks yourself?</b> NSE's momentum indices follow a similar rule automatically. ETFs and index funds tracking the <b>Nifty200 Momentum 30</b> or <b>Nifty500 Momentum 50</b> can be bought like a single stock, which suits friends who won't rebalance every month.</div>
+    <div class="section-title"><h2>🚀 Live ranking today</h2><span class="sub">Strongest 12-month rise</span></div>
+    <p class="intro">Today's top 25, ranked by 12-month rise excluding the last month. Use this to see what's moving between monthly rebalances; the monthly portfolio above is what was tested.</p>
+    <div class="rows" id="mom-rows"></div>
+  </section>
+
+  <!-- MULTIBAGGER -->
+  <section id="view-mb" class="hidden">
+    <div class="section-title"><h2>💎 Multibagger Watch</h2><span class="sub">2–5 year ideas</span></div>
+    <p class="intro">These are smaller, cheap, cash-generating companies with improving prices: the traits that roughly <b>doubled the odds</b> of a stock becoming a multibagger in our test. Most still won't become one, and some will fall. Treat this as a research list: check the business, heed any ⚠ warnings, and spread your money across many names.</p>
+    <div id="mb-cohorts"></div>
+    <div class="cards" id="mb-cards"></div>
+    <button class="btn-ghost more hidden" id="mb-more">Show more</button>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="view-portfolio" class="hidden">
+    <div class="section-title"><h2>💼 My holdings</h2><span class="sub">Saved on this phone only</span></div>
+    <p class="intro">Add what you bought. Each day this shows your stop, when to review, and any warnings. Choose <b>Swing</b> for buy-the-dip trades (tested rule: fixed stop at 3 × ATR, review after 2 months) or <b>Long-term</b> for multibagger-style holdings, which are watched for warning signs instead.</p>
+    <div class="box">
+      <form class="form" id="hold-form" autocomplete="off">
+        <div class="full"><label for="h-sym">Stock</label><input id="h-sym" list="sym-list" placeholder="Symbol, e.g. RELIANCE" required></div>
+        <div><label for="h-price">Buy price ₹</label><input id="h-price" type="number" step="0.05" min="0" inputmode="decimal" required></div>
+        <div><label for="h-qty">Quantity</label><input id="h-qty" type="number" step="1" min="1" inputmode="numeric" required></div>
+        <div><label for="h-date">Buy date</label><input id="h-date" type="date" required></div>
+        <div><label for="h-plan">Plan</label><select id="h-plan"><option value="swing">Swing (1–2 months)</option><option value="long">Long-term (years)</option></select></div>
+        <div><button class="btn-primary" type="submit" style="width:100%">Add</button></div>
+      </form>
+      <datalist id="sym-list"></datalist>
+      <div class="gate-error" id="h-error" style="text-align:left"></div>
+    </div>
+    <div id="hold-summary"></div>
+    <div id="hold-list"></div>
+
+    <div class="section-title"><h2>⭐ Watchlist</h2><span class="sub">Tap ☆ on any stock to add</span></div>
+    <div class="rows" id="watch-rows"></div>
+
+    <details class="box" style="margin-top:16px">
+      <summary>Back up or move to another phone</summary>
+      <p class="muted" style="font-size:13px">Your holdings and watchlist live only in this browser. Copy this code somewhere safe, or paste it on another phone and tap Restore.</p>
+      <textarea class="backup" id="backup-text" aria-label="Backup code"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="btn-ghost" id="backup-copy" type="button">Copy</button><button class="btn-ghost" id="backup-restore" type="button">Restore from pasted code</button></div>
+      <div class="muted" id="backup-msg" style="font-size:13px;margin-top:6px"></div>
+    </details>
+  </section>
+
+  <!-- STOCKS -->
+  <section id="view-all" class="hidden">
+    <details class="box" id="sector-box">
+      <summary>📊 Sector strength <span class="muted" style="font-weight:400">— tap a sector to filter</span></summary>
+      <p class="muted" style="font-size:13px;margin:8px 0">Sectors are ranked by the median 12-month momentum of their stocks. This is for context only: in our test, strong sectors helped in earlier years but not in the most recent one.</p>
+      <div class="rows" id="sector-rows"></div>
+    </details>
+    <div class="toolbar">
+      <input type="search" id="all-search" placeholder="Search name, symbol or sector…" aria-label="Search">
+      <select id="all-sort" aria-label="Sort">
+        <option value="mom">Sort: Momentum rank</option>
+        <option value="chg">Sort: Today's gain</option>
+        <option value="chg_asc">Sort: Today's loss</option>
+        <option value="mb">Sort: Multibagger score</option>
+        <option value="name">Sort: Name A→Z</option>
+      </select>
+    </div>
+    <div class="seg" id="all-filter">
+      <button data-f="" class="on">All</button>
+      <button data-f="SETUP">Setup</button>
+      <button data-f="LEADER">Leader</button>
+      <button data-f="NEUTRAL">Neutral</button>
+      <button data-f="WEAK">Weak</button>
+      <button data-f="AVOID">Avoid</button>
+      <button data-f="mb">💎 Multibagger</button>
+      <button data-f="flag">⚠ Warnings</button>
+    </div>
+    <div class="count" id="all-count"></div>
+    <div class="rows" id="all-rows"></div>
+    <button class="btn-ghost more hidden" id="all-more">Show more</button>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="view-guide" class="hidden"><div class="prose" id="guide"></div></section>
+</main>
+
+<footer class="note-foot">
+  Private tool for personal use among friends. Automated rules, not investment advice.
+  Data: Yahoo Finance (daily) · NSE index lists. Charts: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a>.
+</footer>
+
+<nav class="tabs">
+  <div class="inner">
+    <button data-view="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Today</button>
+    <button data-view="momentum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Momentum</button>
+    <button data-view="mb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6z"/></svg>Multibagger</button>
+    <button data-view="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Portfolio</button>
+    <button data-view="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Stocks</button>
+  </div>
+</nav>
+
+<div id="sheet" aria-hidden="true">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <button class="icon-btn" data-close aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="sheet-title"><div class="sym" id="d-sym"></div><div class="cname" id="d-name" style="max-width:none"></div></div>
+      <button class="icon-btn star-btn" id="d-star" aria-label="Add to watchlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></button>
+    </div>
+    <div class="sheet-body" id="d-body"></div>
+  </div>
+</div>
+
+<script src="vendor/lightweight-charts.js"></script>
+<script>
+/* =====================================================================
+   SETTINGS — change these if you want
+   ===================================================================== */
+const PASSCODE = "friends2026";     // share this with your friends
+const PAGE_SIZE = 9;
+
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+const LIMITS = () => ({ setup: PAGE_SIZE, avoid: 10, mb: PAGE_SIZE, all: 60, tr: 15 });
+const state = {
+  data: null, view: "today",
+  group: store.get("md2.group", "All Nifty 500"),
+  limits: LIMITS(), trFilter: "open",
+  allSearch: "", allFilter: "", allSort: "mom",
+  watch: new Set(store.get("md.watch", [])),
+  holdings: store.get("md3.holdings", []),
+  risk: store.get("md2.risk", 2000),
+  chart: null, chartData: null, current: null, chartCache: {},
+};
+
+/* ---------------- formatting ---------------- */
+const inr = (v, d = 2) => v == null ? "—" : "₹" + Number(v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+const plain = (v, d = 2) => v == null ? "—" : Number(v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (v, d = 2) => v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(d) + "%";
+const cls = (v) => v > 0 ? "up" : v < 0 ? "down" : "muted";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const crore = (v) => v == null ? "—" : v >= 100000 ? "₹" + (v / 100000).toFixed(2) + " lakh cr" : "₹" + Math.round(v).toLocaleString("en-IN") + " cr";
+const LABELS = { SETUP: ["p-setup", "BUY-THE-DIP"], LEADER: ["p-leader", "LEADER"], NEUTRAL: ["p-neutral", "NEUTRAL"], WEAK: ["p-weak", "WEAK"], AVOID: ["p-avoid", "AVOID"] };
+const pill = (label) => { const [c, t] = LABELS[label] || LABELS.NEUTRAL; return `<span class="pill ${c}">${t}</span>`; };
+const mbTag = (r) => r.mb && r.mb.rank && r.mb.rank <= 25 ? `<span class="tag mb">💎 #${r.mb.rank}</span>` : "";
+const FLAG_SHORT = { wild: "⚠ Wild swings", results: "⚠ Results soon", loss: "⚠ Quarterly loss", falling: "⚠ Profit falling", promoter: "⚠ Promoter selling" };
+const flagTags = (r) => (r.flags || []).map(([c]) => `<span class="flag">${FLAG_SHORT[c] || "⚠"}</span>`).join(" ");
+
+function fmtDate(iso, withTime) {
+  if (!iso) return "—";
+  const d = new Date(iso.length === 10 ? iso + "T00:00:00+05:30" : iso);
+  const o = { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" };
+  if (withTime) Object.assign(o, { hour: "numeric", minute: "2-digit" });
+  return d.toLocaleString("en-IN", o);
+}
+const shortDate = (iso) => fmtDate(iso).replace(/ \d{4}$/, "");
+function addSessions(iso, n) {
+  const d = new Date(iso + "T00:00:00+05:30"); d.setDate(d.getDate() + Math.round(n * 7 / 5));
+  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+function rankBar(p) {
+  if (p == null) return `<span class="rank muted">unranked</span>`;
+  const col = p >= 80 ? "var(--green)" : p < 30 ? "var(--red)" : "#94a3b8";
+  return `<span class="rank"><span class="rank-bar"><i style="width:${p}%;background:${col}"></i></span>${p}/100</span>`;
+}
+function sparkSvg(vals, w = 70, h = 26) {
+  const v = (vals || []).filter(x => x != null);
+  if (v.length < 2) return "";
+  const min = Math.min(...v), max = Math.max(...v), span = max - min || 1;
+  const pts = v.map((y, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 2 - (y - min) / span * (h - 4)).toFixed(1)}`).join(" ");
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline fill="none" stroke="${v[v.length - 1] >= v[0] ? "#15803d" : "#c62828"}" stroke-width="1.6" points="${pts}"/></svg>`;
+}
+function statBox(k, v, c = "") { return `<div class="stat"><div class="k">${k}</div><div class="v ${c}">${v}</div></div>`; }
+
+/* ---------------- gate ---------------- */
+function initGate() {
+  if (store.get("md.ok", "") === PASSCODE) { $("#gate").remove(); return true; }
+  $("#gate-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if ($("#gate-input").value.trim() === PASSCODE) { store.set("md.ok", PASSCODE); $("#gate").remove(); start(); }
+    else $("#gate-error").textContent = "That passcode didn't work. Ask Vala for it.";
+  });
+  return false;
+}
+
+/* ---------------- data ---------------- */
+async function loadData() {
+  $("#asof").textContent = "Loading…";
+  try {
+    const res = await fetch("data/summary.json?v=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    state.data = await res.json();
+  } catch (err) {
+    $("#asof").textContent = "Could not load data";
+    $("#setup-cards").innerHTML = `<div class="empty">${location.protocol === "file:"
+      ? "Open this page from its website link (GitHub Pages), not as a file on your computer."
+      : "Could not load today's data. If the site is new, run the robot once (GitHub → Actions). Otherwise check your internet and press ↻."}</div>`;
+    return;
+  }
+  const d = state.data;
+  d.bySym = Object.fromEntries(d.stocks.map(s => [s.s, s]));
+  const groups = new Set(); d.stocks.forEach(s => s.groups.forEach(g => groups.add(g)));
+  const order = ["Nifty 50", "Nifty Next 50", "Midcap 150", "Smallcap 250"];
+  const sectors = [...groups].filter(g => !order.includes(g)).sort();
+  const industries = [...new Set(d.stocks.map(s => s.industry).filter(Boolean))].sort();
+  d.groupOptions = ["All Nifty 500", ...order.filter(g => groups.has(g)), ...sectors, ...industries.map(i => "Sector: " + i)];
+  $("#group").innerHTML = d.groupOptions.map(g => `<option>${esc(g)}</option>`).join("");
+  if (!d.groupOptions.includes(state.group)) state.group = "All Nifty 500";
+  $("#group").value = state.group;
+  $("#sym-list").innerHTML = d.stocks.map(s => `<option value="${esc(s.s)}">${esc(s.name)}</option>`).join("");
+  renderHeader();
+  renderAll();
+  routeFromHash();
+}
+
+const inGroup = (r) => {
+  const g = state.group;
+  if (g === "All Nifty 500") return true;
+  if (g.startsWith("Sector: ")) return r.industry === g.slice(8);
+  return r.groups.includes(g);
+};
+
+function renderHeader() {
+  const d = state.data;
+  const t = new Date(d.generated_at).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
+  $("#asof").textContent = `Prices as of ${fmtDate(d.as_of)} close · updated ${d.generated_at.slice(0, 10) === d.as_of ? t : fmtDate(d.generated_at, true)}`;
+  const age = (Date.now() - new Date(d.as_of + "T15:30:00+05:30")) / 864e5;
+  $("#stale").classList.toggle("hidden", age <= 4);
+  $("#stale").textContent = `⚠ This data is ${Math.floor(age)} days old. The daily update may have failed — check the robot on GitHub (Actions tab).`;
+  $("#strip").innerHTML = d.market.map(m => `<div class="chip"><div class="n">${esc(m.name)}</div>
+    <div class="v num">${m.price == null ? "—" : plain(m.price, m.name.startsWith("USD") ? 2 : m.price > 1000 ? 0 : 2)}<span class="c ${cls(m.chg)}">${pct(m.chg)}</span></div></div>`).join("");
+}
+
+/* ---------------- shared bits ---------------- */
+function stockRow(r, extraRight) {
+  return `<button class="row nonum" data-sym="${esc(r.s)}">
+    <div class="left">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="sym" style="font-size:15px">${esc(r.s)}</span> ${pill(r.label)} ${mbTag(r)} ${flagTags(r)}</div>
+      <div class="cname">${esc(r.name)}</div>
+    </div>
+    ${sparkSvg(r.spark)}
+    <div class="right">${extraRight || `<div class="price num">${inr(r.price)}</div><div class="chg num ${cls(r.chg)}">${pct(r.chg)}</div>`}</div>
+  </button>`;
+}
+
+/* ---------------- today ---------------- */
+function renderRegime() {
+  const g = state.data.regime;
+  const dist = Math.abs(g.dist_pct).toFixed(1);
+  $("#regime").innerHTML = g.bull
+    ? `<div class="regime bull"><div class="icon">✅</div><div><b>Market in an uptrend</b>
+        <div class="small">Nifty is ${dist}% above its 200-day average (${plain(g.sma200, 0)}). ${g.breadth}% of Nifty 500 stocks are above their own 200-day average. Buy-the-dip setups are on.</div></div></div>`
+    : `<div class="regime bear"><div class="icon">⚠️</div><div><b>Market in a downtrend — protect capital</b>
+        <div class="small">Nifty is ${dist}% below its 200-day average (${plain(g.sma200, 0)}). Only ${g.breadth}% of stocks are above their 200-day average. In our test new buys in this phase did poorly, so setups are paused and the safer momentum plan holds cash. Watch your stops.</div></div></div>`;
+}
+
+function setupCard(r) {
+  const lv = r.levels;
+  return `<button class="card" data-sym="${esc(r.s)}">
+    <div class="card-head">
+      <div style="min-width:0"><div class="sym">${esc(r.s)}</div><div class="cname">${esc(r.name)}</div></div>
+      <div class="price-col"><div class="price num">${inr(r.price)}</div><div class="chg num ${cls(r.chg)}">${pct(r.chg)}</div></div>
+    </div>
+    <div class="card-mid">${pill(r.label)} ${mbTag(r)} <span class="tag grey">1y ${pct(r.mom12, 0)}</span> ${flagTags(r)}</div>
+    ${lv ? `<div class="levels">
+      <div class="lv"><div class="k">Entry</div><div class="v num">${inr(lv.entry)}</div></div>
+      <div class="lv stop"><div class="k">Stop (−${lv.risk_pct.toFixed(1)}%)</div><div class="v num">${inr(lv.stop)}</div></div>
+      <div class="lv"><div class="k">Review by</div><div class="v">${addSessions(r.asof, lv.review_sessions).replace(/ \d{4}$/, "")}</div></div>
+    </div>` : ""}
+    <div class="card-foot"><span>${esc(r.industry)} ${r.sector_rank ? `· sector #${r.sector_rank}` : ""}</span><span>Details ›</span></div>
+  </button>`;
+}
+
+function renderToday() {
+  renderRegime();
+  const d = state.data, ev = d.evidence.replay_2026;
+  const reb = d.track.rebalance;
+  $("#mom-teaser").innerHTML = reb ? `<div class="note" style="cursor:pointer" id="teaser">🔁 <b>Momentum portfolio for ${fmtDate(reb.date).replace(/^\d+ /, "")}</b>: 25 stocks, set on ${shortDate(reb.date)}.${reb.sells.length ? ` This month: sell ${reb.sells.length}, buy ${reb.buys.length}.` : ""} This was the strongest plan in testing. <u>Open ›</u></div>` : "";
+  $("#reality").innerHTML = ev ? `<b>Be aware:</b> in a day-by-day replay of ${ev.period}, a choppy market, this rule <b>lost ${Math.abs(ev.setup_avg).toFixed(1)}%</b> per trade on average (${ev.wins} of ${ev.setups} won), while the momentum portfolio gained ${ev.momentum.toFixed(0)}%. Keep positions small.` : "";
+  const list = d.stocks.filter(inGroup);
+  const setups = list.filter(r => r.setup).sort((a, b) => b.mom_pct - a.mom_pct);
+  const avoid = list.filter(r => r.label === "AVOID" && r.liquid).sort((a, b) => a.mom_pct - b.mom_pct);
+  $("#setup-sub").textContent = `${setups.length} today`;
+  $("#avoid-sub").textContent = `${avoid.length} stocks`;
+  $("#setup-cards").innerHTML = setups.length ? setups.slice(0, state.limits.setup).map(setupCard).join("")
+    : `<div class="empty">${d.regime.bull ? "No buy-the-dip setups in this group today. They show up when a leader has a down week." : "Setups are paused while the market is in a downtrend."}</div>`;
+  $("#setup-more").classList.toggle("hidden", setups.length <= state.limits.setup);
+  $("#avoid-rows").innerHTML = avoid.length ? avoid.slice(0, state.limits.avoid).map(r => stockRow(r)).join("") : `<div class="empty" style="border:0">Nothing to avoid in this group today.</div>`;
+  $("#avoid-more").classList.toggle("hidden", avoid.length <= state.limits.avoid);
+  renderTrack();
+}
+
+function renderTrack() {
+  const t = state.data.track, st = t.stats;
+  $("#tr-sub").textContent = st.started ? `since ${fmtDate(st.started)}` : "";
+  $("#tr-stats").innerHTML = `<div class="stat-row num">
+      ${statBox("Closed trades", st.closed)}
+      ${statBox("Won", st.closed ? `${st.wins} (${Math.round(st.wins / st.closed * 100)}%)` : "—")}
+      ${statBox("Avg result, closed*", pct(st.avg_closed, 1), cls(st.avg_closed))}
+      ${statBox(`Open now (${st.open})`, pct(st.avg_open, 1), cls(st.avg_open))}
+    </div><p class="muted" style="font-size:12px;margin:6px 2px 0">* after ~0.4% costs. ${st.closed < 20 ? "Too few closed trades to judge yet. Give it a few months." : ""}</p>`;
+  const f = state.trFilter;
+  const rows = t.setups.filter(x => f === "all" || (f === "open" ? x.status !== "closed" : x.status === "closed"));
+  $("#tr-rows").innerHTML = rows.length ? rows.slice(0, state.limits.tr).map(x => {
+    const status = x.status === "closed"
+      ? `${x.reason === "stop" ? "Stop hit" : "Closed at 2-month review"} on ${shortDate(x.exit_date)}`
+      : `Open · day ${x.days} of 40 · stop ${inr(x.stop)}`;
+    return `<button class="tr-row" data-sym="${esc(x.sym)}">
+      <div><div class="sym" style="font-size:14.5px">${esc(x.sym)}</div><div class="meta">Entered ${shortDate(x.date)} at ${inr(x.entry)} · ${status}</div></div>
+      <div class="num ${cls(x.ret)}" style="font-weight:800">${pct(x.ret, 1)}</div></button>`;
+  }).join("") : `<div class="empty" style="border:0">${f === "closed" ? "No closed trades yet. The first ones close about 2 months after launch, or earlier if a stop is hit." : "No trades yet."}</div>`;
+  $("#tr-more").classList.toggle("hidden", rows.length <= state.limits.tr);
+}
+
+/* ---------------- momentum ---------------- */
+function renderMomentum() {
+  const d = state.data, reb = d.track.rebalance;
+  if (reb) {
+    $("#reb-sub").textContent = `set ${fmtDate(reb.date)}`;
+    const rows = reb.list.map(s => d.bySym[s]).filter(Boolean).filter(inGroup);
+    const changes = reb.first ? `<p class="muted" style="font-size:13px;margin:0 0 8px">First month: there's no earlier list to compare with. From next month, this box shows exactly what to sell and buy.</p>`
+      : `<div class="stat-row" style="margin-bottom:10px"><div class="stat" style="grid-column:span 2"><div class="k">Sell (dropped out)</div><div class="v down" style="font-size:13.5px">${reb.sells.map(esc).join(", ") || "none"}</div></div>
+         <div class="stat" style="grid-column:span 2"><div class="k">Buy (new this month)</div><div class="v up" style="font-size:13.5px">${reb.buys.map(esc).join(", ") || "none"}</div></div></div>`;
+    $("#reb-box").innerHTML = changes + `<div class="rows">${rows.map(r => stockRow(r,
+      `<div class="price num ${cls(reb.since[r.s])}">${pct(reb.since[r.s], 1)}</div><div class="chg muted">since ${shortDate(reb.date)}</div>`)).join("") || `<div class="empty" style="border:0">None of this month's 25 are in this group.</div>`}</div>`;
+    const m = d.track.momentum_months;
+    $("#mom-perf").innerHTML = m.length ? `<div class="box"><h3>How this portfolio has done since launch</h3>
+      <div class="stat-row num">${m.slice(-8).map(x => statBox(x.live ? `${x.month} (so far)` : x.month, pct(x.ret, 1), cls(x.ret))).join("")}</div>
+      <p style="margin:8px 0 0;font-size:13.5px">Total since ${fmtDate(m[0].date)}: <b class="${cls(d.track.momentum_equity)}">${pct(d.track.momentum_equity, 1)}</b> after estimated costs.</p></div>` : "";
+  }
+  const list = d.stocks.filter(r => inGroup(r) && r.liquid && r.mom_pct != null).sort((a, b) => b.mom12 - a.mom12).slice(0, 25);
+  $("#mom-rows").innerHTML = list.length ? list.map((r, i) => `<button class="row" data-sym="${esc(r.s)}">
+      <span class="n">${i + 1}</span>
+      <div class="left">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="sym" style="font-size:15px">${esc(r.s)}</span>
+          ${r.tt ? `<span class="tag">Uptrend ✓</span>` : r.above200 ? `<span class="tag grey">Pulling back</span>` : `<span class="tag red">Below 200-day</span>`} ${flagTags(r)}</div>
+        <div class="cname">${esc(r.name)}</div>
+      </div>
+      ${sparkSvg(r.spark)}
+      <div class="right"><div class="price num up">${pct(r.mom12, 0)}</div><div class="chg muted">12-month</div></div>
+    </button>`).join("") : `<div class="empty" style="border:0">No ranked stocks in this group.</div>`;
+}
+
+/* ---------------- multibagger ---------------- */
+function mbCard(r) {
+  const f = r.fund || {};
+  return `<button class="card" data-sym="${esc(r.s)}">
+    <div class="card-head">
+      <div style="min-width:0"><div class="sym">${esc(r.s)} <span class="tag mb">💎 #${r.mb.rank}</span></div><div class="cname">${esc(r.name)}</div></div>
+      <div class="price-col"><div class="price num">${inr(r.price)}</div><div class="chg num muted">Score ${Math.round(r.mb.score)}</div></div>
+    </div>
+    <div class="facts" style="margin-top:10px">
+      <div class="lv"><div class="k">Market cap</div><div class="v">${crore(f.mcap_cr)}</div></div>
+      <div class="lv"><div class="k">P/E · P/B</div><div class="v num">${plain(f.pe, 1)} · ${plain(f.pb, 1)}</div></div>
+      <div class="lv"><div class="k">${f.fin ? "ROE" : "FCF yield"}</div><div class="v num">${f.fin ? (f.roe == null ? "—" : f.roe.toFixed(1) + "%") : (f.fcf_yield == null ? "—" : f.fcf_yield.toFixed(1) + "%")}</div></div>
+    </div>
+    ${r.flags && r.flags.length ? `<div style="margin-top:8px">${flagTags(r)}</div>` : ""}
+    <div class="card-foot"><span>${pill(r.label)} <span class="tag grey">1y ${pct(r.mom12, 0)}</span></span><span>${esc(r.industry)}</span></div>
+  </button>`;
+}
+function renderMB() {
+  const d = state.data;
+  const c = d.track.mb_cohorts || [];
+  $("#mb-cohorts").innerHTML = c.length ? `<div class="box"><h3>How past lists have done</h3><div class="stat-row num">${c.slice(-8).map(x => statBox(`List of ${x.month}`, pct(x.ret, 1), cls(x.ret))).join("")}</div>
+    <p class="muted" style="font-size:12px;margin:6px 0 0">Average return of each month's top 25 since it was published. This is a 2–5 year idea, so judge it over years, not weeks.</p></div>` : "";
+  const list = d.stocks.filter(r => inGroup(r) && r.mb && r.mb.eligible).sort((a, b) => b.mb.score - a.mb.score);
+  if (!list.length) {
+    $("#mb-cards").innerHTML = `<div class="empty">${d.fundamentals_at ? "No eligible stocks in this group." : "Company financials haven't been downloaded yet. The weekly robot fills this in on Saturday, or run it now from GitHub → Actions → Weekly fundamentals."}</div>`;
+    $("#mb-more").classList.add("hidden"); return;
+  }
+  $("#mb-cards").innerHTML = list.slice(0, state.limits.mb).map(mbCard).join("");
+  $("#mb-more").classList.toggle("hidden", list.length <= state.limits.mb || state.limits.mb >= 50);
+}
+
+/* ---------------- portfolio ---------------- */
+async function getChart(r) {
+  if (state.chartCache[r.key]) return state.chartCache[r.key];
+  const res = await fetch(`data/charts/${r.key}.json?v=${encodeURIComponent(state.data.generated_at)}`);
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return (state.chartCache[r.key] = await res.json());
+}
+function atrAt(bars, i) {   // 14-day ATR ending at bar i
+  if (i < 15) return null;
+  let s = 0;
+  for (let k = i - 13; k <= i; k++) { const [, , h, l] = bars[k]; const pc = bars[k - 1][4]; s += Math.max(h - l, Math.abs(h - pc), Math.abs(l - pc)); }
+  return s / 14;
+}
+function analyseHolding(h, r, cd) {
+  const bars = cd.bars;
+  let bi = bars.findIndex(b => b[0] >= h.date);       // first bar on/after the buy date
+  if (bi < 0) bi = bars.length - 1;
+  const atr = atrAt(bars, Math.max(bi, 15)) || r.atr;
+  const after = bars.slice(bi + 1);
+  const out = { atr, value: r.price * h.qty, pnl: (r.price - h.price) * h.qty, pnlPct: (r.price / h.price - 1) * 100, sessions: after.length, notes: [], level: "ok" };
+  if (h.plan === "swing") {
+    out.stop = h.price - 3 * atr;
+    const hit = after.find(b => b[3] <= out.stop);
+    const hi = Math.max(h.price, ...after.map(b => b[4]));
+    out.trail = Math.max(out.stop, hi - 3 * r.atr);
+    out.reviewDate = addSessions(h.date, 40);
+    if (hit) { out.level = "bad"; out.headline = `Stop hit on ${shortDate(hit[0])}: the plan says sell.`; }
+    else if (after.length >= 40) { out.level = "warn"; out.headline = "2 months are up: review it. The tested rule exits here."; }
+    else out.headline = `On plan. Stop ${inr(out.stop)} · review around ${out.reviewDate} (${40 - after.length} sessions left).`;
+  } else {
+    out.headline = "Long-term holding. Watching for warning signs.";
+  }
+  if (r.label === "AVOID") { out.notes.push("Now labelled AVOID: below its 200-day average with weak momentum."); out.level = out.level === "bad" ? "bad" : "warn"; }
+  else if (r.label === "WEAK") out.notes.push("Now labelled WEAK.");
+  (r.flags || []).forEach(([c, t]) => { out.notes.push(t); if (out.level === "ok") out.level = "warn"; });
+  if (h.plan === "long" && r.mb && !r.mb.eligible && r.mb.fails.length) out.notes.push("No longer passes the multibagger safety checks: " + r.mb.fails.join(", ") + ".");
+  if (!state.data.regime.bull) out.notes.push("The market is in a downtrend, so be strict with stops.");
+  return out;
+}
+async function renderPortfolio() {
+  const d = state.data, list = state.holdings;
+  const wrows = [...state.watch].map(s => d.bySym[s]).filter(Boolean);
+  $("#watch-rows").innerHTML = wrows.length ? wrows.map(r => stockRow(r)).join("") : `<div class="empty" style="border:0">No stocks yet. Open any stock and tap ☆.</div>`;
+  $("#backup-text").value = btoa(unescape(encodeURIComponent(JSON.stringify({ h: state.holdings, w: [...state.watch] }))));
+  if (!list.length) { $("#hold-summary").innerHTML = ""; $("#hold-list").innerHTML = `<div class="empty">No holdings yet. Add your first one above.</div>`; return; }
+  $("#hold-list").innerHTML = `<div class="loading">Checking your holdings…</div>`;
+  let invested = 0, value = 0;
+  const cards = [];
+  for (const h of list) {
+    const r = d.bySym[h.sym];
+    if (!r) { cards.push(`<div class="hold"><b>${esc(h.sym)}</b> <span class="muted">is not in today's data (not in the Nifty 500 or no prices).</span> <button class="x-btn" data-del="${h.id}">Remove</button></div>`); continue; }
+    let a;
+    try { a = analyseHolding(h, r, await getChart(r)); } catch { a = null; }
+    invested += h.price * h.qty; value += r.price * h.qty;
+    cards.push(`<div class="hold">
+      <div class="card-head">
+        <div style="min-width:0"><button class="x-btn" style="text-decoration:none;color:inherit" data-sym="${esc(r.s)}"><span class="sym">${esc(r.s)}</span></button> ${pill(r.label)} <span class="tag grey">${h.plan === "swing" ? "Swing" : "Long-term"}</span>
+          <div class="cname">${h.qty} @ ${inr(h.price)} · bought ${shortDate(h.date)}</div></div>
+        <div class="price-col"><div class="price num">${inr(r.price * h.qty, 0)}</div><div class="chg num ${cls(a ? a.pnl : 0)}">${a ? `${a.pnl >= 0 ? "+" : "−"}${inr(Math.abs(a.pnl), 0)} (${pct(a.pnlPct, 1)})` : ""}</div></div>
+      </div>
+      ${a ? `<div class="hold-status st-${a.level}"><b>${esc(a.headline)}</b>${a.notes.length ? `<ul style="margin:6px 0 0;padding-left:18px">${a.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
+        ${h.plan === "swing" && a.level !== "bad" && a.trail > a.stop + 0.01 ? `<div class="muted" style="font-size:12px;margin-top:4px">Safer optional trailing level: ${inr(a.trail)} (3 × ATR below the highest close since you bought). It cuts big losses but lowered average returns in testing.</div>` : ""}</div>`
+        : `<div class="hold-status st-warn">Couldn't load price history for this stock.</div>`}
+      <div style="margin-top:6px;text-align:right"><button class="x-btn" data-del="${h.id}">Remove</button></div>
+    </div>`);
+  }
+  const pnl = value - invested;
+  $("#hold-summary").innerHTML = `<div class="stat-row num" style="margin-bottom:10px">
+    ${statBox("Invested", inr(invested, 0))}${statBox("Value now", inr(value, 0))}
+    ${statBox("Profit / loss", `${pnl >= 0 ? "+" : "−"}${inr(Math.abs(pnl), 0)}`, cls(pnl))}${statBox("Return", pct(invested ? pnl / invested * 100 : null, 1), cls(pnl))}</div>`;
+  $("#hold-list").innerHTML = cards.join("");
+}
+
+/* ---------------- all stocks ---------------- */
+function renderSectors() {
+  const s = state.data.sectors || [];
+  $("#sector-rows").innerHTML = s.map(x => `<button class="sector-row" data-sector="${esc(x.industry)}">
+    <span class="muted num" style="font-weight:800">${x.rank}</span>
+    <span><b style="font-size:14px">${esc(x.industry)}</b><div class="cname">${x.count} stocks · ${x.above200}% above 200-day · ${x.leaders} leaders${x.setups ? ` · ${x.setups} setups` : ""}</div></span>
+    <span class="num ${cls(x.median_mom)}" style="font-weight:800">${pct(x.median_mom, 0)}</span><span class="muted">›</span></button>`).join("");
+}
+function renderAllStocks() {
+  const q = state.allSearch.trim().toLowerCase(), f = state.allFilter;
+  let list = state.data.stocks.filter(r => inGroup(r)
+    && (!f || (f === "mb" ? (r.mb && r.mb.rank && r.mb.rank <= 25) : f === "flag" ? (r.flags && r.flags.length) : r.label === f))
+    && (!q || r.s.toLowerCase().includes(q) || r.name.toLowerCase().includes(q) || (r.industry || "").toLowerCase().includes(q)));
+  const sorters = {
+    mom: (a, b) => (b.mom_pct ?? -1) - (a.mom_pct ?? -1),
+    chg: (a, b) => (b.chg ?? 0) - (a.chg ?? 0), chg_asc: (a, b) => (a.chg ?? 0) - (b.chg ?? 0),
+    mb: (a, b) => (b.mb?.eligible ? b.mb.score : -1) - (a.mb?.eligible ? a.mb.score : -1),
+    name: (a, b) => a.s.localeCompare(b.s),
+  };
+  list.sort(sorters[state.allSort]);
+  $("#all-count").textContent = `${list.length} stock${list.length === 1 ? "" : "s"}`;
+  $("#all-rows").innerHTML = list.length ? list.slice(0, state.limits.all).map(r => stockRow(r)).join("") : `<div class="empty" style="border:0">No stocks match.</div>`;
+  $("#all-more").classList.toggle("hidden", list.length <= state.limits.all);
+}
+
+/* ---------------- guide ---------------- */
+function renderGuide() {
+  const d = state.data, r = d.rules, e = d.evidence, rp = e.replay_2026;
+  $("#guide").innerHTML = `
+    <h3>What this is</h3>
+    <p>Every weekday after the market closes, a robot downloads two years of prices for all ${d.stocks.length + d.skipped.length} Nifty 500 stocks and applies a few simple rules. Each rule was kept only because it beat random stock-picking in a five-year test (${e.period}, after trading costs). Prices are end-of-day, not live.</p>
+
+    <h3>The three plans, strongest first</h3>
+    <p><b>1 · Momentum portfolio (hold for months), the strongest.</b> Each month, hold the 25 stocks with the biggest 12-month rise (leaving out the last month), in equal amounts. Test result: <b>${e.momentum.cagr}% a year</b> with a worst fall of ${e.momentum.dd}%. The safer version, in cash during downtrends, made ${e.momentum.cagr_safe}% with a worst fall of ${e.momentum.dd_safe}%. For comparison, all Nifty 500 stocks held equally made ${e.momentum.ew_cagr}% and the Nifty 50 ${e.momentum.nifty_cagr}%.${rp ? ` In the day-by-day replay of ${rp.period} it gained ${rp.momentum.toFixed(0)}%.` : ""}</p>
+    <p><b>2 · Buy-the-dip setups (1–2 months).</b> A top-20% momentum stock in an uptrend that dipped this week but held its 20-day average, bought only while the market is in an uptrend. Over 5 years: ${e.setup.trades} trades, ${e.setup.win}% won, average <b>${pct(e.setup.avg, 1)}</b> against ${pct(e.setup.random_avg, 1)} for random picks. <b>But the edge has faded:</b> ${pct(e.setup.recent_avg, 1)} in the recent half of the test${rp ? `, and <b>${pct(rp.setup_avg, 1)}</b> in the ${rp.period} replay (${rp.wins} of ${rp.setups} won)` : ""}. The live track record will show whether it comes back, so keep these positions small until it does.</p>
+    <p><b>3 · Multibagger Watch (2–5 years).</b> The score combines five traits: small size, earnings relative to price, book value relative to price, free-cash-flow yield and 12-month momentum. Safety checks remove companies that aren't profitable, made a loss last quarter, burn cash (except banks and NBFCs), carry high debt or trade too thinly. Test result: ${e.multibagger.map(m => `${m.cohort}: <b>${m.top}%</b> of the top 10% reached ${m.target}, against ${m.base}% overall`).join("; ")}. Even the top picks included stocks that fell 30–58%.</p>
+
+    <h3>The setup plan, exactly as tested</h3>
+    <ul>
+      <li><b>Entry</b> around the last close. <b>Stop</b> at ${r.stop_atr} × ATR below entry, kept fixed. ATR is the stock's typical daily move, so stops are often 8–15% away.</li>
+      <li><b>Exit</b> at the stop, or review and exit after about ${r.review} sessions (2 months).</li>
+      <li><b>Trailing stop?</b> Moving the stop up as the price rises cut the worst losses (worst 10% of trades: ${e.trailing.worst10}% instead of ${e.trailing.fixed_worst10}%), but it lowered the average from ${pct(e.setup.avg, 1)} to ${pct(e.trailing.avg, 1)}. It's shown as an optional safer level in Portfolio.</li>
+      <li><b>Size it</b> so a stop-out costs you a fixed amount (for example 1% of capital). The calculator on each setup does this.</li>
+    </ul>
+
+    <h3>The labels</h3>
+    <table>
+      <tr><td>${pill("SETUP")}</td><td>The tested buy-the-dip entry, today.</td></tr>
+      <tr><td>${pill("LEADER")}</td><td>Top 20% momentum and a clean uptrend. Worth watching, waiting for a dip.</td></tr>
+      <tr><td>${pill("NEUTRAL")}</td><td>No edge either way.</td></tr>
+      <tr><td>${pill("WEAK")}</td><td>Below its 200-day average, or in the bottom 30% for momentum.</td></tr>
+      <tr><td>${pill("AVOID")}</td><td>Below its 200-day average and in the bottom 20% for momentum.</td></tr>
+    </table>
+
+    <h3>Warning badges</h3>
+    <table>
+      <tr><td><span class="flag">⚠ Wild swings</span></td><td>3-month range above 100%, very high volatility, or 3+ days of 10% moves recently. This is the kind of action NSE puts under surveillance (ASM/GSM). Expect sharp falls as well as rises.</td></tr>
+      <tr><td><span class="flag">⚠ Results soon</span></td><td>Quarterly results are expected within 10 days, so the price can gap either way. Yahoo has dates for about half of stocks only.</td></tr>
+      <tr><td><span class="flag">⚠ Quarterly loss</span></td><td>The company lost money in its latest quarter.</td></tr>
+      <tr><td><span class="flag">⚠ Profit falling</span></td><td>Quarterly profit is down 15%+ against the same quarter a year earlier.</td></tr>
+      <tr><td><span class="flag">⚠ Promoter selling</span></td><td>Promoter holding is down 2+ points. This builds up week by week from launch.</td></tr>
+    </table>
+    <p class="muted" style="font-size:13px">Not covered: promoter pledging (there's no free automated source; check on Screener), news and governance problems.</p>
+
+    <h3>Sector strength</h3>
+    <p>Sectors are ranked by the median momentum of their stocks. Over the full test, setups in strong sectors did much better (${pct(e.sector.strong, 1)} against ${pct(e.sector.weak, 1)}). In the recent half it flipped (${pct(e.sector.recent_strong, 1)} against ${pct(e.sector.recent_weak, 1)}), so it's shown for context only and doesn't filter anything.</p>
+
+    <h3>What we removed after testing</h3>
+    <p>The old score (RSI, MACD, crossovers, volume spikes) did no better than random picks; as a portfolio it made ${e.old_score.cagr}% a year. RSI “oversold” bounces had no edge in rising markets. Short 2-week trades were mostly eaten up by costs.</p>
+
+    <div class="warn"><b>Be honest with yourself about these numbers.</b>
+      <ul style="margin:6px 0 0;padding-left:18px">
+        <li>They come from 5 years of one market, and the most recent stretch was the weakest. Watch the live track record.</li>
+        <li>The test used <i>today's</i> Nifty 500 list. Stocks that collapsed and left the index are missing, which flatters the numbers, especially small caps and multibaggers.</li>
+        <li>Even good rules win only about half the time. They work because winners are bigger than losers, so you need many trades, stops and patience.</li>
+      </ul>
+    </div>
+
+    <h3>Portfolio, alerts and sharing</h3>
+    <ul>
+      <li><b>Portfolio:</b> add what you bought to see your stop, review date and warnings every day. It's saved only on your phone; use “Back up” to move it.</li>
+      <li><b>Telegram:</b> if Vala has set it up, a short summary goes to the group after each market day (new setups, trades closed, the monthly rebalance, trend changes).</li>
+      <li>Every stock has its own link to share. On your phone, use “Add to Home Screen” to open it like an app.</li>
+      <li>In the cash market you can't hold a short overnight, so “Avoid” simply means don't buy it, and review it if you own it.</li>
+    </ul>
+
+    <div class="warn">${esc(d.disclaimer)} Keep this page and the group private and free. Don't post the picks publicly or charge for them.</div>
+    ${d.skipped.length ? `<p class="muted">Not scored today (no data from Yahoo): ${d.skipped.map(esc).join(", ")}.</p>` : ""}
+    ${d.fundamentals_at ? `<p class="muted">Company financials last updated ${fmtDate(d.fundamentals_at, true)}.</p>` : ""}`;
+}
+
+function renderAll() {
+  if (!state.data) return;
+  renderToday(); renderMomentum(); renderMB(); renderSectors(); renderAllStocks(); renderGuide();
+  if (state.view === "portfolio") renderPortfolio();
+}
+
+/* ---------------- navigation ---------------- */
+const VIEWS = ["today", "momentum", "mb", "portfolio", "all", "guide"];
+function setView(v) {
+  state.view = v;
+  VIEWS.forEach(id => $("#view-" + id).classList.toggle("hidden", id !== v));
+  $("#group-bar").classList.toggle("hidden", v === "guide" || v === "portfolio");
+  $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+  if (v === "portfolio" && state.data) renderPortfolio();
+  window.scrollTo({ top: 0 });
+}
+function routeFromHash() {
+  const m = location.hash.match(/^#\/stock\/(.+)$/);
+  if (m && state.data && state.data.bySym[decodeURIComponent(m[1])]) { openDetail(decodeURIComponent(m[1]), false); return; }
+  closeDetail(false);
+}
+
+/* ---------------- detail ---------------- */
+function reasonsHtml(list) {
+  const icon = { "+": ["✓", "up"], "-": ["✗", "down"], "i": ["•", "muted"] };
+  return `<ul class="reasons">${list.map(([t, txt]) => `<li><span class="ic ${icon[t][1]}">${icon[t][0]}</span><span>${esc(txt)}</span></li>`).join("")}</ul>`;
+}
+function calcOut(lv) {
+  const per = lv.entry - lv.stop, sh = Math.floor(state.risk / per);
+  return sh > 0 ? `Buy about <b>${sh.toLocaleString("en-IN")} shares</b> (≈ ${inr(sh * lv.entry, 0)}). If the stop is hit you lose about ${inr(sh * per, 0)}.`
+    : `With this amount you can't buy even one share at this stop distance (${inr(per)} per share).`;
+}
+function quarterBars(qs) {
+  const v = qs.filter(q => q[1] != null); if (v.length < 2) return "";
+  const max = Math.max(...v.map(q => Math.abs(q[1]))) || 1;
+  return `<div class="qbars">${[...qs].reverse().map(([q, x]) => `<div>${x == null ? "" : `<span class="num" style="font-size:10px">${x}</span><i style="height:${Math.max(4, Math.abs(x) / max * 44)}px;background:${x >= 0 ? "#86efac" : "#fca5a5"}"></i>`}${esc(q)}</div>`).join("")}</div>`;
+}
+
+async function openDetail(sym, push = true) {
+  const r = state.data.bySym[sym];
+  if (!r) return;
+  state.current = sym;
+  if (push && location.hash !== "#/stock/" + encodeURIComponent(sym)) history.pushState(null, "", "#/stock/" + encodeURIComponent(sym));
+  $("#d-sym").textContent = r.s;
+  $("#d-name").textContent = `${r.name}${r.industry ? " · " + r.industry : ""}`;
+  $("#d-star").classList.toggle("on", state.watch.has(sym));
+  $("#sheet").classList.add("open"); $("#sheet").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  $(".sheet-panel").scrollTop = 0;
+
+  const lv = r.levels, f = r.fund, mb = r.mb;
+  const tvSym = "NSE:" + r.s.replace(/[&-]/g, "_");
+  $("#d-body").innerHTML = `
+    <div class="box">
+      <div class="big-price"><span class="price num">${inr(r.price)}</span><span class="chg num ${cls(r.chg)}" style="font-size:15px">${pct(r.chg)} today</span></div>
+      <div class="card-mid" style="margin-bottom:0">${pill(r.label)} ${mbTag(r)} ${r.liquid ? "" : `<span class="tag red">Thinly traded</span>`}</div>
+      <div class="badges">
+        <div class="badge"><div class="k">Momentum rank</div><div class="v ${r.mom_pct >= 80 ? "up" : r.mom_pct < 30 ? "down" : ""}">${r.mom_pct == null ? "—" : r.mom_pct + "/100"}</div></div>
+        <div class="badge"><div class="k">Trend</div><div class="v ${r.tt ? "up" : r.above200 ? "" : "down"}">${r.tt ? "Uptrend" : r.above200 ? "Mixed" : "Downtrend"}</div></div>
+        <div class="badge"><div class="k">Multibagger</div><div class="v">${mb && mb.eligible ? (mb.rank <= 25 ? `#${mb.rank}` : Math.round(mb.score) + "/100") : `<span class="muted" style="font-size:13px;font-weight:600">${mb ? "Not eligible" : "No data"}</span>`}</div></div>
+      </div>
+    </div>
+
+    ${r.flags && r.flags.length ? `<div class="box" style="border-color:#f5d9a8;background:#fffaf0"><h3>⚠ Warnings</h3><ul class="flags-box" style="margin:0;padding:0;list-style:none">${r.flags.map(([, t]) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+
+    ${lv ? `<div class="box">
+      <h3>Buy-the-dip plan <span class="muted" style="font-weight:400">(as tested)</span></h3>
+      <table class="lv-table num">
+        <tr><td>Entry (last close)</td><td>${inr(lv.entry)}</td></tr>
+        <tr><td>Stop loss, kept fixed <span class="muted">(${state.data.rules.stop_atr} × ATR, −${lv.risk_pct.toFixed(1)}%)</span></td><td class="down">${inr(lv.stop)}</td></tr>
+        <tr><td>Review and exit by</td><td>${addSessions(r.asof, lv.review_sessions)}</td></tr>
+      </table>
+      <div class="calc"><label for="risk-in">Money I'm willing to lose:</label><input id="risk-in" type="number" inputmode="numeric" min="100" step="100" value="${state.risk}"></div>
+      <div class="calc-out num" id="calc-out">${calcOut(lv)}</div>
+      <p class="muted" style="font-size:12.5px;margin:8px 0 0">This rule has struggled recently (see the Guide). Keep the size small.</p>
+    </div>` : ""}
+
+    <div class="box">
+      <div class="seg" id="range"><button data-n="66">3M</button><button data-n="130">6M</button><button data-n="9999">1Y</button></div>
+      <div class="legend num" id="legend" style="margin-top:6px"></div>
+      <div id="chart"><div class="loading">Loading chart…</div></div>
+      <div class="key">
+        <span><i style="background:#f59e0b"></i>20-day</span><span><i style="background:#7c3aed"></i>50-day</span><span><i style="background:#0ea5e9"></i>200-day</span>
+        <span>▲ past buy-the-dip setup</span>${lv ? `<span><i style="background:var(--red)"></i>stop</span>` : ""}
+      </div>
+    </div>
+
+    <div class="box"><h3>Why this label</h3>${reasonsHtml(r.reasons)}</div>
+
+    ${f ? `<div class="box">
+      <h3>Company numbers <span class="muted" style="font-weight:400">(FY${f.fy || "—"}, at today's price)</span></h3>
+      <div class="stats num">
+        ${statBox("Market cap", crore(f.mcap_cr))}${statBox("P/E", plain(f.pe, 1))}${statBox("Price / book", plain(f.pb, 2))}
+        ${statBox("ROE", f.roe == null ? "—" : f.roe.toFixed(1) + "%")}
+        ${statBox("Free-cash-flow yield", f.fin ? "n/a (financial)" : f.fcf_yield == null ? "—" : f.fcf_yield.toFixed(1) + "%")}
+        ${statBox("Debt / equity", f.fin ? "n/a (financial)" : plain(f.de, 2))}
+        ${statBox("Revenue growth", pct(f.rev_growth, 1), cls(f.rev_growth))}
+        ${statBox("Promoter holding", f.promoter_pct == null ? "—" : f.promoter_pct.toFixed(1) + "%")}
+        ${statBox("Institutions hold", f.inst_pct == null ? "—" : f.inst_pct.toFixed(1) + "%")}
+        ${statBox("Next results", f.results_date ? fmtDate(f.results_date) : "Not known")}
+        ${statBox("Latest profit vs year ago", f.q_yoy == null ? "—" : `${pct(f.q_yoy, 0)}${f.q_yoy_quarter ? ` <span class="muted" style="font-weight:400;font-size:11px">(${esc(f.q_yoy_quarter)})</span>` : ""}`, cls(f.q_yoy))}
+        ${statBox("Sector rank", r.sector_rank ? `#${r.sector_rank} of ${state.data.sectors.length}` : "—")}
+      </div>
+      ${f.quarters && f.quarters.length ? `<div style="margin-top:10px;font-size:12.5px" class="muted">Quarterly profit (₹ crore)</div>${quarterBars(f.quarters)}` : ""}
+      ${mb ? `<p style="margin:10px 0 0;font-size:13.5px">${mb.eligible ? `Multibagger score <b>${Math.round(mb.score)}/100</b>${mb.rank ? ` (#${mb.rank} of the eligible stocks)` : ""}.` : `Not eligible for the Multibagger Watch: ${mb.fails.map(esc).join(", ")}.`}</p>` : ""}
+    </div>` : ""}
+
+    <div class="box">
+      <h3>Key numbers</h3>
+      <div class="stats num">
+        ${statBox("12-month return*", pct(r.mom12, 1), cls(r.mom12))}${statBox("6-month return", pct(r.ret6m, 1), cls(r.ret6m))}
+        ${statBox("52-week high", inr(r.hi52))}${statBox("52-week low", inr(r.lo52))}
+        ${statBox("200-day average", inr(r.sma200))}${statBox("ATR (daily move)", inr(r.atr))}
+        ${statBox("RSI (14)", plain(r.rsi, 1))}${statBox("Traded per day", r.tv_cr == null ? "—" : "₹" + r.tv_cr.toFixed(1) + " cr")}
+      </div>
+      <p class="muted" style="font-size:12px;margin:8px 0 0">* 12 months excluding the most recent month: the version that tested best.</p>
+    </div>
+
+    <div class="box"><h3>Do something</h3>
+      <div class="links">
+        <button class="btn-primary" id="d-add" type="button">+ Add to my portfolio</button>
+        <a class="btn-ghost" href="https://www.screener.in/company/${encodeURIComponent(r.s)}/" target="_blank" rel="noopener">Financials &amp; pledging (Screener) ↗</a>
+        <a class="btn-ghost" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tvSym)}" target="_blank" rel="noopener">TradingView ↗</a>
+        <a class="btn-ghost" href="https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(r.s)}" target="_blank" rel="noopener">NSE announcements ↗</a>
+      </div>
+    </div>
+    <p class="muted" style="font-size:12px;text-align:center;margin:4px 0 16px">Automated rules · not investment advice · data as of ${fmtDate(r.asof)}</p>`;
+
+  const ri = $("#risk-in");
+  if (ri) ri.addEventListener("input", () => { state.risk = Math.max(0, Number(ri.value) || 0); store.set("md2.risk", state.risk); $("#calc-out").innerHTML = calcOut(lv); });
+  $("#d-add").addEventListener("click", () => {
+    closeDetail(); setView("portfolio");
+    $("#h-sym").value = r.s; $("#h-price").value = r.price; $("#h-date").value = new Date().toISOString().slice(0, 10);
+    $("#h-plan").value = r.mb && r.mb.rank && r.mb.rank <= 25 && !r.setup ? "long" : "swing";
+    $("#h-qty").focus();
+  });
+  const saved = store.get("md2.range", "130");
+  $$("#range button").forEach(b => {
+    b.classList.toggle("on", b.dataset.n === saved);
+    b.addEventListener("click", () => { $$("#range button").forEach(x => x.classList.toggle("on", x === b)); store.set("md2.range", b.dataset.n); setRange(+b.dataset.n); });
+  });
+  try {
+    const cd = await getChart(r);
+    if (state.current !== sym) return;
+    drawChart(cd); setRange(+saved);
+  } catch { $("#chart").innerHTML = `<div class="loading">Chart could not load. Try again.</div>`; }
+}
+
+function closeDetail(push = true) {
+  if (!$("#sheet").classList.contains("open")) return;
+  $("#sheet").classList.remove("open"); $("#sheet").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = ""; state.current = null;
+  if (state.chart) { state.chart.remove(); state.chart = null; }
+  if (push && location.hash.startsWith("#/stock/")) history.pushState(null, "", location.pathname + location.search);
+}
+
+function drawChart(cd) {
+  const el = $("#chart"); el.innerHTML = "";
+  if (state.chart) { state.chart.remove(); state.chart = null; }
+  if (!window.LightweightCharts) { el.innerHTML = `<div class="loading">Chart library missing (vendor/lightweight-charts.js).</div>`; return; }
+  const LC = window.LightweightCharts;
+  const chart = LC.createChart(el, {
+    autoSize: true,
+    layout: { background: { type: "solid", color: "#ffffff" }, textColor: "#475569", fontSize: 11 },
+    grid: { vertLines: { color: "#f1f4f8" }, horzLines: { color: "#f1f4f8" } },
+    rightPriceScale: { borderVisible: false }, timeScale: { borderVisible: false, rightOffset: 4, fixLeftEdge: true },
+    crosshair: { mode: LC.CrosshairMode.Normal },
+    localization: { priceFormatter: p => "₹" + Number(p).toLocaleString("en-IN", { maximumFractionDigits: 2 }) },
+  });
+  state.chart = chart; state.chartData = cd;
+  const up = "#16a34a", down = "#dc2626";
+  const candles = chart.addCandlestickSeries({ upColor: up, downColor: down, wickUpColor: up, wickDownColor: down, borderVisible: false, priceLineVisible: false, lastValueVisible: !cd.levels });
+  candles.priceScale().applyOptions({ scaleMargins: { top: 0.08, bottom: 0.24 } });
+  candles.setData(cd.bars.map(b => ({ time: b[0], open: b[1], high: b[2], low: b[3], close: b[4] })));
+  const vol = chart.addHistogramSeries({ priceFormat: { type: "volume" }, priceScaleId: "vol", lastValueVisible: false, priceLineVisible: false });
+  chart.priceScale("vol").applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+  vol.setData(cd.bars.map(b => ({ time: b[0], value: b[5], color: b[4] >= b[1] ? "rgba(22,163,74,.35)" : "rgba(220,38,38,.35)" })));
+  const line = (vals, color, w) => {
+    const s = chart.addLineSeries({ color, lineWidth: w, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+    s.setData(cd.bars.map((b, i) => vals[i] == null ? null : { time: b[0], value: vals[i] }).filter(Boolean));
+  };
+  line(cd.sma20, "#f59e0b", 1); line(cd.sma50, "#7c3aed", 1.5); line(cd.sma200, "#0ea5e9", 2);
+  candles.setMarkers(cd.markers.map(t => ({ time: t, position: "belowBar", color: up, shape: "arrowUp", size: 0.9 })));
+  if (cd.levels) {
+    candles.createPriceLine({ price: cd.levels.entry, color: "#1d4ed8", lineWidth: 1, lineStyle: LC.LineStyle.Solid, axisLabelVisible: true, title: "Entry" });
+    candles.createPriceLine({ price: cd.levels.stop, color: down, lineWidth: 1, lineStyle: LC.LineStyle.Dashed, axisLabelVisible: true, title: "Stop" });
+  }
+  const byTime = new Map(cd.bars.map(b => [b[0], b]));
+  const show = (b) => { if (!b) return; const ch = b[1] ? (b[4] - b[1]) / b[1] * 100 : 0;
+    $("#legend").innerHTML = `${fmtDate(b[0])} · O ${plain(b[1])} · H ${plain(b[2])} · L ${plain(b[3])} · C <b class="${cls(ch)}">${plain(b[4])}</b>`; };
+  show(cd.bars[cd.bars.length - 1]);
+  chart.subscribeCrosshairMove(p => {
+    if (!p || !p.time) { show(cd.bars[cd.bars.length - 1]); return; }
+    const k = typeof p.time === "string" ? p.time : `${p.time.year}-${String(p.time.month).padStart(2, "0")}-${String(p.time.day).padStart(2, "0")}`;
+    show(byTime.get(k));
+  });
+}
+function setRange(n) {
+  if (!state.chart || !state.chartData) return;
+  const total = state.chartData.bars.length;
+  if (n >= total) state.chart.timeScale().fitContent();
+  else state.chart.timeScale().setVisibleLogicalRange({ from: total - n, to: total + 3 });
+}
+
+/* ---------------- events ---------------- */
+function saveHoldings() { store.set("md3.holdings", state.holdings); }
+function bindEvents() {
+  $$("nav.tabs button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+  $("#btn-guide").addEventListener("click", () => setView("guide"));
+  document.addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del]");
+    if (del) { state.holdings = state.holdings.filter(h => String(h.id) !== del.dataset.del); saveHoldings(); renderPortfolio(); return; }
+    const sec = e.target.closest("[data-sector]");
+    if (sec) { state.group = "Sector: " + sec.dataset.sector; $("#group").value = state.group; store.set("md2.group", state.group); state.limits = LIMITS(); renderAll(); $("#all-search").scrollIntoView({ behavior: "smooth" }); return; }
+    if (e.target.closest("#teaser")) { setView("momentum"); return; }
+    const card = e.target.closest("[data-sym]");
+    if (card && !e.target.closest("#sheet")) openDetail(card.dataset.sym);
+    if (e.target.closest("[data-close]")) closeDetail();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
+  window.addEventListener("popstate", routeFromHash);
+  $("#btn-reload").addEventListener("click", () => { state.chartCache = {}; loadData(); });
+  $("#group").addEventListener("change", (e) => { state.group = e.target.value; store.set("md2.group", state.group); state.limits = LIMITS(); renderAll(); });
+  $("#setup-more").addEventListener("click", () => { state.limits.setup += PAGE_SIZE; renderToday(); });
+  $("#avoid-more").addEventListener("click", () => { state.limits.avoid += 20; renderToday(); });
+  $("#tr-more").addEventListener("click", () => { state.limits.tr += 30; renderTrack(); });
+  $$("#tr-filter button").forEach(b => b.addEventListener("click", () => { state.trFilter = b.dataset.f; state.limits.tr = 15; $$("#tr-filter button").forEach(x => x.classList.toggle("on", x === b)); renderTrack(); }));
+  $("#mb-more").addEventListener("click", () => { state.limits.mb += PAGE_SIZE; renderMB(); });
+  $("#all-more").addEventListener("click", () => { state.limits.all += 60; renderAllStocks(); });
+  $("#all-search").addEventListener("input", (e) => { state.allSearch = e.target.value; state.limits.all = 60; renderAllStocks(); });
+  $("#all-sort").addEventListener("change", (e) => { state.allSort = e.target.value; renderAllStocks(); });
+  $$("#all-filter button").forEach(b => b.addEventListener("click", () => { state.allFilter = b.dataset.f; state.limits.all = 60; $$("#all-filter button").forEach(x => x.classList.toggle("on", x === b)); renderAllStocks(); }));
+  $("#d-star").addEventListener("click", () => {
+    const s = state.current; if (!s) return;
+    state.watch.has(s) ? state.watch.delete(s) : state.watch.add(s);
+    store.set("md.watch", [...state.watch]); $("#d-star").classList.toggle("on", state.watch.has(s));
+    if (state.view === "portfolio") renderPortfolio();
+  });
+  $("#h-date").value = new Date().toISOString().slice(0, 10);
+  $("#hold-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const sym = $("#h-sym").value.trim().toUpperCase();
+    if (!state.data.bySym[sym]) { $("#h-error").textContent = `“${sym}” isn't in the Nifty 500 list. Pick a symbol from the suggestions.`; return; }
+    const price = Number($("#h-price").value), qty = Math.round(Number($("#h-qty").value)), date = $("#h-date").value;
+    if (!(price > 0) || !(qty > 0) || !date) { $("#h-error").textContent = "Fill in price, quantity and date."; return; }
+    $("#h-error").textContent = "";
+    state.holdings.push({ id: Date.now(), sym, price, qty, date, plan: $("#h-plan").value });
+    saveHoldings(); $("#hold-form").reset(); $("#h-date").value = new Date().toISOString().slice(0, 10); renderPortfolio();
+  });
+  $("#backup-copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("#backup-text").value); $("#backup-msg").textContent = "Copied."; }
+    catch { $("#backup-text").select(); $("#backup-msg").textContent = "Select the code and copy it manually."; }
+  });
+  $("#backup-restore").addEventListener("click", () => {
+    try {
+      const o = JSON.parse(decodeURIComponent(escape(atob($("#backup-text").value.trim()))));
+      if (!Array.isArray(o.h) || !Array.isArray(o.w)) throw new Error();
+      state.holdings = o.h; state.watch = new Set(o.w); saveHoldings(); store.set("md.watch", o.w);
+      $("#backup-msg").textContent = `Restored ${o.h.length} holdings and ${o.w.length} watchlist stocks.`; renderPortfolio();
+    } catch { $("#backup-msg").textContent = "That code didn't work. Paste the full code exactly as copied."; }
+  });
+}
+
+function start() { bindEvents(); loadData(); }
+if (initGate()) start();
+</script>
+</body>
+</html>
