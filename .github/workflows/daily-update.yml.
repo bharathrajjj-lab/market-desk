@@ -1,0 +1,81 @@
+# Market Desk daily robot: downloads prices, scores the Nifty 500,
+# updates the live track record, publishes the website and (optionally)
+# sends the Telegram summary. Only the small data/track.json is committed.
+# Run it any time: GitHub → Actions → "Daily market update" → Run workflow.
+name: Daily market update
+
+on:
+  schedule:
+    # 11:00 UTC = 4:30 PM IST, Monday–Friday (GitHub may start it 5–30 min late)
+    - cron: "0 11 * * 1-5"
+    # 13:30 UTC = 7:00 PM IST, a second try in case the first one failed
+    - cron: "30 13 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Download prices and score every stock
+        run: python build_data.py
+
+      - name: Save the track record
+        run: |
+          git config user.name "market-desk-robot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/track.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Track record $(TZ=Asia/Kolkata date '+%d %b %Y')"
+            git pull --rebase --autostash
+            git push
+          fi
+
+      - name: Prepare the website files
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r vendor data _site/
+          rm -f _site/data/fundamentals.json _site/data/track.json
+
+      - name: Upload the website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publish
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Send Telegram summary (only if the secrets are set)
+        run: python telegram_alert.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SITE_URL: ${{ steps.deploy.outputs.page_url }}
