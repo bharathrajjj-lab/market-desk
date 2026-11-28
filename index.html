@@ -142,8 +142,8 @@
 
   /* Bottom nav */
   nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--card); border-top: 1px solid var(--line); display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); }
-  nav.tabs .inner { display: flex; width: 100%; max-width: 600px; }
-  nav.tabs button { flex: 1; background: none; border: 0; padding: 8px 2px 9px; font-size: 11px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  nav.tabs .inner { display: flex; width: 100%; max-width: 680px; }
+  nav.tabs button { flex: 1; min-width: 0; background: none; border: 0; padding: 8px 1px 9px; font-size: 10.5px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; }
   nav.tabs button svg { width: 22px; height: 22px; }
   nav.tabs button.on { color: var(--blue); }
 
@@ -210,6 +210,7 @@
   .form label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 3px; }
   .form input, .form select { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; }
   .form .full { grid-column: 1 / -1; }
+  @media (min-width: 720px) { .form-call { grid-template-columns: 2fr 1fr 1.4fr 1fr 1fr; } }
   @media (min-width: 720px) { .form .full { grid-column: auto; } }
   .hold { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
   .hold + .hold { margin-top: 10px; }
@@ -261,8 +262,33 @@
     <select id="group" aria-label="Filter by index or sector"></select>
   </div>
 
+  <!-- LIVE -->
+  <section id="view-live">
+    <div id="live-status"></div>
+    <div class="seg" id="live-list" style="margin-top:10px">
+      <button data-k="gainers" class="on">Top gainers</button>
+      <button data-k="losers">Top losers</button>
+      <button data-k="traded">Most traded (₹)</button>
+      <button data-k="volume">Top volume</button>
+      <button data-k="unusual">Unusual volume</button>
+      <button data-k="gapup">Gap up</button>
+      <button data-k="gapdown">Gap down</button>
+      <button data-k="highs">New 52-week highs</button>
+    </div>
+    <p class="intro" id="live-hint" style="margin-top:8px"></p>
+    <div class="rows" id="live-rows"></div>
+
+    <div class="section-title"><h2>📰 Stocks to buy today: in the news</h2><span class="sub" id="nt-sub"></span></div>
+    <p class="intro">Analysts' daily picks as published by news sites. These are headlines and links only; the calls belong to them, not to Market Desk. If you follow one, add it to your <b>Call Tracker</b> to see whether these calls actually make money.</p>
+    <div class="rows" id="news-today"></div>
+
+    <div class="section-title"><h2>🏦 Broker calls in the news</h2><span class="sub" id="nb-sub"></span></div>
+    <p class="intro">Rating and target-price stories about Nifty 500 stocks from the last few days (Motilal Oswal, Jefferies, CLSA and others). Tap a stock to open it.</p>
+    <div class="rows" id="news-broker"></div>
+  </section>
+
   <!-- TODAY -->
-  <section id="view-today">
+  <section id="view-today" class="hidden">
     <div id="regime"></div>
     <div id="mom-teaser" style="margin-top:10px"></div>
 
@@ -309,12 +335,41 @@
 
   <!-- PORTFOLIO -->
   <section id="view-portfolio" class="hidden">
+    <div class="section-title"><h2>📞 Call Tracker</h2><span class="sub">Saved on this phone only</span></div>
+    <p class="intro">Add the calls you receive from your broker's app or read in the news. Market Desk checks each one against prices every ~15 minutes in market hours and marks it ✅ target hit or ❌ stop hit. The scorecard below shows which sources actually make money. Prices can lag, so always set the real stop-loss in your broker's app.</p>
+    <div class="box">
+      <form class="form form-call" id="call-form" autocomplete="off">
+        <div class="full"><label for="c-sym">Stock</label><input id="c-sym" list="sym-list" placeholder="Symbol, e.g. TATAPOWER" required></div>
+        <div><label for="c-side">Call</label><select id="c-side"><option value="buy">Buy</option><option value="sell">Sell (short)</option></select></div>
+        <div><label for="c-type">Type</label><select id="c-type"><option value="intraday">Intraday</option><option value="positional">Positional (days/weeks)</option></select></div>
+        <div><label for="c-entry">Entry ₹</label><input id="c-entry" type="number" step="any" min="0" inputmode="decimal" required></div>
+        <div><label for="c-stop">Stop loss ₹</label><input id="c-stop" type="number" step="any" min="0" inputmode="decimal" required></div>
+        <div><label for="c-target">Target ₹</label><input id="c-target" type="number" step="any" min="0" inputmode="decimal" required></div>
+        <div><label for="c-source">Source</label><input id="c-source" list="source-list" placeholder="e.g. Motilal Oswal" required></div>
+        <div><label for="c-date">Date</label><input id="c-date" type="date" required></div>
+        <div><label for="c-time">Time</label><input id="c-time" type="time" required></div>
+        <div><button class="btn-primary" type="submit" style="width:100%">Track call</button></div>
+      </form>
+      <datalist id="source-list">
+        <option>Motilal Oswal</option><option>Sharekhan</option><option>ICICI Direct</option><option>Kotak Securities</option>
+        <option>HDFC Securities</option><option>Angel One</option><option>Zerodha / Varsity</option><option>Groww</option>
+        <option>Upstox</option><option>Anand Rathi</option><option>Choice Broking</option><option>ET / Economic Times</option>
+        <option>Mint</option><option>Moneycontrol</option><option>CNBC-TV18</option><option>Friend / WhatsApp</option><option>Other</option>
+      </datalist>
+      <div class="gate-error" id="c-error" style="text-align:left"></div>
+    </div>
+    <div id="call-score"></div>
+    <div class="seg" id="call-filter" style="margin:10px 0">
+      <button data-f="open" class="on">Open</button><button data-f="closed">Closed</button><button data-f="all">All</button>
+    </div>
+    <div id="call-list"></div>
+
     <div class="section-title"><h2>💼 My holdings</h2><span class="sub">Saved on this phone only</span></div>
     <p class="intro">Add what you bought. Each day this shows your stop, when to review, and any warnings. Choose <b>Swing</b> for buy-the-dip trades (tested rule: fixed stop at 3 × ATR, review after 2 months) or <b>Long-term</b> for multibagger-style holdings, which are watched for warning signs instead.</p>
     <div class="box">
       <form class="form" id="hold-form" autocomplete="off">
         <div class="full"><label for="h-sym">Stock</label><input id="h-sym" list="sym-list" placeholder="Symbol, e.g. RELIANCE" required></div>
-        <div><label for="h-price">Buy price ₹</label><input id="h-price" type="number" step="0.05" min="0" inputmode="decimal" required></div>
+        <div><label for="h-price">Buy price ₹</label><input id="h-price" type="number" step="any" min="0" inputmode="decimal" required></div>
         <div><label for="h-qty">Quantity</label><input id="h-qty" type="number" step="1" min="1" inputmode="numeric" required></div>
         <div><label for="h-date">Buy date</label><input id="h-date" type="date" required></div>
         <div><label for="h-plan">Plan</label><select id="h-plan"><option value="swing">Swing (1–2 months)</option><option value="long">Long-term (years)</option></select></div>
@@ -329,9 +384,27 @@
     <div class="section-title"><h2>⭐ Watchlist</h2><span class="sub">Tap ☆ on any stock to add</span></div>
     <div class="rows" id="watch-rows"></div>
 
+    <div class="section-title"><h2>🧾 Summarize a broker report</h2><span class="sub">Uses your own AI</span></div>
+    <div class="box">
+      <p style="margin:0 0 8px;font-size:13.5px">If you have a research report (a free PDF on a broker's site, or one your broker sends you), paste its text below, or just its first page. Market Desk turns it into a ready-made prompt; paste that into ChatGPT, Gemini or Claude for a 50-word summary. For a long PDF, upload the file straight into the AI app and paste the prompt with it.</p>
+      <div class="form" style="grid-template-columns:1fr 1fr">
+        <div><label for="r-stock">Stock (optional)</label><input id="r-stock" list="sym-list" placeholder="e.g. KPIL"></div>
+        <div><label for="r-broker">Broker (optional)</label><input id="r-broker" list="source-list" placeholder="e.g. Motilal Oswal"></div>
+      </div>
+      <label for="r-text" class="muted" style="font-size:12px;display:block;margin:8px 0 3px">Report text</label>
+      <textarea class="backup" id="r-text" style="min-height:110px" placeholder="Paste the report text here…"></textarea>
+      <div class="links" style="margin-top:8px">
+        <button class="btn-primary" id="r-copy" type="button">Copy prompt</button>
+        <a class="btn-ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT ↗</a>
+        <a class="btn-ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini ↗</a>
+        <a class="btn-ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude ↗</a>
+      </div>
+      <div class="muted" id="r-msg" style="font-size:13px;margin-top:6px"></div>
+    </div>
+
     <details class="box" style="margin-top:16px">
       <summary>Back up or move to another phone</summary>
-      <p class="muted" style="font-size:13px">Your holdings and watchlist live only in this browser. Copy this code somewhere safe, or paste it on another phone and tap Restore.</p>
+      <p class="muted" style="font-size:13px">Your calls, holdings and watchlist live only in this browser. Copy this code somewhere safe, or paste it on another phone and tap Restore.</p>
       <textarea class="backup" id="backup-text" aria-label="Backup code"></textarea>
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn-ghost" id="backup-copy" type="button">Copy</button><button class="btn-ghost" id="backup-restore" type="button">Restore from pasted code</button></div>
       <div class="muted" id="backup-msg" style="font-size:13px;margin-top:6px"></div>
@@ -381,9 +454,10 @@
 
 <nav class="tabs">
   <div class="inner">
-    <button data-view="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Today</button>
+    <button data-view="live" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 000 12.8M18.4 5.6a9 9 0 010 12.8M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7"/></svg>Live</button>
+    <button data-view="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Signals</button>
     <button data-view="momentum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Momentum</button>
-    <button data-view="mb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6z"/></svg>Multibagger</button>
+    <button data-view="mb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6z"/></svg>Long-term</button>
     <button data-view="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Portfolio</button>
     <button data-view="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Stocks</button>
   </div>
@@ -418,7 +492,8 @@ const store = {
 };
 const LIMITS = () => ({ setup: PAGE_SIZE, avoid: 10, mb: PAGE_SIZE, all: 60, tr: 15 });
 const state = {
-  data: null, view: "today",
+  data: null, view: "live", live: null, mnews: null, liveList: "gainers", callFilter: "open",
+  calls: store.get("md4.calls", []),
   group: store.get("md2.group", "All Nifty 500"),
   limits: LIMITS(), trFilter: "open",
   allSearch: "", allFilter: "", allSort: "mom",
@@ -506,6 +581,8 @@ async function loadData() {
   renderHeader();
   renderAll();
   routeFromHash();
+  loadLive(); loadHeadlines();
+  if (!state.poll) state.poll = setInterval(() => { if (document.visibilityState === "visible") { loadLive(); loadHeadlines(); } }, 5 * 60000);
 }
 
 const inGroup = (r) => {
@@ -522,8 +599,10 @@ function renderHeader() {
   const age = (Date.now() - new Date(d.as_of + "T15:30:00+05:30")) / 864e5;
   $("#stale").classList.toggle("hidden", age <= 4);
   $("#stale").textContent = `⚠ This data is ${Math.floor(age)} days old. The daily update may have failed — check the robot on GitHub (Actions tab).`;
-  $("#strip").innerHTML = d.market.map(m => `<div class="chip"><div class="n">${esc(m.name)}</div>
-    <div class="v num">${m.price == null ? "—" : plain(m.price, m.name.startsWith("USD") ? 2 : m.price > 1000 ? 0 : 2)}<span class="c ${cls(m.chg)}">${pct(m.chg)}</span></div></div>`).join("");
+  const liveIdx = liveFresh() ? Object.fromEntries((state.live.indices || []).map(x => [x.name, x])) : {};
+  if (liveFresh()) $("#asof").textContent += ` · live ${timeIST(state.live.last_bar)}`;
+  $("#strip").innerHTML = d.market.map(m0 => { const m = liveIdx[m0.name] || m0; return `<div class="chip"><div class="n">${esc(m.name)}</div>
+    <div class="v num">${m.price == null ? "—" : plain(m.price, m.name.startsWith("USD") ? 2 : m.price > 1000 ? 0 : 2)}<span class="c ${cls(m.chg)}">${pct(m.chg)}</span></div></div>`; }).join("");
 }
 
 /* ---------------- shared bits ---------------- */
@@ -710,7 +789,7 @@ async function renderPortfolio() {
   const d = state.data, list = state.holdings;
   const wrows = [...state.watch].map(s => d.bySym[s]).filter(Boolean);
   $("#watch-rows").innerHTML = wrows.length ? wrows.map(r => stockRow(r)).join("") : `<div class="empty" style="border:0">No stocks yet. Open any stock and tap ☆.</div>`;
-  $("#backup-text").value = btoa(unescape(encodeURIComponent(JSON.stringify({ h: state.holdings, w: [...state.watch] }))));
+  renderBackup();
   if (!list.length) { $("#hold-summary").innerHTML = ""; $("#hold-list").innerHTML = `<div class="empty">No holdings yet. Add your first one above.</div>`; return; }
   $("#hold-list").innerHTML = `<div class="loading">Checking your holdings…</div>`;
   let invested = 0, value = 0;
@@ -728,7 +807,7 @@ async function renderPortfolio() {
         <div class="price-col"><div class="price num">${inr(r.price * h.qty, 0)}</div><div class="chg num ${cls(a ? a.pnl : 0)}">${a ? `${a.pnl >= 0 ? "+" : "−"}${inr(Math.abs(a.pnl), 0)} (${pct(a.pnlPct, 1)})` : ""}</div></div>
       </div>
       ${a ? `<div class="hold-status st-${a.level}"><b>${esc(a.headline)}</b>${a.notes.length ? `<ul style="margin:6px 0 0;padding-left:18px">${a.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
-        ${h.plan === "swing" && a.level !== "bad" && a.trail > a.stop + 0.01 ? `<div class="muted" style="font-size:12px;margin-top:4px">Safer optional trailing level: ${inr(a.trail)} (3 × ATR below the highest close since you bought). It cuts big losses but lowered average returns in testing.</div>` : ""}</div>`
+        ${h.plan === "swing" && a.trail > a.stop + 0.01 ? `<div class="muted" style="font-size:12px;margin-top:4px">Safer optional trailing level: ${inr(a.trail)} (3 × ATR below the highest close since you bought). It cuts big losses but lowered average returns in testing.</div>` : ""}</div>`
         : `<div class="hold-status st-warn">Couldn't load price history for this stock.</div>`}
       <div style="margin-top:6px;text-align:right"><button class="x-btn" data-del="${h.id}">Remove</button></div>
     </div>`);
@@ -818,6 +897,22 @@ function renderGuide() {
       </ul>
     </div>
 
+    <h3>Live tab</h3>
+    <p>During market hours (9:15 AM – 3:30 PM IST), a robot refreshes prices for all 500 stocks about every 15 minutes: gainers, losers, most traded, top volume, unusual volume, gaps and new 52-week highs. Prices come from Yahoo Finance and can lag the exchange by a few minutes, and GitHub sometimes starts the robot late. Use it to see what's moving, not to time trades. Your broker's app is the place for real-time prices and stop-losses.</p>
+
+    <h3>Calls, news and research</h3>
+    <ul>
+      <li><b>Call Tracker</b> (Portfolio): add calls you receive from your broker or read in the news. Each one is checked against 5-minute prices (or daily prices for older days) and marked ✅ target or ❌ stop. When both could have happened in the same bar, it assumes the stop came first, to be safe. Intraday calls close at the day's end. The <b>scorecard</b> shows which sources actually make money after costs. Wait for 20+ closed calls before trusting it.</li>
+      <li><b>Stocks to buy today / Broker calls in the news</b> (Live): headlines and links from news sites, refreshed hourly. Market Desk doesn't copy or re-share anyone's calls.</li>
+      <li><b>Analyst consensus</b> (each stock): Yahoo's aggregate of brokers' ratings and target prices. Coverage is good for large and mid caps, thinner for small caps.</li>
+      <li><b>News</b> (each stock): Google News headlines from the last 30 days, matched by company name, so a company with a common name can pick up the odd unrelated story.</li>
+      <li><b>Exchange filings</b> (each stock): collected from NSE's and BSE's official announcement feeds since launch. Those feeds only list the newest filings, so a few can slip through in busy hours. The NSE link always has the full list.</li>
+      <li><b>Research note and “Ask AI”</b>: a quick note written from the numbers above, plus a ready-made prompt for ChatGPT, Gemini or Claude to write a full balanced report. Check anything the AI says about the business, because AI can be out of date or wrong.</li>
+      <li><b>Summarize a broker report</b> (Portfolio): paste a report you have access to and get a prompt for a 50-word summary. Summaries stay with you; please don't forward brokers' reports into groups.</li>
+      <li><b>Circuit limits</b>: from NSE's official price-band list and the previous close. F&amp;O stocks have no fixed circuit.</li>
+    </ul>
+    <div class="warn">A reminder from SEBI's own study: 7 out of 10 individual intraday traders in the cash market lost money in FY23, and losers spent an extra 57% of their losses on trading costs. Track calls on paper first; the scorecard will tell you whether any source is worth following.</div>
+
     <h3>Portfolio, alerts and sharing</h3>
     <ul>
       <li><b>Portfolio:</b> add what you bought to see your stop, review date and warnings every day. It's saved only on your phone; use “Back up” to move it.</li>
@@ -833,18 +928,18 @@ function renderGuide() {
 
 function renderAll() {
   if (!state.data) return;
-  renderToday(); renderMomentum(); renderMB(); renderSectors(); renderAllStocks(); renderGuide();
-  if (state.view === "portfolio") renderPortfolio();
+  renderLive(); renderHeadlines(); renderToday(); renderMomentum(); renderMB(); renderSectors(); renderAllStocks(); renderGuide();
+  if (state.view === "portfolio") { renderPortfolio(); renderCalls(); }
 }
 
 /* ---------------- navigation ---------------- */
-const VIEWS = ["today", "momentum", "mb", "portfolio", "all", "guide"];
+const VIEWS = ["live", "today", "momentum", "mb", "portfolio", "all", "guide"];
 function setView(v) {
   state.view = v;
   VIEWS.forEach(id => $("#view-" + id).classList.toggle("hidden", id !== v));
   $("#group-bar").classList.toggle("hidden", v === "guide" || v === "portfolio");
   $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
-  if (v === "portfolio" && state.data) renderPortfolio();
+  if (v === "portfolio" && state.data) { renderPortfolio(); renderCalls(); }
   window.scrollTo({ top: 0 });
 }
 function routeFromHash() {
@@ -894,6 +989,8 @@ async function openDetail(sym, push = true) {
       </div>
     </div>
 
+    ${deepDiveHtml(r)}
+
     ${r.flags && r.flags.length ? `<div class="box" style="border-color:#f5d9a8;background:#fffaf0"><h3>⚠ Warnings</h3><ul class="flags-box" style="margin:0;padding:0;list-style:none">${r.flags.map(([, t]) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
 
     ${lv ? `<div class="box">
@@ -909,7 +1006,7 @@ async function openDetail(sym, push = true) {
     </div>` : ""}
 
     <div class="box">
-      <div class="seg" id="range"><button data-n="66">3M</button><button data-n="130">6M</button><button data-n="9999">1Y</button></div>
+      <div class="seg" id="range"><button data-n="1d">1D</button><button data-n="66">3M</button><button data-n="130">6M</button><button data-n="9999">1Y</button></div>
       <div class="legend num" id="legend" style="margin-top:6px"></div>
       <div id="chart"><div class="loading">Loading chart…</div></div>
       <div class="key">
@@ -919,6 +1016,12 @@ async function openDetail(sym, push = true) {
     </div>
 
     <div class="box"><h3>Why this label</h3>${reasonsHtml(r.reasons)}</div>
+
+    ${analystHtml(r)}
+    <div class="box"><h3>📰 Latest news</h3><div id="d-news"><div class="loading" style="padding:10px">Loading news…</div></div></div>
+    <div class="box"><h3>🏛 Latest exchange filings</h3><div id="d-filings"><div class="loading" style="padding:10px">Loading filings…</div></div></div>
+    ${actionsHtml(r)}
+    ${researchHtml(r)}
 
     ${f ? `<div class="box">
       <h3>Company numbers <span class="muted" style="font-weight:400">(FY${f.fy || "—"}, at today's price)</span></h3>
@@ -952,6 +1055,7 @@ async function openDetail(sym, push = true) {
     <div class="box"><h3>Do something</h3>
       <div class="links">
         <button class="btn-primary" id="d-add" type="button">+ Add to my portfolio</button>
+        <button class="btn-ghost" id="d-call" type="button">📞 Track a call</button>
         <a class="btn-ghost" href="https://www.screener.in/company/${encodeURIComponent(r.s)}/" target="_blank" rel="noopener">Financials &amp; pledging (Screener) ↗</a>
         <a class="btn-ghost" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tvSym)}" target="_blank" rel="noopener">TradingView ↗</a>
         <a class="btn-ghost" href="https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(r.s)}" target="_blank" rel="noopener">NSE announcements ↗</a>
@@ -967,16 +1071,28 @@ async function openDetail(sym, push = true) {
     $("#h-plan").value = r.mb && r.mb.rank && r.mb.rank <= 25 && !r.setup ? "long" : "swing";
     $("#h-qty").focus();
   });
-  const saved = store.get("md2.range", "130");
+  $("#d-call").addEventListener("click", () => { closeDetail(); prefillCall(r); });
+  $("#d-copy-note").addEventListener("click", () => copyText($("#d-note").textContent, $("#d-ai-msg"), "Note copied."));
+  $("#d-ai").addEventListener("click", async () => { await loadSideData("news"); await loadSideData("filings"); copyText(aiPrompt(r), $("#d-ai-msg"), "Prompt copied. Open ChatGPT, Gemini or Claude and paste it."); });
+  fillNews(sym); fillFilings(sym);
+  const hasIntra = liveFresh() && lq(sym);
+  let saved = store.get("md2.range", "130");
+  if (saved === "1d" && !hasIntra) saved = "130";
+  const showRange = async (n) => {
+    if (n === "1d") {
+      try { const id = await getIntraday(r); if (state.current === sym) drawIntraday(id); }
+      catch { $("#chart").innerHTML = `<div class="loading">No intraday prices yet. They appear during market hours.</div>`; }
+      return;
+    }
+    if (!state.chartData || state.chartData.s !== r.s || !state.chart) { const cd = await getChart(r); if (state.current !== sym) return; drawChart(cd); }
+    setRange(+n);
+  };
   $$("#range button").forEach(b => {
     b.classList.toggle("on", b.dataset.n === saved);
-    b.addEventListener("click", () => { $$("#range button").forEach(x => x.classList.toggle("on", x === b)); store.set("md2.range", b.dataset.n); setRange(+b.dataset.n); });
+    b.addEventListener("click", () => { $$("#range button").forEach(x => x.classList.toggle("on", x === b)); store.set("md2.range", b.dataset.n); showRange(b.dataset.n).catch(() => {}); });
   });
-  try {
-    const cd = await getChart(r);
-    if (state.current !== sym) return;
-    drawChart(cd); setRange(+saved);
-  } catch { $("#chart").innerHTML = `<div class="loading">Chart could not load. Try again.</div>`; }
+  try { await showRange(saved); }
+  catch { $("#chart").innerHTML = `<div class="loading">Chart could not load. Try again.</div>`; }
 }
 
 function closeDetail(push = true) {
@@ -1037,6 +1153,7 @@ function setRange(n) {
 
 /* ---------------- events ---------------- */
 function saveHoldings() { store.set("md3.holdings", state.holdings); }
+function renderBackup() { $("#backup-text").value = btoa(unescape(encodeURIComponent(JSON.stringify({ h: state.holdings, w: [...state.watch], c: state.calls })))); }
 function bindEvents() {
   $$("nav.tabs button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
   $("#btn-guide").addEventListener("click", () => setView("guide"));
@@ -1088,13 +1205,432 @@ function bindEvents() {
     try {
       const o = JSON.parse(decodeURIComponent(escape(atob($("#backup-text").value.trim()))));
       if (!Array.isArray(o.h) || !Array.isArray(o.w)) throw new Error();
-      state.holdings = o.h; state.watch = new Set(o.w); saveHoldings(); store.set("md.watch", o.w);
-      $("#backup-msg").textContent = `Restored ${o.h.length} holdings and ${o.w.length} watchlist stocks.`; renderPortfolio();
+      state.holdings = o.h; state.watch = new Set(o.w); state.calls = Array.isArray(o.c) ? o.c : state.calls;
+      saveHoldings(); store.set("md.watch", o.w); saveCalls();
+      $("#backup-msg").textContent = `Restored ${state.calls.length} calls, ${o.h.length} holdings and ${o.w.length} watchlist stocks.`; renderPortfolio(); renderCalls();
     } catch { $("#backup-msg").textContent = "That code didn't work. Paste the full code exactly as copied."; }
   });
 }
 
-function start() { bindEvents(); loadData(); }
+
+/* =====================================================================
+   v4: LIVE DATA, HEADLINES, DEEP DIVE, RESEARCH NOTE, CALL TRACKER
+   ===================================================================== */
+const LQ = { last: 0, chg: 1, open: 2, high: 3, low: 4, vol: 5, value: 6, gap: 7, volx: 8, hi52: 9, prev: 10 };
+async function fetchJSON(path) {
+  const res = await fetch(path + (path.includes("?") ? "&" : "?") + "v=" + Date.now(), { cache: "no-store" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+async function loadLive() {
+  try { state.live = await fetchJSON("data/live.json"); } catch { state.live = null; }
+  renderLive(); renderHeader();
+  if (state.view === "portfolio") renderCalls();
+}
+async function loadHeadlines() {
+  try { state.mnews = await fetchJSON("data/market_news.json"); } catch { state.mnews = null; }
+  renderHeadlines();
+}
+async function loadSideData(name) {               // news.json / filings.json, loaded once on demand
+  if (state[name] !== undefined) return state[name];
+  try { state[name] = await fetchJSON(`data/${name}.json`); } catch { state[name] = null; }
+  return state[name];
+}
+function liveFresh() {
+  const l = state.live;
+  return !!(l && state.data && l.session_date >= state.data.as_of && l.quotes);
+}
+function lq(sym) { return liveFresh() ? state.live.quotes[sym] || null : null; }
+function minutesAgo(iso) {
+  const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`;
+}
+function timeIST(iso) { return new Date(iso).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }); }
+
+/* ---------------- live tab ---------------- */
+const LIVE_LISTS = {
+  gainers: { hint: "Biggest rises today.", sort: (a, b) => b.q[1] - a.q[1], right: (q) => pct(q[1]) },
+  losers: { hint: "Biggest falls today.", sort: (a, b) => a.q[1] - b.q[1], right: (q) => pct(q[1]) },
+  traded: { hint: "Highest value traded today (price × volume): where the big money is.", sort: (a, b) => b.q[6] - a.q[6], right: (q) => `₹${plain(q[6], 0)} cr` },
+  volume: { hint: "Most shares traded today.", sort: (a, b) => b.q[5] - a.q[5], right: (q) => `${(q[5] / 1e5).toFixed(1)} lakh sh` },
+  unusual: { hint: "Trading far more than usual for this time of day (at least 2× and ₹1 crore traded). Often a sign of news.", filter: (q) => q[8] >= 2 && q[6] >= 1, sort: (a, b) => b.q[8] - a.q[8], right: (q) => `${q[8].toFixed(1)}× usual` },
+  gapup: { hint: "Opened well above yesterday's close. Watch whether the gap holds.", filter: (q) => q[7] >= 1, sort: (a, b) => b.q[7] - a.q[7], right: (q) => `gap ${pct(q[7], 1)}` },
+  gapdown: { hint: "Opened well below yesterday's close.", filter: (q) => q[7] <= -1, sort: (a, b) => a.q[7] - b.q[7], right: (q) => `gap ${pct(q[7], 1)}` },
+  highs: { hint: "Touched a new 52-week high today. Strength often continues, which is the momentum idea.", filter: (q) => q[9], sort: (a, b) => b.q[1] - a.q[1], right: (q) => pct(q[1]) },
+};
+function renderLiveStatus() {
+  const l = state.live, el = $("#live-status");
+  if (!l) { el.innerHTML = `<div class="note">Live prices appear here during market hours (9:15 AM – 3:30 PM IST, Mon–Fri), refreshed about every 15 minutes. Run the <b>Live updates</b> robot once in GitHub → Actions to switch it on.</div>`; return; }
+  const open = l.market_open && (Date.now() - new Date(l.updated)) < 45 * 60000;
+  el.innerHTML = open
+    ? `<div class="regime bull"><div class="icon">🟢</div><div><b>Market open</b><div class="small">Prices as of ${timeIST(l.last_bar)} (updated ${minutesAgo(l.updated)}). Refreshed about every 15 minutes; Yahoo prices can lag a few minutes. Set real stop-losses in your broker's app.</div></div></div>`
+    : `<div class="regime" style="background:#f1f5f9;border-color:#e2e8f0"><div class="icon">⏸️</div><div><b>Market closed</b><div class="small">Showing the last session (${fmtDate(l.session_date)}, closing prices ${timeIST(l.last_bar)}). Live updates restart at 9:15 AM IST on the next trading day.</div></div></div>`;
+}
+function renderLive() {
+  renderLiveStatus();
+  const l = state.live, k = state.liveList, def = LIVE_LISTS[k];
+  $("#live-hint").textContent = def.hint;
+  if (!l || !state.data) { $("#live-rows").innerHTML = ""; return; }
+  let rows = Object.entries(l.quotes).map(([s, q]) => ({ r: state.data.bySym[s], q })).filter(x => x.r && inGroup(x.r) && x.q[1] != null);
+  if (def.filter) rows = rows.filter(x => def.filter(x.q));
+  rows.sort(def.sort);
+  $("#live-rows").innerHTML = rows.length ? rows.slice(0, 25).map(({ r, q }, i) => `<button class="row" style="grid-template-columns:auto 1fr auto" data-sym="${esc(r.s)}">
+      <span class="n">${i + 1}</span>
+      <div class="left"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="sym" style="font-size:15px">${esc(r.s)}</span> ${pill(r.label)} ${flagTags(r)}</div>
+        <div class="cname">${esc(r.name)}</div></div>
+      <div class="right"><div class="price num">${inr(q[0])}</div><div class="chg num ${cls(q[1])}">${pct(q[1])}</div>
+        <div class="num muted" style="font-size:12px;font-weight:600">${k === "gainers" || k === "losers" || k === "highs" ? `₹${plain(q[6], 0)} cr traded` : def.right(q)}</div></div>
+    </button>`).join("") : `<div class="empty" style="border:0">Nothing on this list right now in ${esc(state.group)}.</div>`;
+}
+function headlineRow(h) {
+  const chips = (h.syms || []).filter(s => state.data && state.data.bySym[s]).slice(0, 4)
+    .map(s => `<button class="tag" data-sym="${esc(s)}" type="button">${esc(s)}</button>`).join(" ");
+  return `<div class="tr-row" style="display:block">
+    <a href="${esc(h.url)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;font-weight:600;font-size:14px;line-height:1.35">${esc(h.t)}</a>
+    <div class="meta" style="margin-top:3px">${esc(h.src || "")} · ${h.ts ? minutesAgo(h.ts) : ""} ${chips ? "· " + chips : ""}</div></div>`;
+}
+function renderHeadlines() {
+  const m = state.mnews;
+  const filt = (list) => (list || []).filter(h => state.group === "All Nifty 500" || (h.syms || []).some(s => state.data.bySym[s] && inGroup(state.data.bySym[s])));
+  const today = m ? (m.stocks_to_buy || []) : [], brokers = m ? filt(m.broker_calls) : [];
+  $("#nt-sub").textContent = m ? `updated ${minutesAgo(m.generated_at)}` : "";
+  $("#nb-sub").textContent = m ? `${brokers.length} stories` : "";
+  $("#news-today").innerHTML = today.length ? today.slice(0, 12).map(headlineRow).join("") : `<div class="empty" style="border:0">No headlines yet. They refresh every hour from 8:30 AM on market days.</div>`;
+  $("#news-broker").innerHTML = brokers.length ? brokers.slice(0, 25).map(headlineRow).join("") : `<div class="empty" style="border:0">No broker stories ${state.group === "All Nifty 500" ? "yet" : "for this group"}.</div>`;
+}
+
+/* ---------------- deep dive boxes ---------------- */
+function tick(x) { return Math.round(x * 20) / 20; }
+function deepDiveHtml(r) {
+  const q = lq(r.s), lv = state.live;
+  const prev = q ? q[10] : null;
+  const band = r.band;
+  const circ = band && (prev || r.price) ? { up: tick((prev || r.price) * (1 + band / 100)), dn: tick((prev || r.price) * (1 - band / 100)) } : null;
+  const live = q ? `
+    <div class="stats num">
+      ${statBox(`Last (${timeIST(lv.last_bar)})`, inr(q[0]))}${statBox("Change", pct(q[1]), cls(q[1]))}
+      ${statBox("Day high", inr(q[3]))}${statBox("Day low", inr(q[4]))}
+      ${statBox("Open", inr(q[2]))}${statBox("Prev close", inr(q[10]))}
+      ${statBox("Volume", Number(q[5]).toLocaleString("en-IN"))}${statBox("Value traded", `₹${plain(q[6], 1)} cr`)}
+    </div>` : `<div class="stats num" id="d-dayrange">${statBox("Close", inr(r.price))}${statBox("Change", pct(r.chg), cls(r.chg))}</div>`;
+  const pos52 = r.hi52 && r.lo52 ? Math.max(0, Math.min(100, ((q ? q[0] : r.price) - r.lo52) / (r.hi52 - r.lo52) * 100)) : null;
+  return `<div class="box">
+    <h3>Price deep dive ${q ? `<span class="tag" style="margin-left:4px">${state.live.market_open ? "LIVE" : "Last session"}</span>` : ""}</h3>
+    ${live}
+    <div style="margin-top:10px;font-size:12.5px" class="muted">52-week range</div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px" class="num"><span>${inr(r.lo52)}</span>
+      <div style="flex:1;height:6px;background:#eef1f5;border-radius:3px;position:relative">${pos52 == null ? "" : `<i style="position:absolute;left:calc(${pos52}% - 5px);top:-3px;width:10px;height:12px;border-radius:3px;background:var(--blue)"></i>`}</div>
+      <span>${inr(r.hi52)}</span></div>
+    <div class="stats num" style="margin-top:10px">
+      ${statBox("Circuit band", band ? `±${band}%` : "No fixed band")}
+      ${statBox("Upper circuit", circ ? inr(circ.up) : "—")}${statBox("Lower circuit", circ ? inr(circ.dn) : "—")}
+      ${statBox("Segment", r.series === "BE" ? "BE (trade-to-trade)" : r.series || "—")}
+    </div>
+    <p class="muted" style="font-size:12px;margin:8px 0 0">${band ? "Circuit limits are worked out from the previous close and NSE's official price band." : "F&O stocks have no fixed circuit; NSE applies dynamic price bands instead."}${r.series === "BE" ? " BE segment: every trade must be delivered, so intraday trading isn't allowed." : ""}</p>
+  </div>`;
+}
+function analystHtml(r) {
+  const a = r.analyst;
+  if (!a || (!a.mean && !a.n)) return `<div class="box"><h3>Analyst consensus</h3><p class="muted" style="margin:0;font-size:13.5px">No analyst coverage in Yahoo's data for this stock. That's common for smaller companies.</p></div>`;
+  const c = a.counts || {}, n = a.n || 0;
+  const seg = (k, col) => n && c[k] ? `<i title="${k}" style="flex:${c[k]};background:${col}"></i>` : "";
+  return `<div class="box"><h3>Analyst consensus <span class="muted" style="font-weight:400">(${n} analysts, via Yahoo)</span></h3>
+    <div class="stats num">
+      ${statBox("Overall rating", a.rating || "—", /Buy/.test(a.rating) ? "up" : /Sell/.test(a.rating) ? "down" : "")}
+      ${statBox("Average target", inr(a.mean, 0))}${statBox("Upside", pct(a.upside, 1), cls(a.upside))}
+      ${statBox("Target range", a.low && a.high ? `${inr(a.low, 0)} – ${inr(a.high, 0)}` : "—")}
+    </div>
+    ${n ? `<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:10px">${seg("strongBuy", "#15803d")}${seg("buy", "#86efac")}${seg("hold", "#cbd5e1")}${seg("sell", "#fca5a5")}${seg("strongSell", "#c62828")}</div>
+    <div class="muted" style="font-size:12px;margin-top:4px">Strong buy ${c.strongBuy || 0} · Buy ${c.buy || 0} · Hold ${c.hold || 0} · Sell ${c.sell || 0} · Strong sell ${c.strongSell || 0}</div>` : ""}
+    <p class="muted" style="font-size:12px;margin:8px 0 0">Analyst targets are often optimistic and slow to change. Treat them as one input, not a verdict.</p></div>`;
+}
+function actionsHtml(r) {
+  const f = r.fund || {};
+  const today = new Date().toISOString().slice(0, 10);
+  const acts = (r.actions || []).map(([d, t, v]) => `<li><span class="num">${fmtDate(d)}</span>: ${t === "dividend" ? `Dividend ₹${plain(v, 2)} per share` : `Split / bonus (${v} : 1 share adjustment)`}</li>`).join("");
+  const upcoming = [];
+  if (r.ex_div_date && r.ex_div_date >= today) upcoming.push(`Ex-dividend date: <b>${fmtDate(r.ex_div_date)}</b>`);
+  if (f.results_date && f.results_date >= today) upcoming.push(`Results expected: <b>${fmtDate(f.results_date)}</b>`);
+  return `<div class="box"><h3>Corporate actions</h3>
+    ${upcoming.length ? `<p style="margin:0 0 8px;font-size:13.5px">📅 ${upcoming.join(" · ")}</p>` : ""}
+    ${acts ? `<ul style="margin:0;padding-left:18px;font-size:13.5px">${acts}</ul>` : `<p class="muted" style="margin:0;font-size:13.5px">No dividends or splits on record.</p>`}
+    <p class="muted" style="font-size:12px;margin:8px 0 0">Source: Yahoo Finance. Bonus issues appear as splits (2 : 1 = one bonus share for each held). Rights issues and buybacks aren't covered, so check the filings below.</p></div>`;
+}
+async function fillNews(sym) {
+  const el = $("#d-news"); if (!el) return;
+  const n = await loadSideData("news");
+  if (state.current !== sym) return;
+  const items = n && n.stocks && n.stocks[sym] || [];
+  const r = state.data.bySym[sym];
+  const more = `https://news.google.com/search?q=${encodeURIComponent('"' + r.name + '"')}&hl=en-IN&gl=IN&ceid=IN:en`;
+  el.innerHTML = (items.length ? `<div class="rows" style="border:0">${items.map(h => `<div class="tr-row" style="display:block;padding:8px 0">
+      <a href="${esc(h.url)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;font-weight:600;font-size:13.5px">${h.broker ? `<span class="tag" style="margin-right:4px">🏦 Broker view</span>` : ""}${esc(h.t)}</a>
+      <div class="meta">${esc(h.src)} · ${h.ts ? minutesAgo(h.ts) : ""}</div></div>`).join("")}</div>`
+    : `<p class="muted" style="margin:0;font-size:13.5px">No recent headlines found.</p>`)
+    + `<p style="margin:8px 0 0;font-size:13px"><a href="${more}" target="_blank" rel="noopener">More news on Google News ↗</a>${n && n.generated_at ? ` <span class="muted">· checked ${minutesAgo(n.generated_at)}</span>` : ""}</p>`;
+}
+async function fillFilings(sym) {
+  const el = $("#d-filings"); if (!el) return;
+  const f = await loadSideData("filings");
+  if (state.current !== sym) return;
+  const items = (f && f.stocks && f.stocks[sym] || []).slice(0, 5);
+  el.innerHTML = (items.length ? `<div class="rows" style="border:0">${items.map(x => `<div class="tr-row" style="display:block;padding:8px 0">
+      <a href="${esc(x.url)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;font-weight:600;font-size:13.5px">${esc(x.subject || x.t)}</a>
+      ${x.subject && x.t ? `<div style="font-size:12.5px;color:#334155;margin-top:2px">${esc(x.t)}</div>` : ""}
+      <div class="meta">${x.ex} · ${x.ts ? fmtDate(x.ts, true) : ""}</div></div>`).join("")}</div>`
+    : `<p class="muted" style="margin:0;font-size:13.5px">No filings collected yet for this company${f && f.started ? ` since ${fmtDate(f.started)}` : ""}. The robot builds this up from the exchanges' live feeds, so it fills in over the coming days.</p>`)
+    + `<p style="margin:8px 0 0;font-size:13px"><a href="https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(sym)}" target="_blank" rel="noopener">All NSE filings ↗</a> · <a href="https://www.bseindia.com/corporates/ann.html" target="_blank" rel="noopener">BSE announcements ↗</a></p>`;
+}
+
+/* ---------------- research note + AI prompt ---------------- */
+function sectorMedian(r, key) {
+  const v = state.data.stocks.filter(x => x.industry === r.industry && x.fund && x.fund[key] != null && x.fund[key] > 0).map(x => x.fund[key]).sort((a, b) => a - b);
+  return v.length >= 3 ? v[Math.floor(v.length / 2)] : null;
+}
+function researchFacts(r) {
+  const f = r.fund || {}, a = r.analyst, q = lq(r.s);
+  const pe_s = sectorMedian(r, "pe"), pb_s = sectorMedian(r, "pb");
+  const L = [];
+  L.push(`Company: ${r.name} (NSE: ${r.s}), sector: ${r.industry || "—"}, groups: ${r.groups.join(", ") || "—"}`);
+  L.push(`Price: ₹${plain(q ? q[0] : r.price)} (${q ? "live " + timeIST(state.live.last_bar) : "close " + fmtDate(r.asof)}); 52-week range ₹${plain(r.lo52)} – ₹${plain(r.hi52)}`);
+  if (r.fund) {
+    L.push(`Size: market cap ${crore(f.mcap_cr)}; financial year FY${f.fy || "—"}`);
+    L.push(`Valuation: P/E ${plain(f.pe, 1)}${pe_s ? ` (sector median ${plain(pe_s, 1)})` : ""}, P/B ${plain(f.pb, 2)}${pb_s ? ` (sector median ${plain(pb_s, 2)})` : ""}, earnings yield ${f.earn_yield == null ? "—" : f.earn_yield + "%"}${f.fin ? "" : `, free-cash-flow yield ${f.fcf_yield == null ? "—" : f.fcf_yield + "%"}`}`);
+    L.push(`Quality & growth: ROE ${f.roe == null ? "—" : f.roe + "%"}, revenue growth ${pct(f.rev_growth, 1)}, EBITDA margin ${f.ebitda_margin == null ? "—" : f.ebitda_margin + "%"}${f.fin ? "" : `, debt/equity ${plain(f.de, 2)}`}`);
+    if (f.quarters && f.quarters.length) L.push(`Quarterly profit (₹ crore, newest first): ${f.quarters.map(([qq, v]) => `${qq}: ${v == null ? "—" : v}`).join(", ")}${f.q_yoy != null ? `; latest vs a year ago ${pct(f.q_yoy, 0)}` : ""}`);
+    L.push(`Ownership: promoters ${f.promoter_pct == null ? "—" : f.promoter_pct + "%"}, institutions ${f.inst_pct == null ? "—" : f.inst_pct + "%"}`);
+  }
+  L.push(`Trend & momentum: 12-month return (excl. last month) ${pct(r.mom12, 1)}, 6-month ${pct(r.ret6m, 1)}, momentum rank ${r.mom_pct ?? "—"}/100 in the Nifty 500, ${r.tt ? "in a clean uptrend" : r.above200 ? "above its 200-day average" : "below its 200-day average"}, RSI ${plain(r.rsi, 0)}`);
+  L.push(`Market Desk label: ${(LABELS[r.label] || [])[1] || r.label}${r.mb && r.mb.eligible ? `; multibagger score ${Math.round(r.mb.score)}/100` : ""}${r.sector_rank ? `; sector momentum rank #${r.sector_rank} of ${state.data.sectors.length}` : ""}`);
+  if (a && (a.mean || a.n)) L.push(`Analyst consensus (${a.n} analysts): ${a.rating || "—"}, average target ₹${plain(a.mean, 0)} (${pct(a.upside, 1)} vs price), range ₹${plain(a.low, 0)}–₹${plain(a.high, 0)}`);
+  if (r.flags && r.flags.length) L.push(`Warnings: ${r.flags.map(x => x[1]).join("; ")}`);
+  const news = state.news && state.news.stocks && state.news.stocks[r.s] || [];
+  if (news.length) L.push(`Recent headlines: ${news.slice(0, 5).map(h => `"${h.t}" (${h.src})`).join("; ")}`);
+  const fil = state.filings && state.filings.stocks && state.filings.stocks[r.s] || [];
+  if (fil.length) L.push(`Recent exchange filings: ${fil.slice(0, 3).map(x => x.subject || x.t).join("; ")}`);
+  if ((r.actions || []).length) L.push(`Corporate actions: ${r.actions.slice(0, 3).map(([d, t, v]) => `${d} ${t} ${v}`).join("; ")}`);
+  return L;
+}
+function researchNoteText(r) {
+  const f = r.fund || {}, a = r.analyst;
+  const pe_s = sectorMedian(r, "pe");
+  const val = f.pe == null ? "Valuation can't be judged on earnings (losses or missing data)."
+    : pe_s ? `It trades at ${plain(f.pe, 1)}× earnings against a sector median of ${plain(pe_s, 1)}×, so it is ${f.pe > pe_s * 1.2 ? "more expensive than" : f.pe < pe_s * 0.8 ? "cheaper than" : "roughly in line with"} its peers.`
+    : `It trades at ${plain(f.pe, 1)}× earnings.`;
+  const trend = r.tt ? `The price is in a clean uptrend, with momentum stronger than ${r.mom_pct}% of Nifty 500 stocks.`
+    : r.above200 ? `The price is above its 200-day average, but the trend isn't fully lined up (momentum rank ${r.mom_pct ?? "—"}/100).`
+    : `The price is in a downtrend, below its 200-day average (momentum rank ${r.mom_pct ?? "—"}/100).`;
+  const parts = [
+    `${r.name} (${r.s}) · ${r.industry || ""} · ${crore(f.mcap_cr)} market cap.`,
+    f.roe != null || f.rev_growth != null ? `Business: revenue ${f.rev_growth == null ? "growth not available" : (f.rev_growth >= 0 ? "grew " : "fell ") + Math.abs(f.rev_growth).toFixed(1) + "%"} in FY${f.fy || ""}${f.roe != null ? `, ROE ${f.roe.toFixed(1)}%` : ""}${f.ebitda_margin != null ? `, EBITDA margin ${f.ebitda_margin.toFixed(1)}%` : ""}${!f.fin && f.de != null ? `, debt/equity ${f.de.toFixed(2)}` : ""}.` : "",
+    `Valuation: ${val}`,
+    `Trend: ${trend}`,
+    a && a.n ? `Analysts: ${a.n} cover it, overall ${a.rating}, average target ${inr(a.mean, 0)} (${pct(a.upside, 1)}).` : "",
+    r.flags && r.flags.length ? `Watch out: ${r.flags.map(x => x[1]).join("; ")}.` : "No warning flags right now.",
+    `Market Desk: ${(LABELS[r.label] || [])[1] || r.label}${r.mb && r.mb.eligible && r.mb.rank <= 25 ? `, and #${r.mb.rank} on the Multibagger Watch` : ""}.`,
+  ];
+  return parts.filter(Boolean).join("\n");
+}
+function aiPrompt(r) {
+  return `You are an experienced Indian equity research analyst. Write a balanced, plain-English research note on ${r.name} (NSE: ${r.s}) for a retail investor in India.
+
+Use the data below (from Market Desk, as of ${fmtDate(state.data.as_of)}). Add your own knowledge of the company's business, competition and management, but say clearly where your knowledge may be out of date.
+
+Structure:
+1. What the company does and how it makes money (3–4 lines)
+2. Growth and profitability: what the numbers say
+3. Valuation versus peers: cheap, fair or expensive, and why
+4. Price trend and momentum
+5. Key risks and red flags (governance, debt, cyclicality, concentration, anything in the warnings or filings)
+6. What to check before investing (specific questions and documents)
+7. A one-paragraph summary
+
+Do not give a buy or sell recommendation or a price target. Keep it under 400 words.
+
+DATA:
+${researchFacts(r).map(x => "- " + x).join("\n")}`;
+}
+async function copyText(text, msgEl, ok = "Copied. Now paste it into the AI app.") {
+  try { await navigator.clipboard.writeText(text); if (msgEl) msgEl.textContent = ok; }
+  catch { if (msgEl) msgEl.textContent = "Couldn't copy automatically. Select the text and copy it."; }
+}
+function researchHtml(r) {
+  return `<details class="box" id="d-research"><summary>📑 Research note</summary>
+    <pre id="d-note" style="white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.5;margin:10px 0 0">${esc(researchNoteText(r))}</pre>
+    <div class="links" style="margin-top:10px">
+      <button class="btn-ghost" id="d-copy-note" type="button">Copy note</button>
+      <button class="btn-primary" id="d-ai" type="button">✨ Ask AI for a full report</button>
+      <a class="btn-ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a>
+      <a class="btn-ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini ↗</a>
+      <a class="btn-ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Claude ↗</a>
+    </div>
+    <div class="muted" id="d-ai-msg" style="font-size:12.5px;margin-top:6px">“Ask AI” copies a detailed prompt filled in with this stock's numbers, news and filings. Paste it into any AI app.</div>
+    <p style="font-size:13px;margin:10px 0 0">Broker research: <a href="https://trendlyne.com/research-reports/stock/?q=${encodeURIComponent(r.s)}" target="_blank" rel="noopener">Trendlyne reports ↗</a> · <a href="https://www.google.com/search?q=${encodeURIComponent(r.name + " research report Motilal Oswal OR Sharekhan OR ICICI Securities pdf")}" target="_blank" rel="noopener">Find broker PDFs ↗</a></p>
+  </details>`;
+}
+
+/* ---------------- intraday chart ---------------- */
+async function getIntraday(r) {
+  const key = "i_" + r.key;
+  if (state.chartCache[key] && state.chartCache[key]._t > Date.now() - 5 * 60000) return state.chartCache[key];
+  const res = await fetch(`data/intraday/${r.key}.json?v=${Date.now()}`, { cache: "no-store" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const d = await res.json(); d._t = Date.now();
+  return (state.chartCache[key] = d);
+}
+function drawIntraday(id) {
+  const el = $("#chart"); el.innerHTML = "";
+  if (state.chart) { state.chart.remove(); state.chart = null; }
+  const LC = window.LightweightCharts; if (!LC) return;
+  const chart = LC.createChart(el, {
+    autoSize: true, layout: { background: { type: "solid", color: "#ffffff" }, textColor: "#475569", fontSize: 11 },
+    grid: { vertLines: { color: "#f1f4f8" }, horzLines: { color: "#f1f4f8" } },
+    rightPriceScale: { borderVisible: false }, timeScale: { borderVisible: false, timeVisible: true, secondsVisible: false },
+    localization: { priceFormatter: p => "₹" + Number(p).toLocaleString("en-IN", { maximumFractionDigits: 2 }) },
+  });
+  state.chart = chart; state.chartData = null;
+  const IST_OFF = 19800, up = "#16a34a", down = "#dc2626";
+  const c = chart.addCandlestickSeries({ upColor: up, downColor: down, wickUpColor: up, wickDownColor: down, borderVisible: false });
+  c.priceScale().applyOptions({ scaleMargins: { top: 0.08, bottom: 0.24 } });
+  c.setData(id.bars.map(b => ({ time: b[0] + IST_OFF, open: b[1], high: b[2], low: b[3], close: b[4] })));
+  const v = chart.addHistogramSeries({ priceFormat: { type: "volume" }, priceScaleId: "vol", lastValueVisible: false, priceLineVisible: false });
+  chart.priceScale("vol").applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+  v.setData(id.bars.map(b => ({ time: b[0] + IST_OFF, value: b[5], color: b[4] >= b[1] ? "rgba(22,163,74,.35)" : "rgba(220,38,38,.35)" })));
+  const q = lq(id.s);
+  if (q && q[10]) c.createPriceLine({ price: q[10], color: "#94a3b8", lineWidth: 1, lineStyle: LC.LineStyle.Dashed, axisLabelVisible: true, title: "Prev close" });
+  chart.timeScale().fitContent();
+  const last = id.bars[id.bars.length - 1];
+  $("#legend").innerHTML = `${fmtDate(id.date)} · 5-minute bars · last ${new Date((last[0]) * 1000).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })} · C <b>${plain(last[4])}</b>`;
+}
+
+/* ---------------- call tracker ---------------- */
+const CALL_COST = { intraday: 0.1, positional: 0.4 };
+function saveCalls() { store.set("md4.calls", state.calls); }
+function istEpoch(date, time) { return new Date(`${date}T${time || "09:15"}:00+05:30`).getTime() / 1000; }
+async function evalCall(c) {
+  const r = state.data.bySym[c.sym];
+  if (!r) return { status: "unknown", note: "Not in today's data." };
+  let cd = null, intr = null;
+  try { cd = await getChart(r); } catch {}
+  const l = state.live;
+  if (l && l.session_date >= c.date) { try { intr = await getIntraday(r); } catch {} }
+  const buy = c.side === "buy";
+  const steps = [];
+  let note = "";
+  const entryT = istEpoch(c.date, c.time);
+  if (intr && intr.date === c.date) {
+    intr.bars.filter(b => b[0] > entryT - 300).forEach(b => steps.push({ t: b[0], d: c.date, h: b[2], l: b[3], c: b[4] }));
+  } else if (cd) {
+    const sameDay = cd.bars.find(b => b[0] === c.date);
+    if (c.type === "intraday" && sameDay) { steps.push({ d: c.date, h: sameDay[2], l: sameDay[3], c: sameDay[4] }); note = "Checked with the day's high and low (no 5-minute data for that day)."; }
+    else if (c.date <= state.data.as_of) note = "Checked from the day after the call (no 5-minute data for the call day).";
+  }
+  if (c.type === "positional" && cd) cd.bars.filter(b => b[0] > c.date && !(intr && b[0] >= intr.date)).forEach(b => steps.push({ d: b[0], h: b[2], l: b[3], c: b[4] }));
+  if (c.type === "positional" && intr && intr.date > c.date) intr.bars.forEach(b => steps.push({ t: b[0], d: intr.date, h: b[2], l: b[3], c: b[4] }));
+  steps.sort((a, b) => (a.d + (a.t || "")).localeCompare(b.d + (b.t || "")) || (a.t || 0) - (b.t || 0));
+  for (const s of steps) {
+    if (buy ? s.l <= c.stop : s.h >= c.stop) return { status: "closed", reason: "stop", exit: c.stop, when: s.t ? `${fmtDate(s.d)} ${new Date(s.t * 1000).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })}` : fmtDate(s.d), note };
+    if (buy ? s.h >= c.target : s.l <= c.target) return { status: "closed", reason: "target", exit: c.target, when: s.t ? `${fmtDate(s.d)} ${new Date(s.t * 1000).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })}` : fmtDate(s.d), note };
+  }
+  const q = lq(c.sym);
+  const lastPx = q ? q[0] : r.price;
+  if (c.type === "intraday") {
+    const dayOver = (l && l.session_date > c.date) || (c.date < state.data.as_of) || (l && l.session_date === c.date && !l.market_open && new Date(l.last_bar).getHours() >= 15)
+      || (!l && c.date <= state.data.as_of);
+    if (dayOver) {
+      const closeStep = steps.filter(s => s.d === c.date).pop();
+      const px = closeStep ? closeStep.c : (cd && (cd.bars.find(b => b[0] === c.date) || [])[4]) || lastPx;
+      return { status: "closed", reason: "dayend", exit: px, when: fmtDate(c.date), note };
+    }
+  }
+  return { status: "open", last: lastPx, note };
+}
+function callRet(c, px) { return (px / c.entry - 1) * 100 * (c.side === "buy" ? 1 : -1); }
+async function renderCalls() {
+  if (!state.data) return;
+  const calls = state.calls;
+  if (!calls.length) { $("#call-score").innerHTML = ""; $("#call-list").innerHTML = `<div class="empty">No calls yet. Add one above. Calls you get from your broker's app work best.</div>`; return; }
+  $("#call-list").innerHTML = `<div class="loading">Checking your calls…</div>`;
+  const res = [];
+  for (const c of calls) res.push([c, await evalCall(c)]);
+  const bySrc = {};
+  for (const [c, e] of res) {
+    const s = bySrc[c.source] = bySrc[c.source] || { n: 0, tgt: 0, stop: 0, day: 0, open: 0, rets: [] };
+    if (e.status === "closed") { s.n++; s[e.reason === "target" ? "tgt" : e.reason === "stop" ? "stop" : "day"]++; s.rets.push(callRet(c, e.exit) - CALL_COST[c.type]); }
+    else s.open++;
+  }
+  const srcRows = Object.entries(bySrc).sort((a, b) => b[1].n - a[1].n).map(([src, s]) => {
+    const avg = s.rets.length ? s.rets.reduce((x, y) => x + y, 0) / s.rets.length : null;
+    const win = s.rets.length ? Math.round(s.rets.filter(x => x > 0).length / s.rets.length * 100) : null;
+    return `<tr><td><b>${esc(src)}</b></td><td class="num">${s.n}</td><td class="num up">${s.tgt}</td><td class="num down">${s.stop}</td><td class="num">${s.day}</td><td class="num">${win == null ? "—" : win + "%"}</td><td class="num ${cls(avg)}" style="font-weight:800">${pct(avg, 2)}</td><td class="num muted">${s.open}</td></tr>`;
+  }).join("");
+  $("#call-score").innerHTML = `<div class="box" style="overflow-x:auto"><h3>Scorecard by source</h3>
+    <table class="lv-table" style="font-size:13px;min-width:480px"><tr class="muted"><td>Source</td><td>Closed</td><td>🎯 Target</td><td>🛑 Stop</td><td>Day end</td><td>Won</td><td>Avg result*</td><td>Open</td></tr>${srcRows}</table>
+    <p class="muted" style="font-size:12px;margin:6px 0 0">* After estimated costs (intraday 0.1%, positional 0.4%). Judge a source only after 20+ closed calls. Each trade assumes you entered at the call's price and time.</p></div>`;
+  const f = state.callFilter;
+  const shown = res.filter(([, e]) => f === "all" || (f === "open" ? e.status !== "closed" : e.status === "closed"))
+    .sort((a, b) => (b[0].date + b[0].time).localeCompare(a[0].date + a[0].time));
+  $("#call-list").innerHTML = shown.length ? shown.map(([c, e]) => {
+    const r = state.data.bySym[c.sym];
+    const ret = e.status === "closed" ? callRet(c, e.exit) : e.last != null ? callRet(c, e.last) : null;
+    const st = e.status === "closed"
+      ? (e.reason === "target" ? `<div class="hold-status st-ok">🎯 <b>Target hit</b> at ${inr(e.exit)} · ${esc(e.when)}</div>`
+        : e.reason === "stop" ? `<div class="hold-status st-bad">🛑 <b>Stop hit</b> at ${inr(e.exit)} · ${esc(e.when)}</div>`
+        : `<div class="hold-status st-warn">⏱ <b>Closed at day end</b> at ${inr(e.exit)} · ${esc(e.when)}</div>`)
+      : e.status === "open" ? `<div class="hold-status" style="background:#f1f5f9">⏳ <b>Open</b> · now ${inr(e.last)} · ${pct(Math.abs((c.target - e.last) / e.last * 100), 1).replace("+", "")} to target, ${pct(Math.abs((e.last - c.stop) / e.last * 100), 1).replace("+", "")} to stop</div>`
+      : `<div class="hold-status st-warn">${esc(e.note || "Can't check this call.")}</div>`;
+    return `<div class="hold">
+      <div class="card-head">
+        <div style="min-width:0"><button class="x-btn" style="text-decoration:none;color:inherit" data-sym="${esc(c.sym)}"><span class="sym">${esc(c.sym)}</span></button>
+          <span class="pill ${c.side === "buy" ? "p-leader" : "p-weak"}">${c.side.toUpperCase()}</span> <span class="tag grey">${c.type === "intraday" ? "Intraday" : "Positional"}</span>
+          <div class="cname">${esc(c.source)} · ${fmtDate(c.date)} ${esc(c.time)} · entry ${inr(c.entry)} · stop ${inr(c.stop)} · target ${inr(c.target)}</div></div>
+        <div class="price-col"><div class="price num ${cls(ret)}">${pct(ret, 2)}</div><div class="chg muted">${e.status === "closed" ? "result" : "so far"}</div></div>
+      </div>${st}${e.note ? `<div class="muted" style="font-size:12px;margin-top:4px">${esc(e.note)}</div>` : ""}
+      <div style="margin-top:6px;text-align:right"><button class="x-btn" data-delcall="${c.id}">Remove</button></div></div>`;
+  }).join("") : `<div class="empty">No ${f === "all" ? "" : f} calls.</div>`;
+}
+function prefillCall(r) {
+  setView("portfolio");
+  const q = lq(r.s), px = q ? q[0] : r.price;
+  $("#c-sym").value = r.s; $("#c-entry").value = px;
+  const now = new Date(), ist = new Date(now.getTime() + (330 + now.getTimezoneOffset()) * 60000);
+  $("#c-date").value = ist.toISOString().slice(0, 10); $("#c-time").value = ist.toTimeString().slice(0, 5);
+  $("#c-stop").focus();
+}
+function bindV4() {
+  $$("#live-list button").forEach(b => b.addEventListener("click", () => { state.liveList = b.dataset.k; $$("#live-list button").forEach(x => x.classList.toggle("on", x === b)); renderLive(); }));
+  $$("#call-filter button").forEach(b => b.addEventListener("click", () => { state.callFilter = b.dataset.f; $$("#call-filter button").forEach(x => x.classList.toggle("on", x === b)); renderCalls(); }));
+  const nowIst = () => { const n = new Date(); return new Date(n.getTime() + (330 + n.getTimezoneOffset()) * 60000); };
+  $("#c-date").value = nowIst().toISOString().slice(0, 10); $("#c-time").value = nowIst().toTimeString().slice(0, 5);
+  $("#call-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const sym = $("#c-sym").value.trim().toUpperCase(), side = $("#c-side").value, type = $("#c-type").value;
+    const entry = +$("#c-entry").value, stop = +$("#c-stop").value, target = +$("#c-target").value;
+    const source = $("#c-source").value.trim(), date = $("#c-date").value, time = $("#c-time").value;
+    const err = (m) => { $("#c-error").textContent = m; };
+    if (!state.data.bySym[sym]) return err(`“${sym}” isn't in the Nifty 500 list. Pick a symbol from the suggestions.`);
+    if (!(entry > 0 && stop > 0 && target > 0) || !source || !date || !time) return err("Fill in every field.");
+    if (side === "buy" && !(stop < entry && entry < target)) return err("For a buy call: stop must be below entry, and target above it.");
+    if (side === "sell" && !(target < entry && entry < stop)) return err("For a sell call: target must be below entry, and stop above it.");
+    err("");
+    state.calls.push({ id: Date.now(), sym, side, type, entry, stop, target, source, date, time });
+    saveCalls(); $("#c-entry").value = $("#c-stop").value = $("#c-target").value = ""; $("#c-sym").value = "";
+    state.callFilter = "open"; $$("#call-filter button").forEach(x => x.classList.toggle("on", x.dataset.f === "open"));
+    renderCalls(); renderBackup();
+  });
+  document.addEventListener("click", (e) => {
+    const d = e.target.closest("[data-delcall]");
+    if (d) { state.calls = state.calls.filter(c => String(c.id) !== d.dataset.delcall); saveCalls(); renderCalls(); renderBackup(); }
+  });
+  $("#r-copy").addEventListener("click", () => {
+    const text = $("#r-text").value.trim(), stock = $("#r-stock").value.trim().toUpperCase(), broker = $("#r-broker").value.trim();
+    const r = state.data.bySym[stock];
+    const prompt = `Summarize this ${broker ? broker + " " : ""}research report${r ? ` on ${r.name} (NSE: ${r.s})` : ""} in about 50 words for an Indian retail investor. Include: the rating (buy/hold/sell), the target price and time frame, the 2–3 main reasons, and the biggest risk. Then, on a separate line, list anything in the report that looks one-sided or that I should double-check.${r ? `\n\nFor context, the current price is ₹${plain(lq(r.s) ? lq(r.s)[0] : r.price)} (Market Desk data).` : ""}\n\nREPORT:\n${text || "[I have attached the report PDF]"}`;
+    copyText(prompt, $("#r-msg"));
+  });
+}
+
+function start() { bindEvents(); bindV4(); loadData(); }
 if (initGate()) start();
 </script>
 </body>

@@ -210,6 +210,44 @@ def load_fundamentals():
     return data.get("stocks", {}), data.get("generated_at")
 
 
+SEC_LIST_URL = "https://nsearchives.nseindia.com/content/equities/sec_list.csv"
+
+
+def load_price_bands():
+    """NSE's official list of each stock's daily price band (circuit limit %)."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(SEC_LIST_URL, headers={"User-Agent": "Mozilla/5.0 (Market Desk; personal use)"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            rows = list(csv.DictReader(r.read().decode("utf-8", "replace").splitlines()))
+        bands = {}
+        for row in rows:
+            sym, band = (row.get("Symbol") or "").strip(), (row.get("Band") or "").strip()
+            if sym and sym not in bands:
+                bands[sym] = {"band": None if band.lower() == "no band" else num(band, 0), "series": (row.get("Series") or "").strip()}
+        log(f"Price bands for {len(bands)} NSE securities")
+        return bands
+    except Exception as exc:
+        log(f"Could not load NSE price bands ({exc})")
+        return {}
+
+
+def analyst_view(a, price):
+    if not a:
+        return None
+    counts = a.get("counts") or {}
+    n = sum(counts.values()) if counts else 0
+    rating = None
+    if n:
+        score = (5 * counts.get("strongBuy", 0) + 4 * counts.get("buy", 0) + 3 * counts.get("hold", 0)
+                 + 2 * counts.get("sell", 0) + counts.get("strongSell", 0)) / n
+        rating = ("Strong Buy" if score >= 4.2 else "Buy" if score >= 3.5 else "Hold" if score >= 2.5
+                  else "Sell" if score >= 1.8 else "Strong Sell")
+    mean = a.get("mean")
+    return {"mean": num(mean), "high": num(a.get("high")), "low": num(a.get("low")), "n": n, "counts": counts,
+            "rating": rating, "upside": num((mean / price - 1) * 100 if mean and price else None, 1)}
+
+
 def write_json(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -367,6 +405,8 @@ def main():
     breadth_vals = [bool(f["Above200"].iloc[-1]) for f in frames.values() if f["TradedValue"].iloc[-1] >= engine.LIQUIDITY_MIN]
     breadth = 100 * sum(breadth_vals) / len(breadth_vals) if breadth_vals else None
 
+    bands = load_price_bands()
+
     # --- fundamentals & multibagger ---
     fund_raw, fund_date = load_fundamentals()
     mb_items, metrics = {}, {}
@@ -433,6 +473,12 @@ def main():
                 "q_yoy_quarter": qt.get("yoy_quarter") if qt else None,
             } if m else None,
             "flags": [[c, t] for c, t in flags],
+            "avgvol": num(f["Volume"].tail(20).mean(), 0),
+            "band": (bands.get(sym) or {}).get("band"),
+            "series": (bands.get(sym) or {}).get("series"),
+            "analyst": analyst_view(fr.get("analyst"), price),
+            "actions": fr.get("actions") or [],
+            "ex_div_date": fr.get("ex_div_date"),
             "asof": f.index[-1].strftime("%Y-%m-%d"),
             "spark": [num(v) for v in f["Close"].tail(60)],
         }
@@ -453,7 +499,18 @@ def main():
             "levels": rec["levels"],
         }
 
-    as_of = max(r["asof"] for r in records)
+    # Use the date most stocks agree on; refuse to go backwards or publish half-updated data.
+    from collections import Counter
+    date_counts = Counter(r["asof"] for r in records)
+    as_of, n_latest = max(date_counts.items(), key=lambda kv: (kv[1], kv[0]))
+    newest = max(date_counts)
+    if newest > as_of and date_counts[newest] >= len(records) * 0.4:
+        log(f"Yahoo is mid-update ({date_counts[newest]} stocks have {newest}, {n_latest} have {as_of}) — keeping the current site. Try again later.")
+        sys.exit(1)
+    previous = (load_track().get("last") or {}).get("date")
+    if previous and as_of < previous:
+        log(f"Yahoo returned older prices ({as_of}) than the last run ({previous}) — keeping the current site. Try again later.")
+        sys.exit(1)
     liquid = [r for r in records if r["liquid"]]
     lists = {
         "setups": [r["s"] for r in sorted((r for r in records if r["setup"]), key=lambda r: -(r["mom_pct"] or 0))],

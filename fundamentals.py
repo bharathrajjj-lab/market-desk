@@ -105,13 +105,50 @@ def fetch_one(symbol):
     except Exception:
         pass
 
-    # Next results date (Yahoo has this for roughly half of stocks)
-    rec["results_date"] = None
+    # Next results date and ex-dividend date (Yahoo has these for roughly half of stocks)
+    rec["results_date"] = rec["ex_div_date"] = None
     try:
         cal = t.calendar
-        dates = cal.get("Earnings Date") if isinstance(cal, dict) else None
-        if dates:
-            rec["results_date"] = min(dates).isoformat()
+        if isinstance(cal, dict):
+            dates = cal.get("Earnings Date")
+            if dates:
+                rec["results_date"] = min(dates).isoformat()
+            exd = cal.get("Ex-Dividend Date")
+            if exd:
+                rec["ex_div_date"] = exd.isoformat() if hasattr(exd, "isoformat") else str(exd)
+    except Exception:
+        pass
+
+    # Analyst consensus (an aggregate of brokers' views, published by Yahoo)
+    rec["analyst"] = None
+    try:
+        apt = t.analyst_price_targets or {}
+        counts = None
+        rs = t.recommendations_summary
+        if rs is not None and not rs.empty:
+            row = rs.iloc[0]
+            counts = {k: int(row.get(k, 0) or 0) for k in ("strongBuy", "buy", "hold", "sell", "strongSell")}
+        if apt.get("mean") or counts:
+            rec["analyst"] = {
+                "mean": _clean(apt.get("mean")), "median": _clean(apt.get("median")),
+                "high": _clean(apt.get("high")), "low": _clean(apt.get("low")),
+                "counts": counts,
+            }
+    except Exception:
+        pass
+
+    # Corporate actions: last 6 dividends / splits (bonus issues show up as splits)
+    rec["actions"] = []
+    try:
+        a = t.actions
+        if a is not None and not a.empty:
+            for d, row in a.tail(12).iloc[::-1].iterrows():
+                div, split = _clean(row.get("Dividends")), _clean(row.get("Stock Splits"))
+                if div:
+                    rec["actions"].append([d.strftime("%Y-%m-%d"), "dividend", div])
+                if split:
+                    rec["actions"].append([d.strftime("%Y-%m-%d"), "split", split])
+            rec["actions"] = rec["actions"][:6]
     except Exception:
         pass
 
