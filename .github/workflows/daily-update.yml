@@ -1,6 +1,7 @@
-# Market Desk daily robot: downloads prices, scores the Nifty 500,
-# updates the live track record, publishes the website and (optionally)
-# sends the Telegram summary. Only the small data/track.json is committed.
+# Market Desk daily robot (weekdays after the close):
+#   prices + signals for the Nifty 500, live track record, company news,
+#   exchange filings, broker headlines, then publishes the site and sends
+#   the optional Telegram summary.
 # Run it any time: GitHub → Actions → "Daily market update" → Run workflow.
 name: Daily market update
 
@@ -22,18 +23,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-publish:
+  daily:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - name: Get the code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -57,21 +60,29 @@ jobs:
             git push
           fi
 
-      - name: Prepare the website files
+      - name: Update the site files
         run: |
-          mkdir -p _site
-          cp index.html _site/
-          cp -r vendor data _site/
-          rm -f _site/data/fundamentals.json _site/data/track.json
+          bash scripts/site_get.sh
+          bash scripts/copy_pages.sh
+          cp data/summary.json _site/data/
+          rm -rf _site/data/charts && cp -r data/charts _site/data/
+
+      - name: News, filings and broker headlines
+        run: python feeds.py _site --filings --headlines --news all
+        continue-on-error: true
+
+      - name: Save the site
+        id: put
+        run: bash scripts/site_put.sh
 
       - name: Upload the website
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - name: Publish
         id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Send Telegram summary (only if the secrets are set)
         run: python telegram_alert.py
