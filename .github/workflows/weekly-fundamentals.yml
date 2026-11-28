@@ -49,5 +49,10 @@ jobs:
             echo "No changes."
           else
             git commit -m "Weekly fundamentals $(TZ=Asia/Kolkata date '+%d %b %Y')"
-            git push
+            # The daily robot may have saved its track record meanwhile: catch up, then push
+            for i in 1 2 3; do
+              git pull --rebase --autostash && git push && exit 0
+              sleep 10
+            done
+            exit 1
           fi
