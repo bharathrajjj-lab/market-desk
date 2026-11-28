@@ -1,0 +1,89 @@
+# Market Desk live robot: about every 15 minutes in market hours it refreshes
+# live prices (gainers, losers, most traded, volume, gaps, Call Tracker updates)
+# and exchange filings. Outside market hours it only checks filings and headlines.
+name: Live updates
+
+on:
+  schedule:
+    # every 15 min, 03:00–10:45 UTC = 8:30 AM – 4:15 PM IST, Monday–Friday
+    - cron: "*/15 3-10 * * 1-5"
+    # evening and early-morning filing checks: 6:00 PM, 9:00 PM and 7:00 AM IST
+    - cron: "30 12,15 * * 1-5"
+    - cron: "30 1 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Load the current site
+        id: get
+        run: |
+          bash scripts/site_get.sh
+          if [ ! -f _site/data/summary.json ]; then
+            echo "The daily robot hasn't built the site yet - run 'Daily market update' first."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Live prices (market hours only)
+        if: steps.get.outputs.ready == 'true'
+        run: |
+          bash scripts/copy_pages.sh
+          python live.py _site
+        continue-on-error: true
+
+      - name: Filings, plus headlines and mover news once an hour
+        if: steps.get.outputs.ready == 'true'
+        run: |
+          MIN=$(date -u +%M)
+          if [ "$MIN" -lt 15 ]; then
+            python feeds.py _site --filings --headlines --news lists
+          else
+            python feeds.py _site --filings
+          fi
+        continue-on-error: true
+
+      - name: Save the site
+        id: put
+        if: steps.get.outputs.ready == 'true'
+        run: bash scripts/site_put.sh
+
+      - name: Upload the website
+        if: steps.put.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Publish
+        id: deploy
+        if: steps.put.outputs.changed == 'true'
+        uses: actions/deploy-pages@v5
