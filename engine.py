@@ -213,6 +213,8 @@ def fundamentals_metrics(fund, price):
     if not mcap or mcap <= 0:
         return None
     ni, eq, debt, fcf = latest("net_income"), latest("equity"), latest("debt"), latest("fcf")
+    ebit, assets, cl, ocf = latest("op_income"), latest("assets"), latest("cur_liab"), latest("ocf")
+    cap_emp = (assets - cl) if assets and cl else (eq + (debt or 0)) if eq and eq > 0 else None
     rev, rev_prev, ebitda = latest("revenue"), latest("revenue", 1), latest("ebitda")
     years = fund.get("years") or [None]
     return {
@@ -229,6 +231,9 @@ def fundamentals_metrics(fund, price):
         "ebitda_margin": ebitda / rev if ebitda and rev else None,
         "net_income": ni,
         "fcf": fcf,
+        "roce": ebit / cap_emp if ebit is not None and cap_emp and cap_emp > 0 else None,
+        "ocf": ocf,
+        "ocf_ni": ocf / ni if ocf is not None and ni and ni > 0 else None,
     }
 
 
@@ -410,3 +415,176 @@ def sector_strength(records):
     for i, row in enumerate(rows):
         row["rank"] = i + 1
     return rows
+
+
+# ---------------------------------------------------------------------
+# v5: growth facts and the five-part scorecard
+# ---------------------------------------------------------------------
+def growth_facts(fund):
+    """3-year sales/profit growth, ROE by year and quarterly sales from raw statements."""
+    if not fund:
+        return None
+    years = fund.get("years") or []
+    rev, ni, eq = fund.get("revenue") or [], fund.get("net_income") or [], fund.get("equity") or []
+
+    def cagr(vals):
+        n = min(len(vals), len(years)) - 1
+        n = min(n, 3)
+        if n < 2:
+            return None, None
+        a, b = vals[0], vals[n]
+        if a is None or b is None or a <= 0 or b <= 0:
+            return None, n
+        return (a / b) ** (1 / n) - 1, n
+
+    sales_cagr, sn = cagr(rev)
+    profit_cagr, pn = cagr(ni)
+    roe_hist = []
+    for i, y in enumerate(years[:4]):
+        if i < len(ni) and i < len(eq) and ni[i] is not None and eq[i] and eq[i] > 0:
+            roe_hist.append([y, ni[i] / eq[i]])
+    q_rev = [[pd.Timestamp(d).strftime("%b %y"), v] for d, v in zip(fund.get("q_dates") or [], fund.get("q_rev") or [])][:6]
+    ph = fund.get("promoter_hist") or []
+    prom_change = None
+    if len(ph) >= 2:
+        first, last = ph[0], ph[-1]
+        if (pd.Timestamp(last[0]) - pd.Timestamp(first[0])).days >= 60 and first[1] is not None and last[1] is not None:
+            prom_change = [first[0], (last[1] - first[1]) * 100]
+    def ups(vals):
+        v = [x for x in vals[:4] if x is not None]
+        return sum(1 for a, b in zip(v, v[1:]) if a > b), max(0, len(v) - 1)
+    su, sn_ = ups(rev)
+    pu, pn_ = ups(ni)
+    return {"sales_up": su, "profit_up": pu, "up_of": min(sn_, pn_) if sn_ and pn_ else max(sn_, pn_),
+            "sales_cagr": sales_cagr, "sales_years": sn, "profit_cagr": profit_cagr, "profit_years": pn,
+            "profit_loss_years": bool(ni and any(v is not None and v < 0 for v in ni[:4])),
+            "roe_hist": roe_hist, "q_rev": q_rev, "prom_change": prom_change}
+
+
+def trend_points(f):
+    """0-100 from five simple, checkable trend tests."""
+    row = f.iloc[-1]
+    c, s50, s200 = row["Close"], row["SMA50"], row["SMA200"]
+    if pd.isna(s200):
+        return None, []
+    s200_prev = f["SMA200"].iloc[-21] if len(f) > 21 else np.nan
+    tests = [
+        (30, bool(c > s200), "above its 200-day average"),
+        (20, bool(s50 > s200), "50-day average above the 200-day"),
+        (20, bool(c > s50), "above its 50-day average"),
+        (15, bool(not pd.isna(s200_prev) and s200 > s200_prev), "200-day average rising"),
+        (15, bool(c >= row["Hi52"] * 0.85), "within 15% of its 52-week high"),
+    ]
+    return sum(p for p, ok, _ in tests if ok), [[ok, t] for _, ok, t in tests]
+
+
+def score_components(items):
+    """
+    items: {sym: {"mom_pct", "trend", "roe", "sales_cagr", "profit_cagr", "de", "fin",
+                  "ey", "bm", "fcf", "atr_pct", "tv", "flags"}}
+    Returns {sym: {"momentum", "trend", "quality", "value", "safety"}} each 0-100 or None.
+    Each part is a percentile within the Nifty 500 (trend uses fixed tests), kept separate on purpose.
+    """
+    df = pd.DataFrame(items).T
+    for c in ("roe", "sales_cagr", "profit_cagr", "de", "ey", "bm", "fcf", "atr_pct", "tv"):
+        df[c] = pd.to_numeric(df[c], errors="coerce")
+    fin = df["fin"].astype(bool)
+    pr = lambda s: s.rank(pct=True) * 100
+
+    # Quality: ROE, 3-year sales growth, 3-year profit growth (a loss in any year counts as weakest), low debt
+    profit = df["profit_cagr"].copy()
+    profit[df["profit_loss"].astype(bool) & profit.isna()] = -1.0
+    q_parts = pd.DataFrame({"roe": pr(df["roe"]), "sales": pr(df["sales_cagr"]), "profit": pr(profit),
+                            "debt": pr(-df["de"].where(~fin))})
+    quality = q_parts.mean(axis=1, skipna=True).where(q_parts.notna().sum(axis=1) >= 2)
+
+    v_parts = pd.DataFrame({"ey": pr(df["ey"]), "bm": pr(df["bm"]), "fcf": pr(df["fcf"].where(~fin))})
+    value = v_parts.mean(axis=1, skipna=True).where(v_parts.notna().sum(axis=1) >= 2)
+
+    s_parts = pd.DataFrame({"calm": pr(-df["atr_pct"]), "liquid": pr(np.log(df["tv"].clip(lower=1))),
+                            "debt": pr(-df["de"].where(~fin))})
+    safety = s_parts.mean(axis=1, skipna=True) - 12 * df["flags"].astype(float)
+    safety = safety.clip(lower=0)
+
+    out = {}
+    for s in df.index:
+        def v(x):
+            return None if pd.isna(x) else int(round(float(x)))
+        out[s] = {"momentum": v(df.at[s, "mom_pct"]) if df.at[s, "mom_pct"] is not None else None,
+                  "trend": v(df.at[s, "trend"]) if df.at[s, "trend"] is not None else None,
+                  "quality": v(quality[s]), "value": v(value[s]), "safety": v(safety[s])}
+    return out
+
+
+# ---------------------------------------------------------------------
+# v6: scanner measurements (each with a stated reference period)
+# ---------------------------------------------------------------------
+SCAN_RULES = {
+    "relvol": "Today's volume ÷ the average daily volume of the previous 20 sessions.",
+    "breakout": "Close above the highest high of the previous 20 sessions.",
+    "breakdown": "Close below the lowest low of the previous 20 sessions.",
+    "confirmed": "Confirmed = relative volume of at least 1.5× AND a close in the top 30% of the day's range (bottom 30% for a breakdown). Otherwise it's marked 'unconfirmed': these fail more often.",
+    "gap": "Gap = today's open vs the previous close; listed when 2% or more.",
+    "unusual_move": "Today's % change is at least 2.5× the stock's typical daily move (standard deviation of the previous 20 daily returns).",
+    "near_high": "Within 3% of the 52-week high (highest high of the last 252 sessions).",
+    "near_low": "Within 3% of the 52-week low.",
+    "cross": "50-day average crossing the 200-day average in the last 5 sessions (golden cross up, death cross down).",
+}
+
+
+def scan_metrics(f):
+    """Per-stock scanner numbers from the indicator frame (latest session vs earlier ones)."""
+    if len(f) < 25:
+        return None
+    c, h, l, o, v = f["Close"], f["High"], f["Low"], f["Open"], f["Volume"]
+    last_c, last_h, last_l = float(c.iloc[-1]), float(h.iloc[-1]), float(l.iloc[-1])
+    prev_c = float(c.iloc[-2])
+    avgv = float(v.iloc[-21:-1].mean())
+    relvol = float(v.iloc[-1]) / avgv if avgv > 0 else None
+    rets = c.pct_change()
+    sd = float(rets.iloc[-21:-1].std())
+    chg = last_c / prev_c - 1
+    hi20, lo20 = float(h.iloc[-21:-1].max()), float(l.iloc[-21:-1].min())
+    rng = last_h - last_l
+    pos = (last_c - last_l) / rng if rng > 0 else 0.5
+    hi52_prev = float(h.iloc[-253:-1].max()) if len(f) > 60 else None
+    lo52_prev = float(l.iloc[-253:-1].min()) if len(f) > 60 else None
+    hi52, lo52 = float(f["Hi52"].iloc[-1]) if not pd.isna(f["Hi52"].iloc[-1]) else None, float(f["Lo52"].iloc[-1]) if not pd.isna(f["Lo52"].iloc[-1]) else None
+    brk = last_c > hi20
+    bdn = last_c < lo20
+    conf_up = bool(brk and relvol is not None and relvol >= 1.5 and pos >= 0.7)
+    conf_dn = bool(bdn and relvol is not None and relvol >= 1.5 and pos <= 0.3)
+    s50, s200 = f["SMA50"], f["SMA200"]
+    cross = None
+    if not pd.isna(s200.iloc[-1]) and len(f) > 210:
+        d = (s50 - s200).iloc[-6:]
+        if d.iloc[0] <= 0 < d.iloc[-1]:
+            cross = "golden"
+        elif d.iloc[0] >= 0 > d.iloc[-1]:
+            cross = "death"
+    return {
+        "relvol": relvol, "avgvol20": avgv, "gap": float(o.iloc[-1]) / prev_c - 1 if prev_c else None,
+        "move_z": chg / sd if sd > 0 else None, "sd20": sd,
+        "breakout": "confirmed" if conf_up else "unconfirmed" if brk else None,
+        "breakdown": "confirmed" if conf_dn else "unconfirmed" if bdn else None,
+        "hi20": hi20, "lo20": lo20,
+        "new_high52": bool(hi52_prev and last_h > hi52_prev), "new_low52": bool(lo52_prev and last_l < lo52_prev),
+        "dist_hi52": last_c / hi52 - 1 if hi52 else None, "dist_lo52": last_c / lo52 - 1 if lo52 else None,
+        "cross": cross, "close_pos": pos,
+    }
+
+
+def support_resistance(f, lookback=120, width=2):
+    """Nearest swing-low support below and swing-high resistance above the last close (pivot highs/lows of the last ~6 months)."""
+    t = f.tail(lookback)
+    c = float(t["Close"].iloc[-1])
+    hs, ls = t["High"].values, t["Low"].values
+    highs, lows = [], []
+    for i in range(width, len(t) - width):
+        if hs[i] == max(hs[i - width:i + width + 1]):
+            highs.append(float(hs[i]))
+        if ls[i] == min(ls[i - width:i + width + 1]):
+            lows.append(float(ls[i]))
+    res = sorted(x for x in highs if x > c * 1.005)
+    sup = sorted((x for x in lows if x < c * 0.995), reverse=True)
+    return {"support": sup[:2], "resistance": res[:2]}

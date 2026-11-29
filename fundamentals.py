@@ -37,6 +37,7 @@ FIELDS = [
     ("equity", "bs", ["Stockholders Equity", "Common Stock Equity"]),
     ("debt", "bs", ["Total Debt"]),
     ("assets", "bs", ["Total Assets"]),
+    ("cur_liab", "bs", ["Current Liabilities"]),
     ("cash", "bs", ["Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments"]),
     ("shares", "bs", ["Ordinary Shares Number", "Share Issued"]),
     ("ocf", "cf", ["Operating Cash Flow"]),

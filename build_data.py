@@ -30,6 +30,7 @@ import pandas as pd
 import yfinance as yf
 
 import engine
+import market_calendar
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
@@ -43,28 +44,44 @@ TROY_OUNCE_GRAMS = 31.1035
 CHART_BARS = 260          # ~1 year on the chart
 
 NIFTY = "^NSEI"
+# Gold & silver are no longer here: commodities.py publishes Indian (IBJA) and international prices separately.
 MARKET = [
     ("Nifty 50", "^NSEI", "index"),
     ("Sensex", "^BSESN", "index"),
     ("Nifty Bank", "^NSEBANK", "index"),
+    ("Nifty Next 50", "^NSMIDCP", "index"),
+    ("Nifty Midcap 150", "NIFTYMIDCAP150.NS", "index"),
+    ("Nifty Smallcap 250", "NIFTYSMLCAP250.NS", "index"),
     ("Nifty 500", "^CRSLDX", "index"),
-    ("Nifty IT", "^CNXIT", "index"),
+    ("India VIX", "^INDIAVIX", "vix"),
     ("USD/INR", "USDINR=X", "fx"),
-    ("Gold (intl, ₹/g)", "GC=F", "per_gram"),
-    ("Silver (intl, ₹/g)", "SI=F", "per_gram"),
+    ("Nifty IT", "^CNXIT", "sector"),
+    ("Nifty Auto", "^CNXAUTO", "sector"),
+    ("Nifty Pharma", "^CNXPHARMA", "sector"),
+    ("Nifty FMCG", "^CNXFMCG", "sector"),
+    ("Nifty Metal", "^CNXMETAL", "sector"),
+    ("Nifty Realty", "^CNXREALTY", "sector"),
+    ("Nifty Energy", "^CNXENERGY", "sector"),
+    ("Nifty PSU Bank", "^CNXPSUBANK", "sector"),
 ]
 
 # Results of the 5-year test (Nifty 500, Dec 2021 – Nov 2026, after ~0.4% costs).
 # Shown on the "How it works" page. Re-run the research to update.
 EVIDENCE = {
     "period": "Dec 2021 – Nov 2026",
-    "setup": {"trades": 893, "win": 51, "avg": 5.3, "random_avg": 2.4, "recent_avg": 1.0, "recent_random": -0.1},
+    "setup": {"trades": 893, "win": 51, "avg": 5.3, "random_avg": 2.4, "recent_avg": 1.0, "recent_random": -0.1, "avg_win": 20.6, "avg_loss": -10.2, "profit_factor": 2.05, "days": 32.1, "worst": -28.9},
     "momentum": {"cagr": 38.5, "dd": -29.6, "cagr_safe": 29.0, "dd_safe": -16.7, "ew_cagr": 23.8, "ew_dd": -20.9, "nifty_cagr": 8.3},
     "old_score": {"cagr": 17.5},
     "trailing": {"avg": 3.6, "worst10": -10.6, "fixed_worst10": -14.0},
     # Day-by-day replay of the live robot, Jan–Nov 2026 (out-of-sample reality check)
     "replay_2026": {"period": "Jan – Nov 2026", "setups": 91, "wins": 29, "setup_avg": -3.0, "momentum": 30.4},
     "sector": {"strong": 6.0, "weak": 2.6, "recent_strong": 0.8, "recent_weak": 1.4},
+    # v6 research (research/v6_research.py): buy-the-dip as a portfolio, the exit/avoid list, momentum by market trend
+    "setup_portfolio": {"cagr": 19.8, "max_dd": -21.2, "nifty_cagr": 8.7, "nifty_dd": -16.5, "rr": 2.01, "by_year": {"2021": {"trades": 16, "win": 44, "avg": 1.7, "nifty": 0.3}, "2022": {"trades": 171, "win": 36, "avg": -2.4, "nifty": -2.2}, "2023": {"trades": 265, "win": 72, "avg": 14.8, "nifty": 3.1}, "2024": {"trades": 253, "win": 42, "avg": 3.8, "nifty": 0.7}, "2025": {"trades": 156, "win": 45, "avg": 1.3, "nifty": 0.6}, "2026": {"trades": 32, "win": 53, "avg": 1.5, "nifty": -5.6}}, "rule": "10% of capital per trade, at most 10 open, marked to market daily"},
+    "avoid": {"21d": {"avoid": 1.3, "all": 2.1, "nifty": 0.6, "fell": 49, "months": 56, "avg_n": 62, "bull_avoid": 1.4, "bear_avoid": 1.2, "bull_all": 2.3, "bear_all": 1.6}, "63d": {"avoid": 4.8, "all": 6.8, "nifty": 2.0, "fell": 45, "months": 56, "avg_n": 62, "bull_avoid": 3.9, "bear_avoid": 7.1, "bull_all": 6.2, "bear_all": 8.0}},
+    "momentum_regime": {"uptrend": {"months": 39, "avg": 3.07, "nifty": 0.4, "beat": 64}, "downtrend": {"months": 16, "avg": 2.67, "nifty": 1.42, "beat": 56}},
+    "momentum_monthly_dd": -32.9,
+    "costs": [["STT (securities transaction tax)", "0.1% on buy and 0.1% on sell (delivery)"], ["Exchange + SEBI charges", "about 0.003% per side"], ["Stamp duty", "0.015% on buy"], ["GST", "18% on brokerage and exchange charges"], ["DP charge", "about ₹15–20 per stock sold"], ["Brokerage", "₹0–20 per order at discount brokers"], ["Slippage", "about 0.1% (buying a little above / selling a little below the last price)"], ["Total used in tests", "0.4% per round trip (buy + sell)"]],
     "multibagger": [
         {"cohort": "FY2023 results, bought Aug 2023, held 3.2 yrs", "target": "2x", "base": 33, "top": 63},
         {"cohort": "FY2024 results, bought Aug 2024, held 2.2 yrs", "target": "1.75x", "base": 9, "top": 21},
@@ -195,9 +212,9 @@ def build_market(prices):
             items.append({"name": name, "price": None, "chg": None})
             continue
         price, pct = last_change(df)
-        if kind == "per_gram":
-            price = price * usdinr / TROY_OUNCE_GRAMS
-        items.append({"name": name, "price": num(price), "chg": num(pct)})
+        items.append({"name": name, "ticker": ticker, "kind": kind, "price": num(price), "chg": num(pct),
+                      "prev": num(float(df["Close"].iloc[-2])) if len(df) > 1 else None,
+                      "date": df.index[-1].strftime("%Y-%m-%d")})
     return items
 
 
@@ -278,7 +295,7 @@ def close_on(frames, sym, date):
     return float(f["Close"].iloc[pos]) if pos >= 0 else None
 
 
-def update_track(track, frames, records, as_of, bull, mom_list, mb_list):
+def update_track(track, frames, records, as_of, bull, mom_list, mb_list, avoid_list=None):
     by = {r["s"]: r for r in records}
     prev_last = track.get("last") or {}
     fresh = prev_last.get("date") != as_of
@@ -311,7 +328,7 @@ def update_track(track, frames, records, as_of, bull, mom_list, mb_list):
     # 3. monthly snapshots (first run of each month)
     month = as_of[:7]
     rebalance_today = False
-    for key, lst in (("momentum", mom_list), ("multibagger", mb_list)):
+    for key, lst in (("momentum", mom_list), ("multibagger", mb_list), ("avoid", avoid_list or [])):
         snaps = track.setdefault(key, [])
         if not snaps or snaps[-1]["month"] != month:
             if snaps and key == "momentum":
@@ -336,8 +353,31 @@ def update_track(track, frames, records, as_of, bull, mom_list, mb_list):
     return alerts
 
 
-def track_summary(track, by_price):
-    setups = sorted(track["setups"], key=lambda t: (t["date"], t["sym"]), reverse=True)
+def nifty_return(nifty_close, d0, d1=None):
+    """Nifty % change from the close on d0 to the close on d1 (or the latest close)."""
+    s = nifty_close.dropna()
+    i0 = s.index.searchsorted(pd.Timestamp(d0), side="right") - 1
+    i1 = len(s) - 1 if d1 is None else s.index.searchsorted(pd.Timestamp(d1), side="right") - 1
+    if i0 < 0 or i1 < i0:
+        return None
+    return float((s.iloc[i1] / s.iloc[i0] - 1) * 100)
+
+
+def max_drawdown(curve):
+    peak, worst = 1.0, 0.0
+    for v in curve:
+        peak = max(peak, v)
+        worst = min(worst, v / peak - 1)
+    return worst * 100
+
+
+def regime_on(bull_series, date):
+    pos = bull_series.index.searchsorted(pd.Timestamp(date), side="right") - 1
+    return bool(bull_series.iloc[pos]) if pos >= 0 else None
+
+
+def track_summary(track, by_price, nifty_close=None, frames=None, bull_series=None):
+    setups = sorted((dict(t) for t in track["setups"]), key=lambda t: (t["date"], t["sym"]), reverse=True)
     closed = [t for t in setups if t.get("status") == "closed"]
     opened = [t for t in setups if t.get("status") != "closed"]
     stats = {
@@ -349,18 +389,51 @@ def track_summary(track, by_price):
         "avg_open": round(float(np.mean([t["ret"] for t in opened])), 2) if opened else None,
     }
 
+    # v5: fuller statistics for the live (paper) record, after ~0.4% costs, compared with the Nifty
+    if nifty_close is not None:
+        for t in setups:
+            nr = nifty_return(nifty_close, t["date"], t.get("exit_date"))
+            t["nifty"] = round(nr, 2) if nr is not None else None
+    if closed:
+        rets = [t["ret"] - 0.4 for t in closed]
+        wins, losses = [r for r in rets if r > 0], [r for r in rets if r <= 0]
+        by_exit = sorted(closed, key=lambda t: t["exit_date"])
+        streak = run = 0
+        for t in by_exit:
+            run = run + 1 if t["ret"] - 0.4 <= 0 else 0
+            streak = max(streak, run)
+        vs = [t["ret"] - 0.4 - t["nifty"] for t in closed if t.get("nifty") is not None]
+        stats.update({
+            "avg_win": round(float(np.mean(wins)), 2) if wins else None,
+            "avg_loss": round(float(np.mean(losses)), 2) if losses else None,
+            "profit_factor": round(sum(wins) / abs(sum(losses)), 2) if losses and sum(losses) < 0 else None,
+            "best": round(max(rets), 2), "worst": round(min(rets), 2),
+            "avg_days": round(float(np.mean([t.get("days") or 0 for t in closed])), 1),
+            "stops": sum(1 for t in closed if t.get("reason") == "stop"),
+            "losing_streak": streak,
+            "beat_nifty": round(100 * sum(1 for v in vs if v > 0) / len(vs)) if vs else None,
+            "vs_nifty": round(float(np.mean(vs)), 2) if vs else None,
+        })
+
     def live_ret(snap):
         rets = [by_price[s] / snap["prices"][s] - 1 for s in snap["list"] if by_price.get(s) and snap["prices"].get(s)]
         return round(float(np.mean(rets)) * 100, 2) if rets else None
 
     mom = track.get("momentum", [])
-    equity, months = 1.0, []
+    equity, n_equity, months, curve = 1.0, 1.0, [], []
     for i, snap in enumerate(mom):
-        r = snap.get("final_ret") if i < len(mom) - 1 else live_ret(snap)
+        last = i == len(mom) - 1
+        r = live_ret(snap) if last else snap.get("final_ret")
         cost = snap.get("turnover", 1.0) * REBAL_COST * 100
         if r is not None:
             equity *= 1 + (r - cost) / 100
-        months.append({"month": snap["month"], "date": snap["date"], "ret": r, "live": i == len(mom) - 1})
+        curve.append(equity)
+        nr = nifty_return(nifty_close, snap["date"], None if last else mom[i + 1]["date"]) if nifty_close is not None else None
+        if nr is not None:
+            n_equity *= 1 + nr / 100
+        months.append({"month": snap["month"], "date": snap["date"], "ret": r, "live": last,
+                       "nifty": round(nr, 2) if nr is not None else None,
+                       "bull": regime_on(bull_series, snap["date"]) if bull_series is not None else None})
     reb = None
     if mom:
         cur = mom[-1]
@@ -369,9 +442,25 @@ def track_summary(track, by_price):
                "buys": [s for s in cur["list"] if s not in prev] if prev else [],
                "sells": sorted(prev - set(cur["list"])), "first": not prev,
                "since": {s: (round((by_price[s] / cur["prices"][s] - 1) * 100, 2) if by_price.get(s) and cur["prices"].get(s) else None) for s in cur["list"]}}
-    mbc = [{"month": snap["month"], "date": snap["date"], "n": len(snap["list"]), "ret": live_ret(snap)} for snap in track.get("multibagger", [])]
+    mbc = []
+    for snap in track.get("multibagger", []):
+        nr = nifty_return(nifty_close, snap["date"]) if nifty_close is not None else None
+        mbc.append({"month": snap["month"], "date": snap["date"], "n": len(snap["list"]), "ret": live_ret(snap),
+                    "nifty": round(nr, 2) if nr is not None else None})
+    avc = []
+    for snap in track.get("avoid", []):
+        nr = nifty_return(nifty_close, snap["date"]) if nifty_close is not None else None
+        avc.append({"month": snap["month"], "date": snap["date"], "n": len(snap["list"]), "ret": live_ret(snap),
+                    "nifty": round(nr, 2) if nr is not None else None})
+    mom_stats = None
+    if mom:
+        mom_stats = {"started": mom[0]["date"], "months": len(mom),
+                     "total": round((equity - 1) * 100, 2), "nifty": round((n_equity - 1) * 100, 2),
+                     "worst_drop": round(max_drawdown(curve), 2),
+                     "beat_months": sum(1 for m in months if m["ret"] is not None and m["nifty"] is not None and m["ret"] > m["nifty"])}
     return {"stats": stats, "setups": setups[:200], "momentum_months": months,
-            "momentum_equity": round((equity - 1) * 100, 2) if mom else None, "rebalance": reb, "mb_cohorts": mbc}
+            "momentum_equity": round((equity - 1) * 100, 2) if mom else None, "momentum_stats": mom_stats,
+            "rebalance": reb, "mb_cohorts": mbc, "avoid_cohorts": avc}
 
 
 def main():
@@ -380,6 +469,11 @@ def main():
 
     tickers = [s["yahoo"] for s in stocks] + [m[1] for m in MARKET if m[1] not in [s["yahoo"] for s in stocks]]
     prices = download_all(list(dict.fromkeys(tickers)))
+
+    # --- check every stock against NSE's official end-of-day file ---
+    import official
+    bhav_date, bhav = official.fetch_latest(datetime.now(IST).date(), log=log)
+    official_rows, data_checks = official.validate(prices, stocks, bhav_date, bhav, log=log)
 
     got = sum(1 for s in stocks if s["yahoo"] in prices)
     log(f"Downloaded {got}/{len(stocks)} stocks")
@@ -426,8 +520,13 @@ def main():
     mb_ranked = sorted((s for s, v in mb.items() if v["eligible"]), key=lambda s: -mb[s]["score"])
     mb_rank = {s: i + 1 for i, s in enumerate(mb_ranked)}
 
+    # --- Nifty reference for relative strength ---
+    nifty_by_date = {d.strftime("%Y-%m-%d"): float(v) for d, v in nifty_close.dropna().items()}
+    nifty_ret6 = float(nifty_close.iloc[-1] / nifty_close.iloc[-127] - 1) if len(nifty_close) > 127 else None
+    nifty_ret12 = float(nifty_close.iloc[-1] / nifty_close.iloc[-253] - 1) if len(nifty_close) > 253 else None
+
     # --- records ---
-    records, charts = [], {}
+    records, charts, score_items = [], {}, {}
     for s in stocks:
         sym = s["symbol"]
         f = frames.get(sym)
@@ -445,6 +544,21 @@ def main():
         fr = fund_raw.get(sym) or {}
         qt = engine.quarterly_trend(fr)
         flags = engine.warning_flags(f, fr, f.index[-1].strftime("%Y-%m-%d"))
+        gf = engine.growth_facts(fr)
+        sm = engine.scan_metrics(f)
+        sr = engine.support_resistance(f)
+        off = official_rows.get(sym) if official_rows and bhav_date == f.index[-1].strftime("%Y-%m-%d") else None
+        trend_score, trend_tests = engine.trend_points(f)
+        ret12 = float(row["Close"] / f["Close"].iloc[-253] - 1) if len(f) > 253 else None
+        score_items[sym] = {
+            "mom_pct": mp, "trend": trend_score, "fin": s["fin"],
+            "roe": m["roe"] if m else None, "de": m["de"] if m else None,
+            "ey": m["earn_yield"] if m else None, "bm": m["book_to_mkt"] if m else None, "fcf": m["fcf_yield"] if m else None,
+            "sales_cagr": gf["sales_cagr"] if gf else None, "profit_cagr": gf["profit_cagr"] if gf else None,
+            "profit_loss": bool(gf and gf["profit_loss_years"]),
+            "atr_pct": float(row["ATR"] / row["Close"]) if row["Close"] else None,
+            "tv": float(row["TradedValue"]), "flags": len(flags),
+        }
         rec = {
             "s": sym, "key": file_key(sym), "name": s["name"], "industry": s["industry"], "groups": s["groups"],
             "price": num(price), "chg": num(chg), "label": label, "setup": setup,
@@ -471,7 +585,30 @@ def main():
                 "quarters": [[q, num(v / 1e7 if v is not None else None, 0)] for q, v in (qt["history"] if qt else [])],
                 "q_yoy": num(qt["yoy_best"] * 100 if qt and qt.get("yoy_best") is not None else None, 1),
                 "q_yoy_quarter": qt.get("yoy_quarter") if qt else None,
+                "sales_cagr": num(gf["sales_cagr"] * 100 if gf and gf["sales_cagr"] is not None else None, 1),
+                "profit_cagr": num(gf["profit_cagr"] * 100 if gf and gf["profit_cagr"] is not None else None, 1),
+                "growth_years": (gf["sales_years"] if gf else None),
+                "sales_up": gf["sales_up"] if gf else None, "profit_up": gf["profit_up"] if gf else None, "up_of": gf["up_of"] if gf else None,
+                "roce": num(m["roce"] * 100 if m.get("roce") is not None else None, 1),
+                "ocf_cr": num(m["ocf"] / 1e7 if m.get("ocf") is not None else None, 0),
+                "fcf_cr": num(m["fcf"] / 1e7 if m.get("fcf") is not None else None, 0),
+                "ocf_ni": num(m.get("ocf_ni"), 2),
+                "roe_hist": [[y, num(v * 100, 1)] for y, v in gf["roe_hist"]] if gf else [],
+                "q_rev": [[q, num(v / 1e7 if v is not None else None, 0)] for q, v in gf["q_rev"]] if gf else [],
+                "prom_change": [gf["prom_change"][0], num(gf["prom_change"][1], 2)] if gf and gf["prom_change"] else None,
             } if m else None,
+            "trend_tests": trend_tests,
+            "scan": {k: (num(v * 100, 2) if k in ("gap", "dist_hi52", "dist_lo52", "sd20") and v is not None else
+                         num(v, 2) if isinstance(v, float) else v) for k, v in sm.items()} if sm else None,
+            "sr": {k: [num(x) for x in v] for k, v in sr.items()},
+            "verified": bool(off),
+            "prev_close": num(off["prev_close"]) if off else num(float(f["Close"].iloc[-2])),
+            "deliv_pct": num(off["deliv_pct"], 1) if off else None,
+            "volume": int(f["Volume"].iloc[-1] or 0),
+            "day": [num(row["Open"]), num(row["High"]), num(row["Low"])],
+            "ret12": num(ret12 * 100 if ret12 is not None else None, 1),
+            "rs6": num((row["Ret6m"] - nifty_ret6) * 100 if nifty_ret6 is not None and not pd.isna(row["Ret6m"]) else None, 1),
+            "rs12": num((ret12 - nifty_ret12) * 100 if nifty_ret12 is not None and ret12 is not None else None, 1),
             "flags": [[c, t] for c, t in flags],
             "avgvol": num(f["Volume"].tail(20).mean(), 0),
             "band": (bands.get(sym) or {}).get("band"),
@@ -495,7 +632,9 @@ def main():
             "sma20": [num(v) for v in tail["SMA20"]],
             "sma50": [num(v) for v in tail["SMA50"]],
             "sma200": [num(v) for v in tail["SMA200"]],
+            **{f"ema{n}": [num(v) for v in f["Close"].ewm(span=n, adjust=False).mean().tail(CHART_BARS)] for n in (9, 20, 50, 200)},
             "markers": [d.strftime("%Y-%m-%d") for d in setups if d >= tail.index[0]],
+            "nifty": [num(nifty_by_date.get(d)) for d in dates],
             "levels": rec["levels"],
         }
 
@@ -519,15 +658,19 @@ def main():
         "avoid": [r["s"] for r in sorted((r for r in liquid if r["label"] == "AVOID"), key=lambda r: r["mom_pct"] or 0)],
     }
 
+    scores = engine.score_components(score_items)
+    for r in records:
+        r["score"] = scores.get(r["s"])
+
     sectors = engine.sector_strength(records)
     sec_rank = {row["industry"]: row["rank"] for row in sectors}
     for r in records:
         r["sector_rank"] = sec_rank.get(r["industry"])
 
     track = load_track()
-    alerts = update_track(track, frames, records, as_of, bull, lists["momentum"], lists["multibagger"])
+    alerts = update_track(track, frames, records, as_of, bull, lists["momentum"], lists["multibagger"], lists["avoid"])
     by_price = {r["s"]: r["price"] for r in records}
-    track_info = track_summary(track, by_price)
+    track_info = track_summary(track, by_price, nifty_close, frames, bull_series)
 
     summary = {
         "generated_at": datetime.now(IST).isoformat(timespec="minutes"),
@@ -553,6 +696,12 @@ def main():
         "track": track_info,
         "alerts": alerts,
         "disclaimer": engine.DISCLAIMER,
+        "data_checks": data_checks,
+        "scan_rules": engine.SCAN_RULES,
+        "calendar": market_calendar.for_site(),
+        "next_rebalance": market_calendar.first_trading_day_of_next_month(pd.Timestamp(as_of).date()).isoformat(),
+        "sources": {"prices": "Yahoo Finance (daily), checked against NSE's official end-of-day file (bhavcopy)",
+                    "official": "NSE sec_bhavdata_full: official close, previous close, volume and delivery %"},
     }
 
     for old in CHART_DIR.glob("*.json"):

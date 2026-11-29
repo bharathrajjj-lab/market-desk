@@ -274,8 +274,37 @@ def update_filings(site, stocks):
             found += 1
     data["generated_at"] = now_ist().isoformat(timespec="minutes")
     data.setdefault("started", data["generated_at"])
+    data["governance"] = governance_flags(data["stocks"])
     save_json(path, data)
-    print(f"Filings: {found} new for tracked companies")
+    print(f"Filings: {found} new for tracked companies; governance flags for {len(data['governance'])}")
+
+
+# Exchange filings whose wording often signals a governance or financial-stress problem.
+# A keyword match is a prompt to read the filing, not proof of wrongdoing.
+GOVERNANCE = [
+    ("auditor", re.compile(r"(resignation|resigned|resigns)[^|]{0,60}(statutory )?auditor|auditor[^|]{0,40}(resign|resignation)", re.I), "Auditor resignation"),
+    ("default", re.compile(r"\bdefault\b|delay in (payment|servicing)|non[- ]payment of (interest|principal)", re.I), "Possible payment default or delay"),
+    ("regulator", re.compile(r"show[- ]cause|SEBI (order|notice)|adjudication order|penalty|search and seizure|enforcement directorate|\bED\b raid|income tax search", re.I), "Regulatory action, penalty or search"),
+    ("pledge", re.compile(r"pledge|encumbrance", re.I), "Promoter share pledge or encumbrance disclosure"),
+    ("insolvency", re.compile(r"insolvency|NCLT|IBC\b|winding up", re.I), "Insolvency or NCLT proceedings"),
+    ("fraud", re.compile(r"fraud|forensic audit|misappropriation|whistle[- ]?blower", re.I), "Fraud, forensic audit or whistle-blower matter"),
+    ("rating", re.compile(r"(rating|ratings)[^|]{0,60}(downgrad|revised to|watch with negative)|downgrade", re.I), "Credit rating downgrade"),
+    ("exit", re.compile(r"resignation of[^|]{0,40}(independent director|chief financial officer|CFO|managing director|CEO)", re.I), "Senior resignation (CFO, CEO, MD or independent director)"),
+]
+
+
+def governance_flags(stocks):
+    out = {}
+    for sym, items in stocks.items():
+        hits = []
+        for x in items:
+            text = f"{x.get('subject', '')} | {x.get('t', '')}"
+            for code, rx, label in GOVERNANCE:
+                if rx.search(text) and not any(h[0] == code for h in hits):
+                    hits.append([code, label, (x.get("ts") or "")[:10], x.get("url")])
+        if hits:
+            out[sym] = hits
+    return out
 
 
 # ---------------------------------------------------------------------
@@ -298,6 +327,11 @@ def main(argv):
     stocks = load_stocks()
     if "--filings" in argv:
         update_filings(site, stocks)
+        try:                                   # gold & silver ride along with every filings run (self-throttled to 30 min)
+            import commodities
+            commodities.update(site)
+        except Exception as exc:
+            print("commodities failed:", exc)
     if "--headlines" in argv:
         update_headlines(site, stocks)
     if "--news" in argv:

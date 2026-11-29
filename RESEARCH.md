@@ -99,3 +99,16 @@ A trailing stop trims the worst losses but cuts the average, so the page uses th
 3. **Free data:** Yahoo prices and financials can have gaps or errors. Financials are annual, not quarterly.
 4. **Small samples** for the multibagger groups (about 430–450 stocks each, with 30–45 in each top 10%).
 5. Nothing here knows about news, results dates, governance or frauds.
+
+
+## v6 additions (November 2026)
+
+Script: `research/v6_research.py` (same data and rules as above, ~0.4% costs per round trip, signals use only data available on each day).
+
+**Buy-the-dip as a portfolio** (10% of capital per trade, at most 10 open, marked to market daily): 19.8% a year against 8.7% for the Nifty, with a maximum drawdown of −21.2% (Nifty −16.5%). Average win ÷ average loss = 2.0. By year: 2022 −2.4% per trade (36% won), 2023 +14.8% (72%), 2024 +3.8%, 2025 +1.3%, 2026 +1.5%. Most of the edge came from 2023.
+
+**Exit / avoid list** (below the 200-day average and bottom 20% for momentum, liquid stocks, 56 monthly lists): the next month averaged +1.3% against +2.1% for all liquid stocks and +0.6% for the Nifty; over 3 months +4.8% against +6.8%. About half of AVOID stocks still rose. The list flags laggards; it doesn't predict falls.
+
+**Momentum 25 by market trend:** in uptrend months it averaged +3.1% a month against +0.4% for the Nifty (beat it 64% of the time); in downtrend months +2.7% against +1.4% (56%). Worst month-end drawdown −32.9%.
+
+**Known limits:** survivorship bias (today's index list), fundamentals that aren't point-in-time, Yahoo's corporate-action errors (now checked against NSE's official file going forward, but not in the 5-year history).
