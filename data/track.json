@@ -246,12 +246,12 @@
    "stop": 202.28,
    "risk_pct": 9.87,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 224.44,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 224.44
   },
   {
    "sym": "NYKAA",
@@ -260,12 +260,12 @@
    "stop": 334.34,
    "risk_pct": 7.63,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 361.95,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 361.95
   },
   {
    "sym": "PNBHOUSING",
@@ -274,12 +274,12 @@
    "stop": 1058.94,
    "risk_pct": 8.95,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1163.0,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 1163.0
   }
  ],
  "momentum": [
