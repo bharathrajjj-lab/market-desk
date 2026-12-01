@@ -288,12 +288,12 @@
    "stop": 1350.48,
    "risk_pct": 12.77,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1548.2,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 1548.2
   }
  ],
  "momentum": [
