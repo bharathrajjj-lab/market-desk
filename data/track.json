@@ -329,12 +329,12 @@
    "stop": 3794.87,
    "risk_pct": 9.52,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 4194.0,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 4194.0
   },
   {
    "sym": "TORNTPHARM",
@@ -343,12 +343,12 @@
    "stop": 4671.08,
    "risk_pct": 6.59,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 5000.5,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 5000.5
   },
   {
    "sym": "WELSPUNLIV",
@@ -357,12 +357,12 @@
    "stop": 245.36,
    "risk_pct": 13.57,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 283.9,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 283.9
   }
  ],
  "momentum": [
