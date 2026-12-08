@@ -441,12 +441,12 @@
    "stop": 902.47,
    "risk_pct": 11.36,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1018.1,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 1018.1
   },
   {
    "sym": "BALRAMCHIN",
@@ -455,12 +455,12 @@
    "stop": 600.27,
    "risk_pct": 11.56,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 678.7,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 678.7
   },
   {
    "sym": "SHYAMMETL",
@@ -469,12 +469,12 @@
    "stop": 1227.92,
    "risk_pct": 10.46,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1371.3,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 1371.3
   },
   {
    "sym": "WOCKPHARMA",
@@ -483,12 +483,12 @@
    "stop": 2070.24,
    "risk_pct": 13.68,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2398.2,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 2398.2
   }
  ],
  "momentum": [
