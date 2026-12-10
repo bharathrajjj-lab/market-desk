@@ -497,12 +497,12 @@
    "stop": 1688.79,
    "risk_pct": 12.1,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1921.2,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 1921.2
   },
   {
    "sym": "GRAPHITE",
@@ -511,12 +511,12 @@
    "stop": 752.94,
    "risk_pct": 8.07,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 819.0,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 819.0
   }
  ],
  "momentum": [
