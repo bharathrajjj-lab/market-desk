@@ -525,12 +525,12 @@
    "stop": 1240.19,
    "risk_pct": 11.3,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1398.2,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 1398.2
   },
   {
    "sym": "ANGELONE",
@@ -539,12 +539,12 @@
    "stop": 343.19,
    "risk_pct": 11.48,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 387.7,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 387.7
   },
   {
    "sym": "DIVISLAB",
@@ -553,12 +553,12 @@
    "stop": 11755.21,
    "risk_pct": 7.59,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 12721.0,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 12721.0
   },
   {
    "sym": "RUBICON",
@@ -567,12 +567,12 @@
    "stop": 1750.28,
    "risk_pct": 11.59,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1979.8,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 1979.8
   }
  ],
  "momentum": [
