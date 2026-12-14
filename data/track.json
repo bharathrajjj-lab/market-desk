@@ -581,12 +581,12 @@
    "stop": 3917.31,
    "risk_pct": 8.52,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 4282.0,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 4282.0
   },
   {
    "sym": "CUPID",
@@ -595,12 +595,12 @@
    "stop": 378.46,
    "risk_pct": 13.54,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 437.75,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 437.75
   },
   {
    "sym": "GLENMARK",
@@ -609,12 +609,12 @@
    "stop": 2671.49,
    "risk_pct": 9.56,
    "status": "open",
+   "ret": -0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2953.9,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 2953.9
   },
   {
    "sym": "RBLBANK",
@@ -623,12 +623,12 @@
    "stop": 378.84,
    "risk_pct": 8.73,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 415.1,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 415.1
   }
  ],
  "momentum": [
