@@ -637,12 +637,12 @@
    "stop": 2318.91,
    "risk_pct": 3.95,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2414.4,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 2414.4
   },
   {
    "sym": "SYRMA",
@@ -651,12 +651,12 @@
    "stop": 1425.11,
    "risk_pct": 11.42,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1608.8,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 1608.8
   }
  ],
  "momentum": [
