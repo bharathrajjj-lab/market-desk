@@ -8,12 +8,12 @@
    "stop": 1695.91,
    "risk_pct": 10.19,
    "status": "open",
-   "ret": 9.14,
-   "days": 12,
+   "ret": 8.56,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2061.0
+   "last_price": 2050.1
   },
   {
    "sym": "AUROPHARMA",
@@ -22,12 +22,12 @@
    "stop": 1672.83,
    "risk_pct": 6.64,
    "status": "open",
-   "ret": 6.99,
-   "days": 12,
+   "ret": 5.03,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1917.1
+   "last_price": 1882.0
   },
   {
    "sym": "BBOX",
@@ -36,12 +36,12 @@
    "stop": 731.79,
    "risk_pct": 14.98,
    "status": "open",
-   "ret": 18.67,
-   "days": 12,
+   "ret": 20.77,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1021.35
+   "last_price": 1039.45
   },
   {
    "sym": "BHEL",
@@ -50,12 +50,12 @@
    "stop": 382.21,
    "risk_pct": 9.42,
    "status": "open",
-   "ret": 2.81,
-   "days": 12,
+   "ret": 5.95,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 433.8
+   "last_price": 447.05
   },
   {
    "sym": "EMCURE",
@@ -64,12 +64,12 @@
    "stop": 2108.41,
    "risk_pct": 8.67,
    "status": "open",
-   "ret": -3.74,
-   "days": 12,
+   "ret": -5.65,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2222.3
+   "last_price": 2178.2
   },
   {
    "sym": "ENGINERSIN",
@@ -78,12 +78,12 @@
    "stop": 266.46,
    "risk_pct": 11.4,
    "status": "open",
-   "ret": -0.33,
-   "days": 12,
+   "ret": 0.25,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 299.75
+   "last_price": 301.5
   },
   {
    "sym": "FEDERALBNK",
@@ -92,12 +92,12 @@
    "stop": 332.2,
    "risk_pct": 7.72,
    "status": "open",
-   "ret": -2.71,
-   "days": 12,
+   "ret": -4.31,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 350.25
+   "last_price": 344.5
   },
   {
    "sym": "FLUOROCHEM",
@@ -106,12 +106,12 @@
    "stop": 4295.34,
    "risk_pct": 10.97,
    "status": "open",
-   "ret": 15.35,
-   "days": 12,
+   "ret": 14.4,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 5565.2
+   "last_price": 5519.4
   },
   {
    "sym": "GABRIEL",
@@ -120,12 +120,12 @@
    "stop": 1311.72,
    "risk_pct": 15.2,
    "status": "open",
-   "ret": -5.02,
-   "days": 12,
+   "ret": -4.45,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1469.1
+   "last_price": 1478.0
   },
   {
    "sym": "GESHIP",
@@ -134,12 +134,12 @@
    "stop": 1422.45,
    "risk_pct": 8.26,
    "status": "open",
-   "ret": 0.15,
-   "days": 12,
+   "ret": -0.44,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1553.0
+   "last_price": 1543.8
   },
   {
    "sym": "HONASA",
@@ -148,12 +148,12 @@
    "stop": 451.92,
    "risk_pct": 11.83,
    "status": "open",
-   "ret": 2.44,
-   "days": 12,
+   "ret": 2.99,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 525.05
+   "last_price": 527.85
   },
   {
    "sym": "IGIL",
@@ -162,12 +162,12 @@
    "stop": 369.42,
    "risk_pct": 14.02,
    "status": "open",
-   "ret": 8.84,
-   "days": 12,
+   "ret": 4.47,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 467.65
+   "last_price": 448.85
   },
   {
    "sym": "KARURVYSYA",
@@ -189,12 +189,12 @@
    "stop": 656.07,
    "risk_pct": 8.67,
    "status": "open",
-   "ret": 1.27,
-   "days": 12,
+   "ret": 0.31,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 727.45
+   "last_price": 720.55
   },
   {
    "sym": "MAHABANK",
@@ -203,12 +203,12 @@
    "stop": 86.4,
    "risk_pct": 9.75,
    "status": "open",
-   "ret": 8.91,
-   "days": 12,
+   "ret": -0.92,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 104.26
+   "last_price": 94.85
   },
   {
    "sym": "PVRINOX",
@@ -217,12 +217,12 @@
    "stop": 1485.77,
    "risk_pct": 11.51,
    "status": "open",
-   "ret": -0.38,
-   "days": 12,
+   "ret": 2.55,
+   "days": 13,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1672.8
+   "last_price": 1721.9
   },
   {
    "sym": "RADICO",
@@ -230,13 +230,12 @@
    "entry": 4646.6,
    "stop": 4305.67,
    "risk_pct": 7.34,
-   "status": "open",
-   "ret": -5.31,
-   "days": 12,
-   "reason": null,
-   "exit_date": null,
-   "exit_price": null,
-   "last_price": 4400.0
+   "status": "closed",
+   "ret": -7.34,
+   "days": 13,
+   "reason": "stop",
+   "exit_date": "2026-12-16",
+   "exit_price": 4305.67
   },
   {
    "sym": "GROWW",
@@ -245,12 +244,12 @@
    "stop": 202.28,
    "risk_pct": 9.87,
    "status": "open",
-   "ret": 4.34,
-   "days": 11,
+   "ret": 5.03,
+   "days": 12,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 234.18
+   "last_price": 235.74
   },
   {
    "sym": "NYKAA",
@@ -259,12 +258,12 @@
    "stop": 334.34,
    "risk_pct": 7.63,
    "status": "open",
-   "ret": 4.1,
-   "days": 11,
+   "ret": 3.91,
+   "days": 12,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 376.8
+   "last_price": 376.1
   },
   {
    "sym": "PNBHOUSING",
@@ -273,12 +272,12 @@
    "stop": 1058.94,
    "risk_pct": 8.95,
    "status": "open",
-   "ret": -3.48,
-   "days": 11,
+   "ret": -2.85,
+   "days": 12,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1122.5
+   "last_price": 1129.8
   },
   {
    "sym": "VIJAYA",
@@ -287,12 +286,12 @@
    "stop": 1350.48,
    "risk_pct": 12.77,
    "status": "open",
-   "ret": 2.4,
-   "days": 10,
+   "ret": 0.8,
+   "days": 11,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1585.4
+   "last_price": 1560.6
   },
   {
    "sym": "GRANULES",
@@ -301,12 +300,12 @@
    "stop": 751.4,
    "risk_pct": 10.0,
    "status": "open",
-   "ret": 3.59,
-   "days": 9,
+   "ret": 2.31,
+   "days": 10,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 864.9
+   "last_price": 854.2
   },
   {
    "sym": "NUVAMA",
@@ -315,12 +314,12 @@
    "stop": 1662.54,
    "risk_pct": 10.33,
    "status": "open",
-   "ret": -4.52,
-   "days": 8,
+   "ret": -4.65,
+   "days": 9,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1770.2
+   "last_price": 1767.8
   },
   {
    "sym": "CPPLUS",
@@ -329,12 +328,12 @@
    "stop": 3794.87,
    "risk_pct": 9.52,
    "status": "open",
-   "ret": 5.58,
-   "days": 7,
+   "ret": 3.76,
+   "days": 8,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 4428.0
+   "last_price": 4351.5
   },
   {
    "sym": "TORNTPHARM",
@@ -343,12 +342,12 @@
    "stop": 4671.08,
    "risk_pct": 6.59,
    "status": "open",
-   "ret": 2.12,
-   "days": 7,
+   "ret": 3.68,
+   "days": 8,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 5106.5
+   "last_price": 5184.5
   },
   {
    "sym": "WELSPUNLIV",
@@ -357,12 +356,12 @@
    "stop": 245.36,
    "risk_pct": 13.57,
    "status": "open",
-   "ret": 2.54,
-   "days": 7,
+   "ret": 0.81,
+   "days": 8,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 291.1
+   "last_price": 286.2
   },
   {
    "sym": "BELRISE",
@@ -371,12 +370,12 @@
    "stop": 220.82,
    "risk_pct": 7.83,
    "status": "open",
-   "ret": 0.97,
-   "days": 6,
+   "ret": 2.08,
+   "days": 7,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 241.9
+   "last_price": 244.57
   },
   {
    "sym": "GLAND",
@@ -385,12 +384,12 @@
    "stop": 3193.57,
    "risk_pct": 7.49,
    "status": "open",
-   "ret": -2.81,
-   "days": 6,
+   "ret": -3.6,
+   "days": 7,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 3355.4
+   "last_price": 3328.1
   },
   {
    "sym": "MCX",
@@ -399,12 +398,12 @@
    "stop": 3627.85,
    "risk_pct": 10.91,
    "status": "open",
-   "ret": -2.68,
-   "days": 6,
+   "ret": -2.87,
+   "days": 7,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 3963.0
+   "last_price": 3955.0
   },
   {
    "sym": "MOTHERSON",
@@ -413,12 +412,12 @@
    "stop": 150.1,
    "risk_pct": 10.12,
    "status": "open",
-   "ret": 1.2,
-   "days": 6,
+   "ret": 0.82,
+   "days": 7,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 169.0
+   "last_price": 168.37
   },
   {
    "sym": "SOLARINDS",
@@ -427,12 +426,12 @@
    "stop": 18263.0,
    "risk_pct": 8.06,
    "status": "open",
-   "ret": 1.18,
-   "days": 6,
+   "ret": 0.6,
+   "days": 7,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 20100.0
+   "last_price": 19985.0
   },
   {
    "sym": "ANTHEM",
@@ -441,12 +440,12 @@
    "stop": 902.47,
    "risk_pct": 11.36,
    "status": "open",
-   "ret": 1.83,
-   "days": 5,
+   "ret": 0.41,
+   "days": 6,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1036.7
+   "last_price": 1022.3
   },
   {
    "sym": "BALRAMCHIN",
@@ -455,12 +454,12 @@
    "stop": 600.27,
    "risk_pct": 11.56,
    "status": "open",
-   "ret": -2.59,
-   "days": 5,
+   "ret": -4.38,
+   "days": 6,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 661.15
+   "last_price": 649.0
   },
   {
    "sym": "SHYAMMETL",
@@ -469,12 +468,12 @@
    "stop": 1227.92,
    "risk_pct": 10.46,
    "status": "open",
-   "ret": -6.07,
-   "days": 5,
+   "ret": -4.73,
+   "days": 6,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1288.0
+   "last_price": 1306.5
   },
   {
    "sym": "WOCKPHARMA",
@@ -483,12 +482,12 @@
    "stop": 2070.24,
    "risk_pct": 13.68,
    "status": "open",
-   "ret": -2.46,
-   "days": 5,
+   "ret": -6.08,
+   "days": 6,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2339.2
+   "last_price": 2252.4
   },
   {
    "sym": "AETHER",
@@ -497,12 +496,12 @@
    "stop": 1688.79,
    "risk_pct": 12.1,
    "status": "open",
-   "ret": -1.64,
-   "days": 3,
+   "ret": 0.05,
+   "days": 4,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1889.7
+   "last_price": 1922.2
   },
   {
    "sym": "GRAPHITE",
@@ -511,12 +510,12 @@
    "stop": 752.94,
    "risk_pct": 8.07,
    "status": "open",
-   "ret": -5.23,
-   "days": 3,
+   "ret": -5.41,
+   "days": 4,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 776.15
+   "last_price": 774.7
   },
   {
    "sym": "AEGISLOG",
@@ -525,12 +524,12 @@
    "stop": 1240.19,
    "risk_pct": 11.3,
    "status": "open",
-   "ret": -1.32,
-   "days": 2,
+   "ret": -3.46,
+   "days": 3,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1379.8
+   "last_price": 1349.8
   },
   {
    "sym": "ANGELONE",
@@ -539,12 +538,12 @@
    "stop": 343.19,
    "risk_pct": 11.48,
    "status": "open",
-   "ret": 3.69,
-   "days": 2,
+   "ret": 1.5,
+   "days": 3,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 402.0
+   "last_price": 393.5
   },
   {
    "sym": "DIVISLAB",
@@ -553,12 +552,12 @@
    "stop": 11755.21,
    "risk_pct": 7.59,
    "status": "open",
-   "ret": 1.56,
-   "days": 2,
+   "ret": -0.94,
+   "days": 3,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 12920.0
+   "last_price": 12602.0
   },
   {
    "sym": "RUBICON",
@@ -567,12 +566,12 @@
    "stop": 1750.28,
    "risk_pct": 11.59,
    "status": "open",
-   "ret": 3.61,
-   "days": 2,
+   "ret": 7.63,
+   "days": 3,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2051.2
+   "last_price": 2130.8
   },
   {
    "sym": "ACUTAAS",
@@ -581,12 +580,12 @@
    "stop": 3917.31,
    "risk_pct": 8.52,
    "status": "open",
-   "ret": -2.16,
-   "days": 1,
+   "ret": -1.8,
+   "days": 2,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 4189.7
+   "last_price": 4205.0
   },
   {
    "sym": "CUPID",
@@ -595,12 +594,12 @@
    "stop": 378.46,
    "risk_pct": 13.54,
    "status": "open",
-   "ret": 1.03,
-   "days": 1,
+   "ret": 1.86,
+   "days": 2,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 442.25
+   "last_price": 445.9
   },
   {
    "sym": "GLENMARK",
@@ -609,12 +608,12 @@
    "stop": 2671.49,
    "risk_pct": 9.56,
    "status": "open",
-   "ret": 4.37,
-   "days": 1,
+   "ret": 5.8,
+   "days": 2,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 3083.1
+   "last_price": 3125.2
   },
   {
    "sym": "RBLBANK",
@@ -623,12 +622,12 @@
    "stop": 378.84,
    "risk_pct": 8.73,
    "status": "open",
-   "ret": 0.34,
-   "days": 1,
+   "ret": -2.31,
+   "days": 2,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 416.5
+   "last_price": 405.5
   },
   {
    "sym": "ANANDRATHI",
@@ -637,12 +636,12 @@
    "stop": 2318.91,
    "risk_pct": 3.95,
    "status": "open",
-   "ret": 0.0,
-   "days": 0,
+   "ret": -0.27,
+   "days": 1,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2414.4
+   "last_price": 2408.0
   },
   {
    "sym": "SYRMA",
@@ -651,12 +650,124 @@
    "stop": 1425.11,
    "risk_pct": 11.42,
    "status": "open",
-   "ret": 0.0,
-   "days": 0,
+   "ret": -0.86,
+   "days": 1,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1608.8
+   "last_price": 1595.0
+  },
+  {
+   "sym": "AZAD",
+   "date": "2026-12-16",
+   "entry": 2655.6,
+   "stop": 2383.78,
+   "risk_pct": 10.24,
+   "status": "open",
+   "reason": null,
+   "exit_date": null,
+   "exit_price": null,
+   "last_price": 2655.6,
+   "ret": 0.0,
+   "days": 0
+  },
+  {
+   "sym": "BSE",
+   "date": "2026-12-16",
+   "entry": 4038.0,
+   "stop": 3688.5,
+   "risk_pct": 8.66,
+   "status": "open",
+   "reason": null,
+   "exit_date": null,
+   "exit_price": null,
+   "last_price": 4038.0,
+   "ret": 0.0,
+   "days": 0
+  },
+  {
+   "sym": "KALYANKJIL",
+   "date": "2026-12-16",
+   "entry": 702.85,
+   "stop": 620.67,
+   "risk_pct": 11.69,
+   "status": "open",
+   "reason": null,
+   "exit_date": null,
+   "exit_price": null,
+   "last_price": 702.85,
+   "ret": 0.0,
+   "days": 0
+  },
+  {
+   "sym": "LALPATHLAB",
+   "date": "2026-12-16",
+   "entry": 2019.8,
+   "stop": 1852.55,
+   "risk_pct": 8.28,
+   "status": "open",
+   "reason": null,
+   "exit_date": null,
+   "exit_price": null,
+   "last_price": 2019.8,
+   "ret": 0.0,
+   "days": 0
+  },
+  {
+   "sym": "LAURUSLABS",
+   "date": "2026-12-16",
+   "entry": 2662.0,
+   "stop": 2401.99,
+   "risk_pct": 9.77,
+   "status": "open",
+   "reason": null,
+   "exit_date": null,
+   "exit_price": null,
+   "last_price": 2662.0,
+   "ret": 0.0,
+   "days": 0
+  },
+  {
+   "sym": "MOTILALOFS",
+   "date": "2026-12-16",
+   "entry": 1257.1,
+   "stop": 1133.2,
+   "risk_pct": 9.86,
+   "status": "open",
+   "reason": null,
+   "exit_date": null,
+   "exit_price": null,
+   "last_price": 1257.1,
+   "ret": 0.0,
+   "days": 0
+  },
+  {
+   "sym": "SANSERA",
+   "date": "2026-12-16",
+   "entry": 5271.7,
+   "stop": 4712.41,
+   "risk_pct": 10.61,
+   "status": "open",
+   "reason": null,
+   "exit_date": null,
+   "exit_price": null,
+   "last_price": 5271.7,
+   "ret": 0.0,
+   "days": 0
+  },
+  {
+   "sym": "SONACOMS",
+   "date": "2026-12-16",
+   "entry": 981.0,
+   "stop": 899.12,
+   "risk_pct": 8.35,
+   "status": "open",
+   "reason": null,
+   "exit_date": null,
+   "exit_price": null,
+   "last_price": 981.0,
+   "ret": 0.0,
+   "days": 0
   }
  ],
  "momentum": [
@@ -901,24 +1012,34 @@
   }
  ],
  "last": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "bull": true,
   "setups": [
    "ACUTAAS",
    "AEGISLOG",
    "AETHER",
-   "ANANDRATHI",
+   "ANTHEM",
+   "AUROPHARMA",
+   "AZAD",
    "BBOX",
-   "BHEL",
+   "BSE",
    "CPPLUS",
    "CUPID",
+   "DIVISLAB",
+   "FLUOROCHEM",
    "GROWW",
-   "IGIL",
+   "KALYANKJIL",
+   "LALPATHLAB",
+   "LAURUSLABS",
    "MCX",
+   "MOTHERSON",
+   "MOTILALOFS",
+   "NYKAA",
+   "SANSERA",
    "SOLARINDS",
+   "SONACOMS",
    "SYRMA",
-   "VIJAYA",
-   "WOCKPHARMA"
+   "WELSPUNLIV"
   ]
  },
  "avoid": [
