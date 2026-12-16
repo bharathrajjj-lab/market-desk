@@ -664,12 +664,12 @@
    "stop": 2383.78,
    "risk_pct": 10.24,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2655.6,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 2655.6
   },
   {
    "sym": "BSE",
@@ -678,12 +678,12 @@
    "stop": 3688.5,
    "risk_pct": 8.66,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 4038.0,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 4038.0
   },
   {
    "sym": "KALYANKJIL",
@@ -692,12 +692,12 @@
    "stop": 620.67,
    "risk_pct": 11.69,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 702.85,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 702.85
   },
   {
    "sym": "LALPATHLAB",
@@ -706,12 +706,12 @@
    "stop": 1852.55,
    "risk_pct": 8.28,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2019.8,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 2019.8
   },
   {
    "sym": "LAURUSLABS",
@@ -720,12 +720,12 @@
    "stop": 2401.99,
    "risk_pct": 9.77,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2662.0,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 2662.0
   },
   {
    "sym": "MOTILALOFS",
@@ -734,12 +734,12 @@
    "stop": 1133.2,
    "risk_pct": 9.86,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1257.1,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 1257.1
   },
   {
    "sym": "SANSERA",
@@ -748,12 +748,12 @@
    "stop": 4712.41,
    "risk_pct": 10.61,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 5271.7,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 5271.7
   },
   {
    "sym": "SONACOMS",
@@ -762,12 +762,12 @@
    "stop": 899.12,
    "risk_pct": 8.35,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 981.0,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 981.0
   }
  ],
  "momentum": [
