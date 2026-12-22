@@ -828,12 +828,12 @@
    "stop": 10677.93,
    "risk_pct": 8.23,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 11636.0,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 11636.0
   },
   {
    "sym": "RKFORGE",
@@ -842,12 +842,12 @@
    "stop": 789.84,
    "risk_pct": 10.46,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 882.1,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 882.1
   },
   {
    "sym": "SHRIPISTON",
@@ -856,12 +856,12 @@
    "stop": 3985.83,
    "risk_pct": 10.91,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 4473.8,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 4473.8
   }
  ],
  "momentum": [
