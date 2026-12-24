@@ -883,12 +883,12 @@
    "stop": 377.25,
    "risk_pct": 7.34,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 407.15,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 407.15
   },
   {
    "sym": "ZYDUSLIFE",
@@ -897,12 +897,12 @@
    "stop": 1208.18,
    "risk_pct": 7.79,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1310.2,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 1310.2
   }
  ],
  "momentum": [
