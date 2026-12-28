@@ -910,12 +910,12 @@
    "stop": 1235.48,
    "risk_pct": 10.69,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1383.4,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 1383.4
   },
   {
    "sym": "MEDANTA",
@@ -924,12 +924,12 @@
    "stop": 1432.74,
    "risk_pct": 9.98,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 1591.5,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 1591.5
   },
   {
    "sym": "PPLPHARMA",
@@ -938,12 +938,12 @@
    "stop": 246.95,
    "risk_pct": 8.55,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 270.03,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 270.03
   },
   {
    "sym": "URBANCO",
@@ -952,12 +952,12 @@
    "stop": 178.04,
    "risk_pct": 11.82,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 201.91,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 201.91
   }
  ],
  "momentum": [
