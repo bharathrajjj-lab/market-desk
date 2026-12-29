@@ -966,12 +966,12 @@
    "stop": 2106.36,
    "risk_pct": 10.48,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2353.0,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 2353.0
   }
  ],
  "momentum": [
