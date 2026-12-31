@@ -1021,12 +1021,12 @@
    "stop": 2415.98,
    "risk_pct": 15.38,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2855.0,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 2855.0
   },
   {
    "sym": "SAILIFE",
@@ -1035,12 +1035,12 @@
    "stop": 1934.15,
    "risk_pct": 11.53,
    "status": "open",
+   "ret": 0.0,
+   "days": 0,
    "reason": null,
    "exit_date": null,
    "exit_price": null,
-   "last_price": 2186.3,
-   "ret": 0.0,
-   "days": 0
+   "last_price": 2186.3
   }
  ],
  "momentum": [
